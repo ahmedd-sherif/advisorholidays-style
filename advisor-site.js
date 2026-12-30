@@ -440,7 +440,7 @@
     var ph = phone(), cap = ph ? Math.min(LIST_MAX, Math.round(innerHeight / 2)) : LIST_MAX;
     // width: the field's width at least; on larger screens up to 360px for long names (rows wrap past that)
     if (!c.w || mode === 'open' || mode === 'resize') {
-      var minW = Math.round(r.width), maxW = ph ? minW : Math.max(minW, 360);
+      var minW = Math.round(Math.min(r.width, right - left - 16)), maxW = ph ? minW : Math.max(minW, 360);
       maxW = Math.min(maxW, Math.max(minW, right - left - 16));
       pop.style.minWidth = minW + 'px';
       pop.style.maxWidth = maxW + 'px';
