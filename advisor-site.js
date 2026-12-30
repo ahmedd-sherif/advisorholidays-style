@@ -2539,6 +2539,8 @@
     if (km) return (km[1] || '') + km[2] + (l === 'ar' ? ' كم' : ' km') + (km[3] ? ' ' + (l === 'en' || l === 'fr' ? km[3].charAt(0).toLowerCase() + km[3].slice(1) : km[3]) : '');
     if (Object.prototype.hasOwnProperty.call(LOW, k)) return LOW[k];
     if (l !== 'fr' && l !== 'en') return null; // Arabic and Turkish pages: only the distance
+    var pn = l === 'en' && /^price per (\d+) nights?$/.exec(k); // "price per 2 night"
+    if (pn) return +pn[1] > 1 ? 'price for ' + pn[1] + ' nights' : 'price per night';
     if (!ARABIC.test(k)) return l !== 'fr' ? null : (Object.prototype.hasOwnProperty.call(FR_EN, k) ? FR_EN[k] : frn(k));
     var d = l === 'fr' ? FR : EN;
     if (Object.prototype.hasOwnProperty.call(d, k)) return d[k];
@@ -2549,7 +2551,7 @@
     return null;
   }
   function skip(el) { return !el || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/.test(el.tagName) || el.isContentEditable || (el.closest && el.closest('[data-adv-cf],[data-adv-pop],[data-adv-hotel]')); }
-  function latin(v, l) { if (l !== 'fr' || v.length >= 40) return false; var k = v.replace(/\s+/g, ' ').trim(); return Object.prototype.hasOwnProperty.call(FR_EN, k) || frn(k) !== null; }
+  function latin(v, l) { if (l === 'en') return /^\s*price per \d+ night/.test(v); if (l !== 'fr' || v.length >= 40) return false; var k = v.replace(/\s+/g, ' ').trim(); return Object.prototype.hasOwnProperty.call(FR_EN, k) || frn(k) !== null; }
   function doText(n, l) {
     var v = n.nodeValue;
     if (!v || !(l === 'ar' || l === 'tr' ? KM.test(v.trim()) : ARABIC.test(v) || latin(v, l) || KM.test(v.trim()) || Object.prototype.hasOwnProperty.call(LOW, v.trim())) || skip(n.parentElement)) return;
