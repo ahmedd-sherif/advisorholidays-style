@@ -2284,7 +2284,7 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
 /* phones: the promo code and the search button take a full row each (the placeholder was cut beside the button), and the text starts after
    the field's new icon */
 @media (max-width:767.98px){[data-block-id='hotel-search'] form:not([data-slot='sheet-content'] *) div.relative:has(>svg.lucide-tags)>input{padding-inline-start:44px!important}}
-@media (max-width:639.98px){[data-block-id='hotel-search'] form>div.grid:has([data-slot='destination-field'])>*{grid-column:1/-1}}
+@media (max-width:639.98px){[data-block-id='hotel-search'] form>div.grid:has([data-slot='destination-field'])>:is(div,button){grid-column:1/-1}}
 
 /* --- G03 floating buttons. The theme now hides the WhatsApp disc whenever any link or button is under it (opacity 0 and inert), at every width: on
        most screens it was simply gone. Owner's rule: it may step aside for a main button, never go away: only our own [data-adv-tuck] hides it
