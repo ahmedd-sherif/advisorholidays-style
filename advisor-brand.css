@@ -1226,6 +1226,7 @@ main>div:has(>div.container>nav [data-slot='breadcrumb-link'][href$='/services']
 :root:has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'No packages are available for these dates yet.';max-width:30em;font-size:16px;font-weight:700;line-height:1.6;color:#14294A;text-wrap:balance}
 html:lang(ar):has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'لا توجد باقات متاحة لهذه التواريخ حالياً.'}
 html:lang(fr):has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'Aucun forfait disponible pour ces dates pour le moment.'}
+html:lang(tr):has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'Bu tarihler için henüz paket bulunmuyor.'}
 /* phones: the search summary bar is a 48px field, the filter control an outlined pill */
 :root:has(link[rel='canonical'][href*='/packages/']) main div.container>[data-slot='sheet-trigger']{min-height:48px;justify-content:center;padding:10px 14px;border-color:#8E80B8;border-radius:12px;background:#fff;color:#1A2238;box-shadow:0 10px 22px -18px rgba(20,41,74,.6)}
 :root:has(link[rel='canonical'][href*='/packages/']) main div.container>[data-slot='sheet-trigger'] :is(svg,span){color:#1A2238}
@@ -2240,8 +2241,8 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
 :is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]{--muted:#F4EFFB;border:1px solid #8E80B8;background-color:#fff;color:#1A2238}
 :is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]:hover{border-color:#6F5FA6}
 :is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]:has(:focus-visible){outline:2px solid #8E80B8;outline-offset:2px}
-[data-block-id='hotel-search'] form [data-search-field]:has([aria-invalid='true']){border-color:#FFB4AB}
-[data-block-id='hotel-search'] .bg-card [data-search-field]:has([aria-invalid='true']){border-color:var(--destructive)}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-search-field]:has([aria-invalid='true']){border-color:#FFB4AB;box-shadow:0 0 0 2px #FFB4AB}
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]:has([aria-invalid='true']){border-color:var(--destructive)}
 /* the parts inside: no box, shadow or ring of their own (the ring is on the box) */
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-search-field][data-search-field] :is(button,input),
 :is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field][data-search-field] :is(button,input){border-width:0;background-color:transparent;box-shadow:none;outline:none}
@@ -2250,6 +2251,10 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
 /* clear button: a 32px round target inside the box (phones keep 44px) */
 [data-block-id='hotel-search'] form:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *) [data-slot='destination-field'][data-search-field] button{width:32px;height:32px;margin-inline-end:-6px;border-radius:50%}
 [data-block-id='hotel-search'] form:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *) [data-slot='destination-field'][data-search-field] button:hover{background-color:#F4EFFB;color:#4A2A7A}
+/* keyboard focus: the box carries the ring; the focused half of the dates is tinted, the clear button has its own ring */
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field][data-search-field][data-search-field] :is(button,input):focus-visible{outline:none}
+[data-block-id='hotel-search'] form [data-search-field][data-search-field][data-search-field]>button[data-stay-date]:focus-visible,[data-block-id^='city-search'] aside form [data-search-field][data-search-field]>button[data-stay-date]:focus-visible{background-color:#F4EFFB}
+:is([data-block-id='hotel-search'] form,[data-block-id^='city-search'] aside form) [data-slot='destination-field'][data-search-field][data-search-field][data-search-field][data-search-field] button:focus-visible{background-color:#F4EFFB;color:#4A2A7A;outline:2px solid #6F5FA6;outline-offset:-2px}
 [data-block-id='hotel-search'] form [data-slot='destination-field'] button svg{width:18px;height:18px}
 @media (max-width:767.98px){[data-block-id='hotel-search'] form:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *) [data-slot='destination-field'][data-search-field] button{width:44px;height:44px;margin-inline-end:-12px}}
 @media (min-width:768px){[data-block-id='hotel-search'] form [data-slot='destination-field'][data-search-field]{padding-inline:12px;gap:8px}[data-block-id='hotel-search'] form [data-slot='destination-field']>svg{width:18px;height:18px}}
@@ -2286,6 +2291,7 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
        most screens it was simply gone. Owner's rule: it may step aside for a main button, never go away: only our own [data-adv-tuck] hides it
        (advisor-site.js part 6 also takes the inert off). The phone help pill gets the brand gradient of the assistant button. --- */
 a[data-block-id='whatsapp-chat']:not([data-adv-tuck]){opacity:1;pointer-events:auto}
+body[style*='pointer-events: none'] a[data-block-id='whatsapp-chat']:not([data-adv-tuck]){pointer-events:none}
 [data-floating-help-menu]>button.fixed{background-color:#5B3FA0;background-image:var(--adv-btn);background-size:180% 100%;background-position:0 50%;box-shadow:0 0 0 2px #fff,0 12px 26px -10px rgba(91,63,160,.8)}
 [data-floating-help-menu]>button.fixed:focus-visible{outline:3px solid #8EDCF2;outline-offset:3px}
 
@@ -2343,19 +2349,21 @@ html[dir='rtl'] [data-block-id='contact-form'] input[type='tel'][dir='ltr']{text
 
 /* --- G12 English, French and Turkish: theme texts sent in lower case («login», «filter», «arrivée», «prix», «şimdi ara») start with a capital.
        A label inside a flex button needs an inline-block box for ::first-letter --- */
-html:not(:lang(ar)) :is(main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,main button[data-slot='select-trigger']>span,main div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,main div:has(>search)>button[data-slot='button']>span,[data-slot='sheet-content'] div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,[data-slot='sheet-content'] form button[type='submit']>span:first-child,main [data-slot='tabs-trigger']>span,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span){display:inline-block}
-html:not(:lang(ar)) :is(main p.text-2xl.font-extrabold,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) label,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,main search>label,main button[data-slot='select-trigger']>span,main div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,main div:has(>search)>button[data-slot='button']>span,[data-slot='sheet-content'] div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,[data-slot='sheet-content'] form button[type='submit']>span:first-child,main [data-slot='tabs-trigger']>span,[data-search-field]>button[data-stay-date] span.text-xs,[data-block-id='hotel-search'] form label,[data-block-id^='city-search'] aside form label,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span,[data-slot='mobile-results-header'] [data-slot='dropdown-menu-trigger']>span,[data-slot='sheet-content'] p.text-lg.font-medium,[data-slot='sheet-content'] label[data-slot='label'],main div.flex-col>p.text-lg.font-medium,main div.grid>label[data-slot='label'])::first-letter{text-transform:uppercase}
+html:not(:lang(ar)) :is(main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,main button[data-slot='select-trigger']>span,main button[data-room-price-guard]>span,main div.inset-0>p.items-center>span:first-child,main div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,main div:has(>search)>button[data-slot='button']>span,[data-slot='sheet-content'] div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,[data-slot='sheet-content'] form button[type='submit']>span:first-child,main [data-slot='tabs-trigger']>span,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span):not(.hidden,.sr-only,[class*=':hidden']){display:inline-block}
+html:not(:lang(ar)) main button[data-slot='select-trigger']>span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(:lang(ar)) :is(main p.text-2xl.font-extrabold,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) label,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,main search>label,main button[data-slot='select-trigger']>span,main button[data-room-price-guard]>span,main div.inset-0>p.items-center>span:first-child,main div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,main div:has(>search)>button[data-slot='button']>span,[data-slot='sheet-content'] div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,[data-slot='sheet-content'] form button[type='submit']>span:first-child,main [data-slot='tabs-trigger']>span,[data-search-field]>button[data-stay-date] span.text-xs,[data-block-id='hotel-search'] form label,[data-block-id^='city-search'] aside form label,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span,[data-slot='mobile-results-header'] [data-slot='dropdown-menu-trigger']>span,[data-slot='sheet-content'] p.text-lg.font-medium,[data-slot='sheet-content'] label[data-slot='label'],main div.flex-col>p.text-lg.font-medium,main div.grid>label[data-slot='label'])::first-letter{text-transform:uppercase}
 
 /* --- G13 carousels with their arrows in a row under the slides: an arrow that has nowhere to go is faded, not removed (one arrow alone sat
        off-centre) --- */
 main div.justify-center>:is([data-slot='carousel-previous'],[data-slot='carousel-next']):disabled{visibility:visible;opacity:.4;box-shadow:none}
 
 /* --- G14 /forgot-password: the "back" button the size of the one above it --- */
-main form:has(button>a[href$='/login']) button[type='button']{height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#4A2A7A;font-size:15px;font-weight:700}
-main form:has(button>a[href$='/login']) button[type='button']>a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+main form button[type='button']:has(>a[href$='/login']){height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#4A2A7A;font-size:15px;font-weight:700}
+main form button[type='button']>a[href$='/login']{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
 html:lang(en) main form input[type='password']::placeholder{text-transform:capitalize}
 
 /* --- G15 the theme's red text (cancellation notes, form errors) on our tinted cards: 3.9:1, now 5.9:1 --- */
 main :is(p,span,div,li).text-destructive{color:#B3261E}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form :is(p,span,div,li).text-destructive{color:#FFB4AB}
 /* legal and static pages: list text in the paragraphs' colour (it was paler, 4.2:1) */
 main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) li{color:#2A3350}

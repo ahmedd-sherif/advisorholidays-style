@@ -109,7 +109,7 @@
     fr: { label: 'Hôtel (facultatif)', all: 'Tous les hôtels', loading: 'Chargement des hôtels…', none: 'Aucun hôtel', noneFull: 'Aucun hôtel pour cette destination', search: 'Rechercher un hôtel…', noMatch: 'Aucun hôtel ne correspond', first: 'Choisir une ville', firstFull: "Choisissez une ville comme destination pour voir ses hôtels" },
     tr: { label: 'Otel (isteğe bağlı)', all: 'Tüm oteller', loading: 'Oteller yükleniyor…', none: 'Otel yok', noneFull: 'Bu destinasyonda otel yok', search: 'Otel ara…', noMatch: 'Bu ada uyan otel yok', first: 'Önce şehir seçin', firstFull: 'Otellerini görmek için destinasyon olarak bir şehir seçin' }
   };
-  var CACHE_MS = 30 * 60 * 1000, data = {}, cityMap = {}, spots = {}, pending = null, started = false;
+  var CACHE_MS = 30 * 60 * 1000, data = {}, cityMap = {}, spots = {}, spotL = '', picked = null, fails = {}, retryAt = {}, pending = null, started = false;
   var DEST = '[data-theme-property*=destination]'; // the label key "destination" (lower case, so the airport form's "arrivalDestination" never matches)
   var LIST_MAX = 320, MIN_ROWS = 108, GAP = 6, EDGE = 12, cur = null;
   var ICON_SEARCH = '<svg class="adv-hl-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -151,7 +151,11 @@
       try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
       return v;
     });
-    data[l].catch(function () { delete data[l]; });
+    data[l].then(function () { fails[l] = 0; retryAt[l] = 0; }, function () { // v1.0.13: 30 s, 60 s … at most 5 min between tries
+      delete data[l];
+      fails[l] = (fails[l] || 0) + 1;
+      retryAt[l] = Date.now() + Math.min(30000 * fails[l], 300000);
+    });
     return data[l];
   }
   // the destination cell = the grid item that holds the destination label (desktop: a select with a hidden native select[name=city];
@@ -178,31 +182,44 @@
     if (!inp || box.classList.contains('pointer-events-none') || inp.getAttribute('aria-hidden') === 'true' || inp.getAttribute('aria-expanded') === 'true') return null;
     name = norm(inp.value);
     // the first text shown for this address belongs to the city in the address (results page)
-    var q = location.pathname + location.search;
+    var sp = new URLSearchParams(location.search), q = location.pathname + '|' + (sp.get('city') || '') + '|' + (sp.get('landmarkId') || ''); // not the filters
     if (form.__advAt !== q) { form.__advAt = q; form.__advFirst = name; } else if (!form.__advFirst) form.__advFirst = name;
     if (!name) return { c: '', s: 'empty' };
     if (map[name]) return { c: map[name], s: 'city' };
     at = Math.max(name.lastIndexOf('،'), name.lastIndexOf(','));
     if (at > 0 && map[name.slice(at + 1).trim()]) return { c: map[name.slice(at + 1).trim()], s: 'city' };
     // a landmark («بالقرب من المسجد الحرام»): the list said which city it is in
-    for (var k in spots) if (k && name.length >= k.length && name.slice(-k.length) === k && map[spots[k]]) return { c: map[spots[k]], s: 'city' };
+    var best = '', bc;
+    for (var k in spots) if (k.length > best.length && name.slice(-k.length) === k) best = k;
+    bc = best && (picked && picked.n === best ? picked.c : spots[best]);
+    if (bc && map[bc]) return { c: map[bc], s: 'city' };
     if (name === form.__advFirst && /\/hotels\/search\/?$/.test(location.pathname)) {
-      var c = new URLSearchParams(location.search).get('city');
+      var c = sp.get('city');
       if (c) return { c: c, s: 'city' };
     }
     return { c: '', s: 'other' };
   }
-  function cityOf(form) { var d = destOf(form); return d ? d.c : ''; }
   // the destination list: each line is a name (<bdi>) and under it "religious site in Makkah": keeps name -> city for the lines that name a city
+  function spot(o, map) {
+    var b = o.querySelector('bdi'), sub = b && b.nextElementSibling, n = norm(b && b.textContent), t = norm(sub && sub.textContent), c = '';
+    if (!n || !t || map[n]) return null;
+    Object.keys(map).forEach(function (x) { if (x.length > c.length && t.slice(-x.length) === x) c = x; });
+    return c ? { n: n, c: c } : null;
+  }
+  var OPT = '[role=option][data-slot=command-item]';
   function learn() {
     var map = cityMap[lang()];
     if (!map || !document.querySelector('form[role=search] [data-slot=destination-field]')) return;
-    document.querySelectorAll('[role=option][data-slot=command-item]').forEach(function (o) {
-      var b = o.querySelector('bdi'), sub = b && b.nextElementSibling, n = norm(b && b.textContent), t = norm(sub && sub.textContent);
-      if (!n || !t || map[n]) return;
-      Object.keys(map).some(function (c) { if (t.slice(-c.length) !== c) return false; spots[n] = c; return true; });
+    if (spotL !== lang()) { spots = {}; picked = null; spotL = lang(); }
+    document.querySelectorAll(OPT).forEach(function (o) {
+      var p = spot(o, map);
+      if (p) spots[p.n] = Object.prototype.hasOwnProperty.call(spots, p.n) && spots[p.n] !== p.c ? '' : p.c; // '' = in two cities («محطة قطار الحرمين»)
     });
   }
+  // the line the visitor presses (or takes with Enter)
+  function pickSpot(o) { var map = cityMap[lang()], p = o && map ? spot(o, map) : null; if (o) picked = p; }
+  document.addEventListener('pointerdown', function (e) { guard(function () { pickSpot(e.target && e.target.closest && e.target.closest(OPT)); }); }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter') guard(function () { pickSpot(document.querySelector(OPT + '[data-highlighted]')); }); }, true);
 
   /* ----- the field: label, a button drawn like a select (opens the list), the value in a hidden native select ----- */
   function build(cell) {
@@ -259,6 +276,10 @@
   function fill(form, wrap, force) {
     var l = lang(), t = T[l], d = destOf(form);
     if (!d && cityMap[l]) return; // the destination list is open: sync() comes back when it closes
+    if (!cityMap[l] && Date.now() < (retryAt[l] || 0)) { // the lists failed a moment ago: the field stays away until the next try
+      if (!wrap.hasAttribute('hidden')) { wrap.setAttribute('data-adv-state', 'error'); wrap.setAttribute('hidden', ''); }
+      return;
+    }
     if (!force && d && wrap.__key === d.s + d.c && wrap.__lang === l) return;
     if (!d && wrap.__wait === l) return; // the lists are on their way
     if (!d) wrap.__wait = l;
@@ -271,7 +292,7 @@
       if (lang() !== l) return; // changed meanwhile: sync() refills
       d = destOf(form);
       if (!d) { wrap.__key = null; return; }
-      wrap.__key = d.s + d.c; wrap.__lang = l;
+      wrap.__key = d.s + d.c; wrap.__lang = l; wrap.__city = d.c; // __city = whose hotels the list holds
       if (cur && cur.wrap === wrap) close(false);
       var list = v.by[d.c] || [], keep = sel.value, ask = d.s === 'empty' || d.s === 'other';
       sel.innerHTML = '<option value="">' + esc(list.length ? t.all : ask ? t.first : t.none) + '</option>' +
@@ -284,7 +305,7 @@
       wrap.removeAttribute('hidden');
       wrap.setAttribute('data-adv-state', list.length ? 'ready' : 'empty');
     }, function () {
-      wrap.__wait = '';
+      wrap.__wait = ''; wrap.__key = null;
       if (cur && cur.wrap === wrap) close(false);
       wrap.setAttribute('data-adv-state', 'error');
       wrap.setAttribute('hidden', '');
@@ -549,8 +570,9 @@
     });
   }
   function remember(form) {
-    var sel = form && form.querySelector('[data-adv-hotel] select');
-    pending = sel && sel.value ? { slug: sel.value, city: cityOf(form), at: Date.now() } : null;
+    var wrap = form && form.querySelector('[data-adv-hotel]'), sel = wrap && wrap.__sel, d = sel && sel.value ? destOf(form) : null;
+    // v1.0.13: with the city whose list it came from: the destination may have changed since (the list follows within half a second)
+    pending = sel && sel.value && wrap.__city && (!d || d.c === wrap.__city) ? { slug: sel.value, city: wrap.__city, sure: !!d, at: Date.now() } : null;
   }
   document.addEventListener('submit', function (e) { if (e.target && e.target.querySelector) remember(e.target); }, true);
   document.addEventListener('click', function (e) {
@@ -568,7 +590,7 @@
       if (!m) return true;
       var p = pending;
       pending = null;
-      if (to.query && to.query.city && p.city && to.query.city !== p.city) return true;
+      if (to.query && to.query.city ? to.query.city !== p.city : !p.sure) return true;
       var q = {};
       Object.keys(to.query || {}).forEach(function (k) { if (k !== 'city' && k !== 'landmarkId' && k !== 'orderBy') q[k] = to.query[k]; });
       return { path: m[1] + '/hotels/' + encodeURIComponent(p.slug), query: q };
@@ -2468,8 +2490,7 @@
     'قيّم تجربتك مع الحجز': 'Évaluez votre expérience de réservation',
     'إزالة غرفة واحدة': 'Retirer une chambre',
     'إضافة غرفة واحدة': 'Ajouter une chambre',
-    'عرض الكل': 'Voir tout',
-    'rechercher hôtel': 'Rechercher un hôtel'
+    'عرض الكل': 'Voir tout'
   };
   var EN = {
     'احجز الآن': 'Book now',
@@ -2487,7 +2508,8 @@
     'All': 'Tous',
     // browser check 20 Nov: the theme now writes the blog dates in French itself («Publié le: »): the no-break space before ':' kept
     'Publié le:': 'Publié le\u00a0:',
-    'Mis à jour le:': 'Mis à jour le\u00a0:'
+    'Mis à jour le:': 'Mis à jour le\u00a0:',
+    'rechercher hôtel': 'Rechercher un hôtel'
   };
   // a known Arabic start + a name, or a number: [regex, fr, en] ($1 = the kept part); en null = leave as is on English pages
   var RX = [
@@ -2799,9 +2821,9 @@
     } catch (e) { return ''; }
   }
   // the page's own locale prefix ('' for Arabic), and a remembered link moved to it
-  function prefix() { var m = location.pathname.match(/^\/(en|fr)(?=\/|$)/i); return m ? '/' + m[1].toLowerCase() : ''; }
+  function prefix() { var m = location.pathname.match(/^\/(en|fr|tr)(?=\/|$)/i); return m ? '/' + m[1].toLowerCase() : ''; }
   function relocale(href) {
-    try { var u = new URL(href, location.href); u.pathname = prefix() + u.pathname.replace(/^\/(en|fr|ar)(?=\/)/i, ''); return u.toString(); } catch (e) { return href; }
+    try { var u = new URL(href, location.href); u.pathname = prefix() + u.pathname.replace(/^\/(en|fr|tr|ar)(?=\/)/i, ''); return u.toString(); } catch (e) { return href; }
   }
   function remembered() { try { var v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); return v && v.name ? v : null; } catch (e) { return null; } }
   function remember() {
