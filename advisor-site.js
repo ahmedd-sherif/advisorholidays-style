@@ -127,12 +127,20 @@
       .replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\s\-_.,'’()\/&]+/g, ' ').trim();
   }
   function getJson(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  // city name -> slug, plus the spellings the destination list uses (on Turkish pages «Madinah» for the city list's «Medina»); the cache keeps the site's names only
+  var ALIAS = { madinah: 'medina', medina: 'medina', medine: 'medina', makkah: 'makkah', mecca: 'makkah', mekke: 'makkah' };
+  function named(cities) {
+    var o = {}, has = {};
+    Object.keys(cities || {}).forEach(function (n) { o[n] = cities[n]; has[cities[n]] = 1; });
+    Object.keys(ALIAS).forEach(function (n) { if (has[ALIAS[n]] && !o[n]) o[n] = ALIAS[n]; });
+    return o;
+  }
   function load(l) {
     if (data[l]) return data[l];
     var k = 'adv-hotels-v2-' + l;
     try {
       var c = JSON.parse(sessionStorage.getItem(k) || 'null');
-      if (c && Date.now() - c.t < CACHE_MS && c.v && c.v.by) { cityMap[l] = c.v.cities; return (data[l] = Promise.resolve(c.v)); }
+      if (c && Date.now() - c.t < CACHE_MS && c.v && c.v.by) { cityMap[l] = named(c.v.cities); return (data[l] = Promise.resolve(c.v)); }
     } catch (e) {}
     data[l] = Promise.all([
       getJson('/api/common/hotels_autocomplete?limit=500&locale=' + l),
@@ -147,7 +155,7 @@
       });
       Object.keys(by).forEach(function (x) { by[x].sort(function (a, b) { return a.name.localeCompare(b.name, l); }); });
       var v = { by: by, cities: cityByName };
-      cityMap[l] = cityByName;
+      cityMap[l] = named(cityByName);
       try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
       return v;
     });
@@ -183,14 +191,14 @@
     name = norm(inp.value);
     // the first text shown for this address belongs to the city in the address (results page)
     var sp = new URLSearchParams(location.search), q = location.pathname + '|' + (sp.get('city') || '') + '|' + (sp.get('landmarkId') || ''); // not the filters
-    if (form.__advAt !== q) { form.__advAt = q; form.__advFirst = name; } else if (!form.__advFirst) form.__advFirst = name;
+    if (form.__advAt !== q) { picked = null; form.__advAt = q; form.__advFirst = name; } else if (!form.__advFirst) form.__advFirst = name;
     if (!name) return { c: '', s: 'empty' };
     if (map[name]) return { c: map[name], s: 'city' };
     at = Math.max(name.lastIndexOf('،'), name.lastIndexOf(','));
     if (at > 0 && map[name.slice(at + 1).trim()]) return { c: map[name.slice(at + 1).trim()], s: 'city' };
     // a landmark («بالقرب من المسجد الحرام»): the list said which city it is in
     var best = '', bc;
-    for (var k in spots) if (k.length > best.length && name.slice(-k.length) === k) best = k;
+    for (var k in spots) if (k.length > best.length && (name.slice(-k.length) === k || name.slice(0, k.length + 1) === k + ' ')) best = k; // at the end, or first («… yakınında»)
     bc = best && (picked && picked.n === best ? picked.c : spots[best]);
     if (bc && map[bc]) return { c: map[bc], s: 'city' };
     if (name === form.__advFirst && /\/hotels\/search\/?$/.test(location.pathname)) {
@@ -201,7 +209,7 @@
   }
   // the destination list: each line is a name (<bdi>) and under it "religious site in Makkah": keeps name -> city for the lines that name a city
   function spot(o, map) {
-    var b = o.querySelector('bdi'), sub = b && b.nextElementSibling, n = norm(b && b.textContent), t = norm(sub && sub.textContent), c = '';
+    var b = o.querySelector('bdi'), sub = b && b.nextElementSibling, n = norm(b && b.textContent), t = norm(sub && sub.textContent).replace(/[)\s.]+$/, ''), c = ''; // «… in Medina», Turkish «… (Medina)»
     if (!n || !t || map[n]) return null;
     Object.keys(map).forEach(function (x) { if (x.length > c.length && t.slice(-x.length) === x) c = x; });
     return c ? { n: n, c: c } : null;
@@ -216,9 +224,9 @@
       if (p) spots[p.n] = Object.prototype.hasOwnProperty.call(spots, p.n) && spots[p.n] !== p.c ? '' : p.c; // '' = in two cities («محطة قطار الحرمين»)
     });
   }
-  // the line the visitor presses (or takes with Enter)
-  function pickSpot(o) { var map = cityMap[lang()], p = o && map ? spot(o, map) : null; if (o) picked = p; }
-  document.addEventListener('pointerdown', function (e) { guard(function () { pickSpot(e.target && e.target.closest && e.target.closest(OPT)); }); }, true);
+  // the line the visitor takes (released on it, not a scroll that starts there; or Enter)
+  function pickSpot(o) { if (o) learn(); var map = cityMap[lang()], p = o && map ? spot(o, map) : null; if (o) picked = p; }
+  document.addEventListener('pointerup', function (e) { guard(function () { pickSpot(e.target && e.target.closest && e.target.closest(OPT)); }); }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Enter') guard(function () { pickSpot(document.querySelector(OPT + '[data-highlighted]')); }); }, true);
 
   /* ----- the field: label, a button drawn like a select (opens the list), the value in a hidden native select ----- */
