@@ -8,7 +8,7 @@
 @font-face{font-family:"Calibri Adj";src:local("Calibri Italic"),local("Calibri-Italic");font-weight:351 550;font-style:italic;size-adjust:116%}
 @font-face{font-family:"Calibri Adj";src:local("Calibri Bold Italic"),local("Calibri-BoldItalic");font-weight:551 1000;font-style:italic;size-adjust:116%}
 :root{--font-default:"Calibri Adj","Noto Sans Arabic",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
-/* advisorholidays.sa brand stylesheet v1.0.12 (v1.0.12 = v1.0.11 + on /hotels/booking-request the WhatsApp button and the pay button share one width from the theme's sm: breakpoint, the wider of the two labels, 25 Nov 2026). v1.0.11 (v1.0.11 = v1.0.10 + the «أكمل الحجز عبر واتساب» / Complete booking on WhatsApp button next to «احجز» and on /hotels/booking-request, advisor-site.js part 12, 24 Nov 2026). v1.0.10 (v1.0.10 = v1.0.9 + the /services list drawn for Jood's new service cards (an icon per kind of service, 3/2/1 columns, every card state) and the WhatsApp disc back on phones, on the right in Arabic with the help pill on the left, the floating buttons lifted over the hotel booking bar below 1280px, 20 Nov 2026). v1.0.9 (v1.0.9 = v1.0.8 + theme-update fixes, 16 Nov 2026: French guests labels on one line and the two counters on one row, the phone help pill in the floating-button tuck, the results empty state with the theme's new assistant link, no capital ::first-letter on Arabic pages (Firefox broke the letter joining), the city heading bar without a :has() (pager long task), compact multi-line hotel names on the results and on the city page's suggested hotels; review fixes 19 Nov: a tapped help pill tucked again once its menu is closed, the help menu's WhatsApp icon, the breadcrumb links' capital on English and French pages). */
+/* advisorholidays.sa brand stylesheet v1.0.13 (v1.0.13 = v1.0.12 + Jood's theme build of late December 2026: the rules that no longer matched its new markup, see the last section, 31 Dec 2026). v1.0.12 (v1.0.12 = v1.0.11 + on /hotels/booking-request the WhatsApp button and the pay button share one width from the theme's sm: breakpoint, the wider of the two labels, 25 Nov 2026). v1.0.11 (v1.0.11 = v1.0.10 + the «أكمل الحجز عبر واتساب» / Complete booking on WhatsApp button next to «احجز» and on /hotels/booking-request, advisor-site.js part 12, 24 Nov 2026). v1.0.10 (v1.0.10 = v1.0.9 + the /services list drawn for Jood's new service cards (an icon per kind of service, 3/2/1 columns, every card state) and the WhatsApp disc back on phones, on the right in Arabic with the help pill on the left, the floating buttons lifted over the hotel booking bar below 1280px, 20 Nov 2026). v1.0.9 (v1.0.9 = v1.0.8 + theme-update fixes, 16 Nov 2026: French guests labels on one line and the two counters on one row, the phone help pill in the floating-button tuck, the results empty state with the theme's new assistant link, no capital ::first-letter on Arabic pages (Firefox broke the letter joining), the city heading bar without a :has() (pager long task), compact multi-line hotel names on the results and on the city page's suggested hotels; review fixes 19 Nov: a tapped help pill tucked again once its menu is closed, the help menu's WhatsApp icon, the breadcrumb links' capital on English and French pages). */
 /* advisorholidays.sa brand stylesheet v1.0.8 (v1.0.8 = v1.0.7 + site-wide QA fixes F01-F40 as shipped and the second review's fixes (fix2: menu button ring after a tap, guests labels' capital, French map dates, phone /transport band, hotel total card), at the end of the file: phone menu, floating buttons, guests Done bar, calendars inside the window, two-line hotel names, map view, transport start prompt / phone tabs / loading lists, phone sheets, focus rings, 1536 margins, copyright, French strings, empty states, sign-in forms, blog posts and contact form). v1.0.7 = (v1.0.6 + home tabs navigate, capitalised sheet labels: EN/FR button labels in pop-ups and phone sheets start with a capital; the tabs themselves are in advisor-site.js; a spinner on a tab and a dimmed form while the tab's page loads). v1.0.6 = (v1.0.5 + the site's own drop-down look for every list and pop-up, the site's own hotel list and a narrower hotel field from 1536px, a Done bar under the date pickers, the phone-sheet tab row on the hotel results, the content card for the new about/privacy/terms block ids and the contact Subject drop-down; v1.0.5 = v1.0.4 + the optional Hotel field drawn by advisor-site.js; v1.0.4 = v1.0.3 + readable tab row on the hotel search results; v1.0.3 = v1.0.2 + new search tabs, transport/airport/services pages, template image fallbacks).
    v1.0.2 = v7 + footer app strip and coloured payment cards; v7 = v6 + font fit fixes after the Calibri switch.
    v6 = v5 + full hero photo, French search rows, Calibri font, brand-coloured social icons.
@@ -19,6 +19,7 @@
 html[dir='ltr']{--adv-dir:to right;--adv-s:0%;--adv-e:100%}
 html:lang(ar){--adv-search-title:'ابحث عن فندقك'}
 html:lang(fr){--adv-search-title:'Trouvez votre hôtel'}
+html:lang(tr){--adv-search-title:'Otelinizi bulun'}
 @media (min-width:640px){:root{--adv-hero-h:clamp(240px,40vw,400px)}}
 @media (min-width:1024px){:root{--adv-hero-h:clamp(300px,min(34vw,calc(100vh - 380px)),500px)}}
 @supports (height:100svh){@media (min-width:1024px){:root{--adv-hero-h:clamp(300px,min(34vw,calc(100svh - 380px)),500px)}}}
@@ -104,7 +105,7 @@ main .container.py-0>div>h1{position:relative;width:fit-content;max-width:100%;f
 /* page title accent (hotels: absolutely placed so the filters stay centred on the title; cities: in flow above the intro line) */
 main .container.py-0>div>h1::after{content:'';position:absolute;inset-inline-start:0;top:100%;width:72px;height:5px;margin-top:4px;border-radius:5px;background:var(--adv-grad)}
 main .container.py-0>div:not([class*='md:flex-row'])>h1::after{position:static;display:block;margin-top:12px}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){@media (forced-colors:none){main [role='heading'][aria-level='2'] span:not([style*='color']),main .container.py-0>div>h1:not([style*='color']),[data-block-id^='city-'] span[style*='clamp(22px']:not([style*='color']),[data-block-id^='city-search'] section>div.grid>div>h2,[data-block-id^='city-intro'] div.grid>div.text-center>div:first-child span,[data-block-id='contact-form'] section>div:first-child span:not([style*='color']),main>div.gap-12>div.space-y-4:not([data-block-id])>h2:first-child{background-image:var(--adv-grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}main :is([data-block-id='booking-step'],[data-block-id='newsletter']) [role='heading'][aria-level='2'] span{background:none;-webkit-text-fill-color:#fff}}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){@media (forced-colors:none){main [role='heading'][aria-level='2'] span:not([style*='color']),main .container.py-0>div>h1:not([style*='color']),[data-block-id^='city-'] span[style*='clamp(22px']:not([style*='color']),[data-block-id^='city-search'] section>div.grid>div>h2,[data-block-id^='city-intro'] div.grid>div.text-center>div:first-child span,[data-block-id='contact-form'] section>div:first-child span:not([style*='color']){background-image:var(--adv-grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}main :is([data-block-id='booking-step'],[data-block-id='newsletter']) [role='heading'][aria-level='2'] span{background:none;-webkit-text-fill-color:#fff}}}
 main :is([data-block-id='booking-step'],[data-block-id='newsletter']) [role='heading'][aria-level='2'] span{color:#fff}
 main header:has(>div>[role='heading']){row-gap:10px}
 main header:has(>div>[role='heading'])::after{content:'';order:1;flex:none;width:64px;height:4px;border-radius:4px;background:var(--adv-grad)}
@@ -115,17 +116,17 @@ main [data-block-id='booking-step'] header:has(>div>[role='heading'])::after{bac
 main [data-block-id='newsletter'] header:has(>div>[role='heading'])::after{background:rgba(255,255,255,.8)}
 main [data-block-id] span[style*='clamp(11px']{font-size:clamp(13px,.45vw + 11.5px,17px)!important}
 /* homepage: one section-title size (the blog title had its own larger clamp; phones got 19px) */
-main>div.gap-12:has(>[data-block-id^='hero-section']) [role='heading'][aria-level='2'] span[style*='clamp(']{font-size:clamp(23px,1.1vw + 17px,34px)!important;line-height:1.4}
+main>div:has(>[data-block-id^='hero-section']) [role='heading'][aria-level='2'] span[style*='clamp(']{font-size:clamp(23px,1.1vw + 17px,34px)!important;line-height:1.4}
 /* homepage section subtitles: one size per width for every section (were 13px on phones, 17-22px on desktop) */
-main>div.gap-12:has(>[data-block-id^='hero-section']) header:has(>div>[role='heading'])>div~div span[style*='clamp(']{font-size:clamp(15px,.45vw + 13.3px,19px)!important;line-height:1.6}
-main>div.gap-12:has(>[data-block-id^='hero-section']) header:has(>div>[role='heading'])>div~div p{text-wrap:balance}
+main>div:has(>[data-block-id^='hero-section']) header:has(>div>[role='heading'])>div~div span[style*='clamp(']{font-size:clamp(15px,.45vw + 13.3px,19px)!important;line-height:1.6}
+main>div:has(>[data-block-id^='hero-section']) header:has(>div>[role='heading'])>div~div p{text-wrap:balance}
 /* section title accent, city page (same bar as the home section titles; v1.0.9: drawn by the title span, no :has() on every div) */
 [data-block-id^='city-'] p>span[style*='clamp(22px']::after,[data-block-id^='city-search'] section>div.grid>div>h2::after{content:'';display:block;width:64px;height:4px;margin-top:10px;border-radius:4px;background:var(--adv-grad)}
 
 /* ===== Home: hero photo + search band ===== */
-main>div.gap-12:has(>[data-block-id^='hero-section']){row-gap:0}
-main>div.gap-12:has(>[data-block-id^='hero-section'])>[data-block-id]:not([data-block-id^='hero-section'],[data-block-id='booking-step']){padding-block:clamp(28px,3.5vw,48px)}
-main>div.gap-12:has(>[data-block-id^='hero-section'])>:is([data-block-id^='available-hotels'],[data-block-id^='landing-latest-posts']){background:var(--adv-mist)}
+main>div:has(>[data-block-id^='hero-section']){row-gap:0}
+main>div:has(>[data-block-id^='hero-section'])>[data-block-id]:not([data-block-id^='hero-section'],[data-block-id='booking-step']){padding-block:clamp(28px,3.5vw,48px)}
+main>div:has(>[data-block-id^='hero-section'])>:is([data-block-id^='available-hotels'],[data-block-id^='landing-latest-posts']){background:var(--adv-mist)}
 [data-block-id^='hero-section']>div:has([data-block-id='hotel-search']){margin-bottom:0}
 [data-block-id^='hero-section'] section:has([data-block-id='hotel-search']){height:auto;min-height:0;overflow:visible;padding-bottom:clamp(20px,2.6vw,36px);background-color:#14294A;background-image:radial-gradient(44rem 22rem at var(--adv-s) 100%,rgba(26,160,200,.28),transparent 70%),radial-gradient(44rem 22rem at var(--adv-e) 100%,rgba(232,96,74,.24),transparent 70%),linear-gradient(var(--adv-dir),var(--adv-deep));box-shadow:0 22px 40px -30px rgba(20,41,74,.8)}
 /* Owner request 2026-11-05: show the whole hero photo (no crop); the search band and everything after it move down. Height follows the photo's own ratio (948x477 today; aspect-ratio is only the pre-load fallback). */
@@ -261,13 +262,13 @@ main nav[aria-label='page'] a.bg-primary{background-image:var(--adv-btn);border-
 [data-block-id^='landing-latest-posts'] [data-slot='carousel-item'] a p{text-shadow:0 2px 14px rgba(10,20,40,.45);text-wrap:balance}
 [data-block-id^='landing-latest-posts'] [data-slot='carousel-item'] a::after{content:'';position:absolute;inset-inline:0;bottom:0;height:4px;background:var(--adv-grad);z-index:2}
 [data-block-id^='landing-latest-posts'] section>div:first-child>span{padding:4px 14px;border-radius:999px;background:#fff;color:#4A2A7A;font-size:14px;font-weight:700;box-shadow:0 6px 16px -10px rgba(20,41,74,.5)}
-[data-block-id='newsletter'] section>div.rounded-2xl{border-radius:24px;padding-block:clamp(28px,4vw,48px);color:#fff;background-color:#3A2F7E;background-image:radial-gradient(28rem 16rem at var(--adv-s) 0,rgba(26,160,200,.3),transparent 70%),radial-gradient(28rem 16rem at var(--adv-e) 100%,rgba(232,96,74,.32),transparent 70%),linear-gradient(var(--adv-dir),#1E5FA8 0%,#5B3FA0 55%,#A3347C 100%);box-shadow:0 24px 50px -28px rgba(74,42,122,.75)}
-@media (min-width:768px) and (max-width:1023.98px){[data-block-id='newsletter'] section>div.rounded-2xl>div{flex-direction:column;align-items:stretch}[data-block-id='newsletter'] form{max-width:none}}
+[data-block-id='newsletter'] section div.rounded-2xl{border-radius:24px;padding-block:clamp(28px,4vw,48px);color:#fff;background-color:#3A2F7E;background-image:radial-gradient(28rem 16rem at var(--adv-s) 0,rgba(26,160,200,.3),transparent 70%),radial-gradient(28rem 16rem at var(--adv-e) 100%,rgba(232,96,74,.32),transparent 70%),linear-gradient(var(--adv-dir),#1E5FA8 0%,#5B3FA0 55%,#A3347C 100%);box-shadow:0 24px 50px -28px rgba(74,42,122,.75)}
+@media (min-width:768px) and (max-width:1023.98px){[data-block-id='newsletter'] section div.rounded-2xl>div{flex-direction:column;align-items:stretch}[data-block-id='newsletter'] form{max-width:none}}
 @media (min-width:1024px){[data-block-id='newsletter'] header{align-items:flex-start;text-align:start}}
 [data-block-id='newsletter'] input{height:48px;border-color:#fff;border-radius:12px;background-color:#fff;color:#1A2238}
 main [data-block-id='newsletter'] form [data-slot='button'].bg-primary{height:48px;border-radius:12px;background:#fff;color:#4A2A7A;font-weight:800;box-shadow:0 12px 26px -12px rgba(0,0,0,.45)}
 main [data-block-id='newsletter'] form [data-slot='button'].bg-primary:hover{background:#F4EFFB}
-[data-block-id='newsletter'] section>div.rounded-2xl :is(input,[data-slot='button']):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:none}
+[data-block-id='newsletter'] section div.rounded-2xl :is(input,[data-slot='button']):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:none}
 [data-block-id='newsletter'] [data-slot='form-message']{color:#fff;font-weight:700}
 /* e-mail field, RTL: the input is dir=ltr and reserves its 40px icon gap on the right; the theme drew the icon on the left, under the typed text */
 html[dir='rtl'] [data-block-id='newsletter'] [data-slot='form-control']>svg{inset-inline-end:auto;inset-inline-start:12px}
@@ -318,17 +319,17 @@ main div:has(>[data-slot='sheet-trigger'])>div.absolute.inset-0.pointer-events-n
 main div:has(>[data-slot='sheet-trigger'])>[data-slot='sheet-trigger']>div.absolute.inset-0{font-size:15px;font-weight:700}
 main div.row-span-2.col-span-3>iframe{border-radius:14px}
 /* back control: same white disc as the carousel arrows */
-main div.w-7.h-7.rounded-full.cursor-pointer{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(122,69,160,.25);background:#fff;color:#4A2A7A;box-shadow:0 8px 20px -10px rgba(20,41,74,.5)}
-main div.w-7.h-7.rounded-full.cursor-pointer>svg{width:22px;height:22px;stroke-width:2}
-main div.w-7.h-7.rounded-full.cursor-pointer:hover{border-color:transparent;background-image:var(--adv-btn);color:#fff}
+main :is(div.cursor-pointer,button).w-7.h-7.rounded-full{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(122,69,160,.25);background:#fff;color:#4A2A7A;box-shadow:0 8px 20px -10px rgba(20,41,74,.5)}
+main :is(div.cursor-pointer,button).w-7.h-7.rounded-full>svg{width:22px;height:22px;stroke-width:2}
+main :is(div.cursor-pointer,button).w-7.h-7.rounded-full:hover{border-color:transparent;background-image:var(--adv-btn);color:#fff}
 /* "view map" under the address (<1024): the outlined secondary pill (was a flat purple 6px box); the link fills the pill */
 main button[data-slot='button'].bg-secondary:has(>a[href*='openstreetmap']){height:auto;margin-top:12px;padding:0;border:1.5px solid #7A45A0;border-radius:999px;background:#fff;color:#4A2A7A;font-weight:700;box-shadow:0 10px 22px -16px rgba(74,42,122,.6)}
 main button[data-slot='button'].bg-secondary:has(>a[href*='openstreetmap'])>a{align-items:center;min-height:42px;padding:8px 18px;border-radius:999px;font-size:14px}
 main button[data-slot='button'].bg-secondary:has(>a[href*='openstreetmap'])>a svg{color:#7A45A0}
 main button[data-slot='button'].bg-secondary:has(>a[href*='openstreetmap']):hover{background:#F4EFFB}
-main div.container>h2{position:relative;padding-inline-start:14px;font-weight:800;color:#14294A}
-main div.container>h2::before{content:'';position:absolute;inset-inline-start:0;top:.15em;bottom:.15em;width:4px;border-radius:4px;background:var(--adv-grad-v)}
-html:not(:lang(ar)) main div.container>h2::first-letter{text-transform:uppercase}
+main :is(div,section).container>h2{position:relative;padding-inline-start:14px;font-weight:800;color:#14294A}
+main :is(div,section).container>h2::before{content:'';position:absolute;inset-inline-start:0;top:.15em;bottom:.15em;width:4px;border-radius:4px;background:var(--adv-grad-v)}
+html:not(:lang(ar)) main :is(div,section).container>h2::first-letter{text-transform:uppercase}
 /* "إبدأ حجزك الآن" / "وسائل الراحة" fell back to the 36px global h2; match the other section titles. Amenities also sat 24px under the last room. */
 main div.container>h2:is(.mt-6,[class~='md:mt-14']){font-size:1.125rem;line-height:1.75rem}
 main div.container>h2.mt-6{margin-top:clamp(36px,4vw,48px)}
@@ -486,32 +487,7 @@ html[dir='rtl'] main nav[data-slot='pagination'] :is([data-slot='pagination-prev
 html[dir='rtl'] main nav[data-slot='pagination'] span[role='status']>span[aria-hidden='true']{direction:ltr;unicode-bidi:isolate}
 
 /* ===== Content card (about-us, privacy-policy, terms-and-conditions) ===== */
-main>div.gap-12>div.space-y-4:not([data-block-id]){--leading-normal:1.9;width:min(960px,calc(100% - 32px));margin-inline:auto;margin-block:clamp(28px,3.4vw,52px) clamp(0px,3.4vw - 32px,20px);padding:clamp(20px,4vw,48px);border:0 solid transparent;border-top-width:4px;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,var(--adv-grad) border-box;box-shadow:0 24px 50px -32px rgba(20,41,74,.45);color:#2A3350;font-size:clamp(16px,.14vw + 15px,17px)}
-main>div.gap-12>div.space-y-4:not([data-block-id])>h2{--leading-normal:1.4;margin-top:1.6em;font-size:clamp(20px,1.1vw + .9rem,28px);font-weight:800;color:#14294A}
-main>div.gap-12>div.space-y-4:not([data-block-id])>h2::after{content:'';display:block;width:56px;height:4px;margin-top:8px;border-radius:4px;background:var(--adv-grad)}
-/* the first h2 is the visible page title (the real h1 is sr-only): page-title size, gradient text (in the gradient-text block above) and accent */
-main>div.gap-12>div.space-y-4:not([data-block-id])>h2:first-child{width:fit-content;max-width:100%;margin-top:0;font-size:clamp(28px,1.6vw + 18px,40px);--leading-normal:1.3}
-main>div.gap-12>div.space-y-4:not([data-block-id])>h2:first-child::after{width:72px;height:5px;margin-top:12px;border-radius:5px}
-main>div.gap-12>div.space-y-4:not([data-block-id])>h2:first-child+p{font-size:clamp(17px,.2vw + 16px,19px);color:#1F2A44}
-main>div.gap-12>div.space-y-4:not([data-block-id]) h3{--leading-normal:1.4;font-size:1.15rem;font-weight:700;color:#14294A}
-main>div.gap-12>div.space-y-4:not([data-block-id]) :is(ul,ol){padding-inline-start:1.5em;list-style:disc}
-main>div.gap-12>div.space-y-4:not([data-block-id]) ol{list-style:decimal}
-main>div.gap-12>div.space-y-4:not([data-block-id]) li::marker{color:#7A45A0}
-main>div.gap-12>div.space-y-4:not([data-block-id]) a{color:#1E64AB;text-decoration:underline;text-underline-offset:3px}
-/* the editor's trailing empty <p> left 16px extra inside the bottom of the card */
-main>div.gap-12>div.space-y-4:not([data-block-id])>p:empty:last-child{display:none}
-main>div.gap-12>div.space-y-4:not([data-block-id])>:nth-last-child(2):has(+p:empty:last-child){margin-block-end:0}
-/* about page only (scoped by the active header/footer link, so privacy and terms keep normal bullets): the two short lists become 2-column tiles */
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-inline-start:0;list-style:none}
-@media (min-width:768px){:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul>li{position:relative;display:flex;align-items:center;min-height:60px;padding:12px 16px;padding-inline-start:54px;border:1px solid #E6E0F2;border-radius:14px;background:#fff;box-shadow:0 10px 22px -18px rgba(20,41,74,.5);color:#1F2A44;--leading-normal:1.7}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul>li::before{content:'';position:absolute;inset-inline-start:15px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--adv-grad-tile);box-shadow:0 4px 10px -4px rgba(91,63,160,.6)}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul>li::after{content:'';position:absolute;inset-inline-start:24.5px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-/* business details (second list): calm credential tiles with a gradient edge bar, no tick */
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul:last-of-type:not(:first-of-type)>li{padding-inline-start:32px;border-color:rgba(122,69,160,.16);background:var(--adv-mist);box-shadow:none;color:#14294A;font-variant-numeric:tabular-nums}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul:last-of-type:not(:first-of-type)>li::before{inset-inline-start:14px;top:14px;bottom:14px;width:4px;height:auto;margin:0;border-radius:4px;background:var(--adv-grad-v);box-shadow:none}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul:last-of-type:not(:first-of-type)>li::after{content:none}
-@media (max-width:639.98px){:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul>li{padding:12px 14px;padding-inline-start:48px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul>li::before{inset-inline-start:12px;width:24px;height:24px;margin-top:-12px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul>li::after{inset-inline-start:20.5px;width:5.5px;height:10px;margin-top:-7px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul:last-of-type:not(:first-of-type)>li{padding-inline-start:30px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:not([data-block-id])>ul:last-of-type:not(:first-of-type)>li::before{inset-inline-start:13px;width:4px;height:auto;margin:0}}
+/* v1.0.13: the rules are in "Content card, again" below (the blocks have had ids since v1.0.6) */
 
 /* ===== Contact page ===== */
 /* form card: same gradient-edged panel as the search box and content pages; its title is the visible page title, so it gets the page-title accent (72x5) */
@@ -525,7 +501,7 @@ main>div.gap-12>div.space-y-4:not([data-block-id])>:nth-last-child(2):has(+p:emp
 [data-block-id='contact-form'] :is(input[data-slot='form-control'],button[data-slot='popover-trigger'],button[data-slot='sheet-trigger']){height:48px;border-radius:12px}
 [data-block-id='contact-form'] input[data-slot='form-control']{padding-inline:14px;text-overflow:ellipsis}
 /* phones: next to the country code the phone field was ~186px (156px at 360) and cut the EN/FR placeholder mid-word; each takes a full row like the other fields */
-@media (max-width:639.98px){[data-block-id='contact-form'] div.flex:has(>div.grid>button:is([data-slot='popover-trigger'],[data-slot='sheet-trigger'])){flex-wrap:wrap;row-gap:22px}[data-block-id='contact-form'] div.flex:has(>div.grid>button:is([data-slot='popover-trigger'],[data-slot='sheet-trigger']))>div{flex:1 1 100%}}
+@media (max-width:639.98px){[data-block-id='contact-form'] div.flex.items-end:has(>div>input[type='tel']){flex-wrap:wrap;row-gap:22px}[data-block-id='contact-form'] div.flex.items-end:has(>div>input[type='tel'])>div{flex:1 1 100%}}
 [data-block-id='contact-form'] textarea{min-height:140px;padding:12px 14px;border-radius:12px;line-height:1.7}
 [data-block-id='contact-form'] :is(input[data-slot='form-control'],textarea,button[data-slot='popover-trigger'],button[data-slot='sheet-trigger']):not([aria-invalid='true']):hover{border-color:#6F5FA6}
 [data-block-id='contact-form'] :is(input,textarea):focus-visible{border-color:#7A45A0;box-shadow:0 0 0 3px rgba(122,69,160,.22)}
@@ -536,21 +512,21 @@ main>div.gap-12>div.space-y-4:not([data-block-id])>:nth-last-child(2):has(+p:emp
 @media (min-width:768px){[data-block-id='contact-form'] form button[type='submit']{min-width:200px}}
 /* details: label/value pairs on white tiles with the brand accent edge; map framed like the tiles (theme draws an inline grey 1px / 5px border) */
 @media (min-width:768px){[data-block-id='contact-info']>div{padding:18px;column-gap:24px;border:1px solid #E4DDF0;border-radius:24px;background:var(--adv-mist);box-shadow:0 18px 40px -30px rgba(20,41,74,.45)}}
-[data-block-id='contact-info']>div>div:has(>div>p.text-xs){gap:12px;padding-block:0}
-[data-block-id='contact-info'] div:has(>p.text-xs:first-child){position:relative;padding:14px 18px;padding-inline-start:22px;border:1px solid #E4DDF0;border-radius:14px;background:#fff;box-shadow:0 10px 24px -20px rgba(20,41,74,.5)}
-[data-block-id='contact-info'] div:has(>p.text-xs:first-child)::before{content:'';position:absolute;inset-block:14px;inset-inline-start:0;width:4px;border-radius:4px;background:var(--adv-grad-v)}
-[data-block-id='contact-info'] div:has(>p.text-xs:first-child)>p.text-xs{font-size:13px;font-weight:700;color:#6B3FA0}
-html:not(:lang(ar)) [data-block-id='contact-info'] div:has(>p.text-xs:first-child)>p.text-xs::first-letter{text-transform:uppercase}
-[data-block-id='contact-info'] div:has(>p.text-xs:first-child)>p:last-child{line-height:1.8;color:#2A3350}
-[data-block-id='contact-info'] div:has(>p.text-xs:first-child)>a{width:fit-content;font-weight:700;color:#14294A}
-[data-block-id='contact-info'] div:has(>p.text-xs:first-child)>a:hover{color:#5B3FA0;text-decoration:underline;text-underline-offset:3px}
+[data-block-id='contact-info']>div>div:has(>div>p:is(.text-xs,.text-muted-foreground)){gap:12px;padding-block:0}
+[data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-muted-foreground):first-child){position:relative;padding:14px 18px;padding-inline-start:22px;border:1px solid #E4DDF0;border-radius:14px;background:#fff;box-shadow:0 10px 24px -20px rgba(20,41,74,.5)}
+[data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-muted-foreground):first-child)::before{content:'';position:absolute;inset-block:14px;inset-inline-start:0;width:4px;border-radius:4px;background:var(--adv-grad-v)}
+[data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-muted-foreground):first-child)>p:is(.text-xs,.text-muted-foreground){font-size:13px;font-weight:700;color:#6B3FA0}
+html:not(:lang(ar)) [data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-muted-foreground):first-child)>p:is(.text-xs,.text-muted-foreground)::first-letter{text-transform:uppercase}
+[data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-muted-foreground):first-child)>p:last-child{line-height:1.8;color:#2A3350}
+[data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-muted-foreground):first-child)>a{width:fit-content;font-weight:700;color:#14294A}
+[data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-muted-foreground):first-child)>a:hover{color:#5B3FA0;text-decoration:underline;text-underline-offset:3px}
 [data-block-id='contact-info'] iframe{border:0!important;border-radius:14px!important;background:#E9EEF6;box-shadow:0 0 0 1px rgba(122,69,160,.2),0 14px 30px -22px rgba(20,41,74,.6)}
 /* details first, map last (phones scrolled past a 288px map to reach WhatsApp and e-mail) */
 [data-block-id='contact-info']>div>div:has(>iframe){order:1}
 /* phones: the theme's hairline under the framed form card is redundant */
 @media (max-width:767.98px){[data-block-id='contact-info']>div{border-top:0;padding-top:0;row-gap:20px}}
 /* >=1024: form and details side by side, details above the fold; the map fills the rest of the sidebar */
-@media (min-width:1024px){main div:has(>[data-block-id='contact-form']):has(>[data-block-id='contact-info']){display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.62fr);column-gap:clamp(24px,2.4vw,36px);max-width:none;padding-bottom:clamp(8px,2vw,24px)}[data-block-id='contact-info']>div{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(260px,1fr);row-gap:16px}}
+@media (min-width:1024px){main div:has(>div>div>[data-block-id='contact-form']):has(>div>div>[data-block-id='contact-info']){display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.62fr);gap:clamp(24px,2.4vw,36px);width:100%;max-width:1336px;margin-inline:auto;padding:0 16px clamp(8px,2vw,24px)}main div:has(>div>[data-block-id='contact-form'],>div>[data-block-id='contact-info']){min-width:0;padding-inline:0}main div:has(>[data-block-id='contact-form'],>[data-block-id='contact-info']){height:100%;max-width:none}main [data-block-id='contact-info']{flex:1}[data-block-id='contact-info']>div{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(260px,1fr);row-gap:16px}}
 
 /* ===== Breadcrumb ===== */
 [data-slot='breadcrumb-page']{color:#6B3FA0;font-weight:700}
@@ -585,7 +561,7 @@ main .container.mb-6>nav[data-slot='breadcrumb']{padding-top:clamp(12px,1.2vw,16
 /* 768-1279: brand block (logo, language, social) as one row above the columns instead of a centred or narrow stack beside an empty area */
 @media (min-width:768px) and (max-width:1279.98px){[data-block-id='footer']>div:first-child>div.container{flex-direction:column;gap:40px}[data-block-id='footer']>div:first-child>div.container>div:first-child{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:28px;row-gap:16px;max-width:none}[data-block-id='footer']>div:first-child>div.container>div:first-child>div:last-child{margin-top:0;margin-inline-start:auto}}
 /* French 1280-1535: the French columns need ~1000px, more than the 920px beside the brand block (the 7th social badge dropped to a second row, links broke): same stacked layout. Side by side fits again from 1536. */
-@media (min-width:1280px) and (max-width:1535.98px){html:lang(fr) [data-block-id='footer']>div:first-child>div.container{flex-direction:column;gap:40px}html:lang(fr) [data-block-id='footer']>div:first-child>div.container>div:first-child{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:28px;row-gap:16px;max-width:none}html:lang(fr) [data-block-id='footer']>div:first-child>div.container>div:first-child>div:last-child{margin-top:0;margin-inline-start:auto}}
+@media (min-width:1280px){html:lang(fr) [data-block-id='footer']>div:first-child>div.container{flex-direction:column;gap:40px}html:lang(fr) [data-block-id='footer']>div:first-child>div.container>div:first-child{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:28px;row-gap:16px;max-width:none}html:lang(fr) [data-block-id='footer']>div:first-child>div.container>div:first-child>div:last-child{margin-top:0;margin-inline-start:auto}}
 /* 768-1023: columns three-up (theme 2-up left the fifth column alone); French: the one-line "Informations sur l'entreprise" heading (240-245px) ran past its 227px
    column to the screen edge, so the third column takes its content width and the first two share the rest */
 @media (min-width:768px) and (max-width:1023.98px){[data-block-id='footer'] section{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}html:lang(fr) [data-block-id='footer'] section{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}
@@ -617,17 +593,15 @@ main .container.mb-6>nav[data-slot='breadcrumb']{padding-top:clamp(12px,1.2vw,16
    inline-start screen edge so the WhatsApp disc (bottom 80-136px, inline start) never covers them; wide gutters already give that room.
    The footer is the .container itself, so this replaces its 20px inset (96px is the most the 768 bar allows before the EN copyright wraps); --adv-cmax = the theme container's max-width at each breakpoint. */
 [data-block-id='footer']>div:last-child>footer{padding-bottom:84px}
-@media (min-width:768px){[data-block-id='footer']>div:last-child>footer{--adv-cmax:768px;--adv-wa:96px;padding-inline-start:max(20px,calc(var(--adv-wa) - (100vw - var(--adv-cmax))/2))}}
+@media (min-width:768px){[data-block-id='footer']>div:last-child>footer{--adv-cmax:min(100vw,1336px);--adv-wa:96px;padding-inline-start:max(20px,calc(var(--adv-wa) - (100vw - var(--adv-cmax))/2))}}
 /* 768-1023: the copyright and SBC seal keep one row (the wider EN/FR copyright dropped the seal under it and left the payment marks 17px lower); the payment marks give up the few px, 16px clear of the copyright */
 @media (min-width:768px) and (max-width:1023.98px){[data-block-id='footer']>div:last-child>footer{column-gap:16px}[data-block-id='footer']>div:last-child>footer>div:last-child{flex-shrink:0;column-gap:8px}[data-block-id='footer']>div:last-child>footer>div:first-child:has(>img){min-width:0;gap:6px}[data-block-id='footer']>div:last-child>footer>div:first-child:has(>img)>img{min-width:0}}
-@media (min-width:1024px){[data-block-id='footer']>div:last-child>footer{--adv-cmax:1024px;--adv-wa:112px}}
-@media (min-width:1280px){[data-block-id='footer']>div:last-child>footer{--adv-cmax:1280px}}
-@media (min-width:1536px){[data-block-id='footer']>div:last-child>footer{--adv-cmax:1536px}}
+@media (min-width:1024px){[data-block-id='footer']>div:last-child>footer{--adv-wa:112px}}
 /* phones: the four payment marks on one centred row (theme grid-cols-3 left Mastercard alone on a second row) */
 @media (max-width:767.98px){[data-block-id='footer']>div:last-child>footer>div:first-child:has(>img){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px}}
 
 /* ===== Phones ===== */
-@media (max-width:767.98px){[data-block-id='booking-step'] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}[data-block-id='booking-step'] .grid>div{gap:14px}[data-block-id='booking-step'] .grid svg{width:72px;height:72px;padding:16px;border-radius:22px}[data-block-id='newsletter'] section>div.rounded-2xl{padding-inline:20px}}
+@media (max-width:767.98px){[data-block-id='booking-step'] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}[data-block-id='booking-step'] .grid>div{gap:14px}[data-block-id='booking-step'] .grid svg{width:72px;height:72px;padding:16px;border-radius:22px}[data-block-id='newsletter'] section div.rounded-2xl{padding-inline:20px}}
 
 /* ===== Motion (only when the visitor allows it) ===== */
 @media (prefers-reduced-motion:no-preference){[data-block-id='header'] nav a::after{transition:transform .25s ease}:is(main,[data-block-id],[data-block-id='header']+div) [data-slot='button'].bg-primary{transition:background-position .4s ease,box-shadow .25s ease}main [data-slot='accordion-item']{transition:box-shadow .2s ease,border-color .2s ease}main [data-slot='accordion-item']::before{transition:opacity .2s ease}}
@@ -643,11 +617,12 @@ main .container.mb-6>nav[data-slot='breadcrumb']{padding-top:clamp(12px,1.2vw,16
 [data-block-id='footer']>div:has(img[data-theme-image*='appLinks']){--adv-fh:1270px;--adv-soon:'Coming soon';--adv-soon-fs:12px;--adv-soon-ls:.2px;border-top-width:0;background-color:#232760!important;background-image:linear-gradient(160deg,#14294A calc(var(--adv-fh)*-.9397),#182E5C calc(17.1vw - var(--adv-fh)*.4698),#2A2560 34.2vw)}
 [data-block-id='footer']>div:has(img[data-theme-image*='appLinks']):lang(ar){--adv-soon:'قريباً';--adv-soon-fs:13px;--adv-soon-ls:0}
 [data-block-id='footer']>div:has(img[data-theme-image*='appLinks']):lang(fr){--adv-soon:'Bientôt'}
+[data-block-id='footer']>div:has(img[data-theme-image*='appLinks']):lang(tr){--adv-soon:'Yakında'}
 @media (min-width:640px){[data-block-id='footer']>div:has(img[data-theme-image*='appLinks']){--adv-fh:985px}}
 @media (min-width:768px){[data-block-id='footer']>div:has(img[data-theme-image*='appLinks']){--adv-fh:760px}}
 @media (min-width:1024px){[data-block-id='footer']>div:has(img[data-theme-image*='appLinks']){--adv-fh:480px}}
 @media (min-width:1280px){[data-block-id='footer']>div:has(img[data-theme-image*='appLinks']){--adv-fh:400px}}
-@media (min-width:1280px) and (max-width:1535.98px){html:lang(fr) [data-block-id='footer']>div:has(img[data-theme-image*='appLinks']){--adv-fh:474px}}
+@media (min-width:1280px){html:lang(fr) [data-block-id='footer']>div:has(img[data-theme-image*='appLinks']){--adv-fh:474px}}
 /* one centred row: title, the "coming soon" pill while the links are pending, then the two badges (32px after the title) */
 [data-block-id='footer']>div:has(img[data-theme-image*='appLinks'])>div{position:relative;column-gap:14px;row-gap:14px;padding-block:26px 30px}
 [data-block-id='footer']>div:has(img[data-theme-image*='appLinks'])>div::before{content:'';position:absolute;top:0;inset-inline:20px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16) 22%,rgba(255,255,255,.16) 78%,rgba(255,255,255,0));pointer-events:none}
@@ -704,12 +679,9 @@ html[dir='ltr'] [data-block-id='footer']>div:has(img[data-theme-image*='appLinks
 @media (prefers-reduced-motion:no-preference){[data-block-id='hotel-search']>div>div:has(>button[data-slot='button'])>button[data-slot='button']{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}}
 @media (forced-colors:active){[data-block-id='hotel-search']>div>div:has(>button[data-slot='button'])>button[data-slot='button'].bg-primary{outline:2px solid Highlight}}
 /* home band: a translucent track on the navy gradient, white pill for the active tab, cyan icons; the track's start edge lines up with the fields
-   (container max-width/2 - its 20px gutter = --adv-tab-half) with air above it */
+   (half the theme's 1336px container less its 16px gutter = 652px) with air above it */
 [data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button']){width:auto;max-width:none;margin:16px max(20px,calc(50% - 300px)) 0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-@media (min-width:768px){[data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button']){--adv-tab-half:364px;width:fit-content;max-width:calc(100% - 40px);margin-block:clamp(22px,2.2vw,30px) 0;margin-inline:max(20px,calc(50% - var(--adv-tab-half))) auto}}
-@media (min-width:1024px){[data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button']){--adv-tab-half:492px}}
-@media (min-width:1280px){[data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button']){--adv-tab-half:620px}}
-@media (min-width:1536px){[data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button']){--adv-tab-half:748px}}
+@media (min-width:768px){[data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button']){width:fit-content;max-width:calc(100% - 32px);margin-block:clamp(22px,2.2vw,30px) 0;margin-inline:max(16px,calc(50% - 652px)) auto}}
 [data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button'])>button[data-slot='button']{color:rgba(255,255,255,.88)}
 [data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button'])>button[data-slot='button']>svg{color:#8EDCF2}
 [data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button'])>button[data-slot='button']:not(.bg-primary):hover{background:rgba(255,255,255,.12);color:#fff}
@@ -741,9 +713,11 @@ main div.container>section.md\:block>[data-block-id='hotel-search']>div>div.mb-3
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departurePlace"']){--adv-search-title:'Find your transport'}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departurePlace"']):lang(ar){--adv-search-title:'ابحث عن وسيلة تنقّلك'}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departurePlace"']):lang(fr){--adv-search-title:'Trouvez votre transport'}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departurePlace"']):lang(tr){--adv-search-title:'Ulaşımınızı bulun'}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departureStation"']){--adv-search-title:'Find your airport transfer'}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departureStation"']):lang(ar){--adv-search-title:'ابحث عن نقلك من المطار'}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departureStation"']):lang(fr){--adv-search-title:'Trouvez votre transfert aéroport'}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:has([data-theme-property*='"departureStation"']):lang(tr){--adv-search-title:'Havalimanı transferinizi bulun'}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container:not(:has(select[name='city'],[data-theme-property*='"destination"'],[data-theme-property*='"departurePlace"'],[data-theme-property*='"departureStation"'])){--adv-search-title:none}
 /* transport / airport-transfer form: a grid like the hotel form (label, 8px, 48px box in every cell, labels on one line).
    Phones: the two places and the date full width, passengers | promo code, the search button full width. 640-1023: two columns.
@@ -792,6 +766,7 @@ main [data-block-id='hotel-search'] .bg-card form:has(input[name='passengers'])>
 html:lang(ar){--adv-tr-none:'لا توجد سيارات متاحة لهذا المسار في التاريخ المختار';--adv-tr-hint:'جرّب تاريخاً آخر أو مساراً مختلفاً، أو تواصل معنا على واتساب لمساعدتك.'}
 html:lang(en){--adv-tr-none:'No vehicles available for this route on this date';--adv-tr-hint:'Try another date or route, or contact us on WhatsApp and we will help you.'}
 html:lang(fr){--adv-tr-none:'Aucun véhicule disponible pour cet itinéraire à cette date';--adv-tr-hint:'Essayez une autre date ou un autre itinéraire, ou contactez-nous sur WhatsApp pour vous aider.'}
+html:lang(tr){--adv-tr-none:'Bu tarihte bu güzergâh için araç bulunmuyor';--adv-tr-hint:'Başka bir tarih veya güzergâh deneyin ya da WhatsApp üzerinden bize yazın, yardımcı olalım.'}
 /* EN/FR breadcrumb page name is lowercase ("transportations", "transports") */
 main:has(>div.container>div.mt-8>section.h-fit.shadow-center)>div.container.mb-6 [data-slot='breadcrumb-page']{display:inline-block}
 html:not(:lang(ar)) main:has(>div.container>div.mt-8>section.h-fit.shadow-center)>div.container.mb-6 [data-slot='breadcrumb-page']::first-letter{text-transform:uppercase}
@@ -842,7 +817,7 @@ main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>section>[data-bloc
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8{column-gap:clamp(24px,2.4vw,32px)}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit){flex:1 1 0;min-width:0}
 @media (min-width:1024px){main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section.h-fit{flex:none;width:clamp(264px,22vw,300px);max-width:none}}
-@media (min-width:768px) and (max-width:1023.98px){main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section.h-fit{display:none}main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child div[data-slot='sheet-trigger'].rounded-4xl{display:flex}}
+@media (min-width:768px) and (max-width:1023.98px){main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section.h-fit{display:none}main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(div.rounded-4xl,button.rounded-pill)[data-slot='sheet-trigger']{display:flex}}
 
 /* --- filter card (sidebar and phone sheet share it) --- */
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section.h-fit{padding:20px 18px 24px;border:1px solid transparent;border-top-width:4px;border-radius:20px;background:linear-gradient(#fff,#fff) padding-box,var(--adv-grad) border-box;box-shadow:0 20px 44px -28px rgba(74,42,122,.55)}
@@ -878,15 +853,15 @@ html:not(:lang(ar)) :is(main>div.container:has(>div.mt-8>section.h-fit.shadow-ce
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child{align-items:center;flex-wrap:wrap;row-gap:12px}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child>p{font-size:clamp(20px,.9vw + 14px,26px);font-weight:800;line-height:1.35;color:#14294A}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child>p::after{content:'';display:block;width:56px;height:4px;margin-top:8px;border-radius:4px;background:var(--adv-grad)}
-main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],div[data-slot='sheet-trigger']){align-items:center;gap:8px;height:auto;min-height:40px;padding:6px 16px;border:1.5px solid #7A45A0;border-radius:999px;background:#fff;color:#4A2A7A;font-size:14px;font-weight:700;box-shadow:0 10px 22px -16px rgba(74,42,122,.6)}
-main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],div[data-slot='sheet-trigger']):hover{background:#F4EFFB}
-main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],div[data-slot='sheet-trigger']):focus-visible{outline:2px solid #8E80B8;outline-offset:3px}
-main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],div[data-slot='sheet-trigger'])::before{content:'';flex:none;width:16px;height:16px;background-color:#7A45A0;-webkit-mask:var(--adv-tr-ic) center/contain no-repeat;mask:var(--adv-tr-ic) center/contain no-repeat}
+main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],:is(div,button)[data-slot='sheet-trigger']){align-items:center;gap:8px;height:auto;min-height:40px;padding:6px 16px;border:1.5px solid #7A45A0;border-radius:999px;background:#fff;color:#4A2A7A;font-size:14px;font-weight:700;box-shadow:0 10px 22px -16px rgba(74,42,122,.6)}
+main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],:is(div,button)[data-slot='sheet-trigger']):hover{background:#F4EFFB}
+main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],:is(div,button)[data-slot='sheet-trigger']):focus-visible{outline:2px solid #8E80B8;outline-offset:3px}
+main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],:is(div,button)[data-slot='sheet-trigger'])::before{content:'';flex:none;width:16px;height:16px;background-color:#7A45A0;-webkit-mask:var(--adv-tr-ic) center/contain no-repeat;mask:var(--adv-tr-ic) center/contain no-repeat}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child button[data-slot='dialog-trigger']{--adv-tr-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='m12 2.8 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.4l6.2-.9z'/%3E%3C/svg%3E")}
 /* the theme's filter icon is a broken <filter> element: draw the sliders icon instead */
-main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child div[data-slot='sheet-trigger']{--adv-tr-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0'/%3E%3Ccircle cx='16' cy='6' r='2'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/svg%3E")}
-main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child div[data-slot='sheet-trigger']>filter{display:none}
-@media (forced-colors:active){main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],div[data-slot='sheet-trigger'])::before{background-color:ButtonText}}
+main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(div,button)[data-slot='sheet-trigger']{--adv-tr-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0'/%3E%3Ccircle cx='16' cy='6' r='2'/%3E%3Ccircle cx='10' cy='12' r='2'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/svg%3E")}
+main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(div,button)[data-slot='sheet-trigger']>filter{display:none}
+@media (forced-colors:active){main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(button[data-slot='dialog-trigger'],:is(div,button)[data-slot='sheet-trigger'])::before{background-color:ButtonText}}
 /* active filter chips: "clear all" a soft pill (was a full gradient CTA), each filter a white pill */
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div.flex-wrap{gap:8px;margin-top:16px}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div.flex-wrap>button[data-slot='button']{height:36px;padding-inline:14px;border-radius:999px;font-size:13.5px;box-shadow:none}
@@ -970,8 +945,8 @@ main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.border{gap:8px
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.border>div:first-child{font-size:16px;font-weight:800;color:#14294A}
 /* the title is the first result's route text (or "routes" when there are none); an empty one left a blank line */
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.border>div:first-child:empty{display:none}
-html:not(:lang(ar)) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.border>div:first-child::first-letter,html:not(:lang(ar)) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child div[data-slot='sheet-trigger']>span::first-letter{text-transform:uppercase}
-main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child div[data-slot='sheet-trigger']>span{display:inline-block}
+html:not(:lang(ar)) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.border>div:first-child::first-letter,html:not(:lang(ar)) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(div,button)[data-slot='sheet-trigger']>span::first-letter{text-transform:uppercase}
+main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:first-child :is(div,button)[data-slot='sheet-trigger']>span{display:inline-block}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.border div.text-muted-foreground{color:#2A3350;font-weight:600}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.border div.text-muted-foreground svg{color:#7A45A0}
 /* edit-search control: a 40px pencil disc (the theme drew a 18px settings cog) */
@@ -1134,7 +1109,7 @@ html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) mai
 html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) main div.container.mx-auto>h1+div.grid>:is(a,div).rounded-lg>div>div:nth-child(2)>p:not(.text-xs){grid-column:1;grid-row:1;display:flex;align-items:center;gap:5px;line-height:1.15;white-space:nowrap}
 html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) main div.container.mx-auto>h1+div.grid>:is(a,div).rounded-lg>div>div:nth-child(2)>p:not(.text-xs)>span:first-child{font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
 html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) main div.container.mx-auto>h1+div.grid>:is(a,div).rounded-lg>div>div:nth-child(2)>p:not(.text-xs)>span.text-sm{display:inline-flex;font-size:16px;line-height:1}
-html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) main div.container.mx-auto>h1+div.grid>:is(a,div).rounded-lg>div>div:nth-child(2)>p.text-xs{grid-column:1;grid-row:2;font-size:12.5px;font-weight:500;line-height:1.5;color:#5A5F78}
+html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) main div.container.mx-auto>h1+div.grid>:is(a,div).rounded-lg>div>div:nth-child(2)>p:is(.text-xs,.text-muted-foreground){grid-column:1;grid-row:2;font-size:12.5px;font-weight:500;line-height:1.5;color:#5A5F78}
 html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) main div.container.mx-auto>h1+div.grid>:is(a,div).rounded-lg>div>div:nth-child(2)>[data-slot='button']{grid-column:2;grid-row:1/span 2;height:40px;padding:0 18px;border:1.5px solid #7A45A0;border-radius:999px;background:#fff;color:#4A2A7A;font-size:14px;font-weight:700;box-shadow:none}
 /* a plain box (no link, no footer) stretched by a taller row-mate keeps its tile and name in the middle */
 html:has(link[rel='canonical']:is([href$='/services'],[href*='/services?'])) main div.container.mx-auto>h1+div.grid>div.rounded-lg{grid-template-rows:auto;align-content:center}
@@ -1251,6 +1226,7 @@ main>div:has(>div.container>nav [data-slot='breadcrumb-link'][href$='/services']
 :root:has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'No packages are available for these dates yet.';max-width:30em;font-size:16px;font-weight:700;line-height:1.6;color:#14294A;text-wrap:balance}
 html:lang(ar):has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'لا توجد باقات متاحة لهذه التواريخ حالياً.'}
 html:lang(fr):has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'Aucun forfait disponible pour ces dates pour le moment.'}
+html:lang(tr):has(link[rel='canonical'][href*='/packages/']) main div.container>div.flex>section>div:last-child>div:first-child:empty::after{content:'Bu tarihler için henüz paket bulunmuyor.'}
 /* phones: the search summary bar is a 48px field, the filter control an outlined pill */
 :root:has(link[rel='canonical'][href*='/packages/']) main div.container>[data-slot='sheet-trigger']{min-height:48px;justify-content:center;padding:10px 14px;border-color:#8E80B8;border-radius:12px;background:#fff;color:#1A2238;box-shadow:0 10px 22px -18px rgba(20,41,74,.6)}
 :root:has(link[rel='canonical'][href*='/packages/']) main div.container>[data-slot='sheet-trigger'] :is(svg,span){color:#1A2238}
@@ -1299,6 +1275,7 @@ html:lang(fr):has(link[rel='canonical'][href*='/packages/']) main div.container>
 html:lang(ar){--adv-tr-noopt:'لا توجد خيارات متاحة حالياً'}
 html:lang(en){--adv-tr-noopt:'No options available yet'}
 html:lang(fr){--adv-tr-noopt:'Aucune option disponible pour le moment'}
+html:lang(tr){--adv-tr-noopt:'Şu anda seçenek yok'}
 :root:has(input[name='passengers'],main>div.container>div.mt-8>section.h-fit.shadow-center) [data-slot='select-content']:has([data-slot='select-group']:empty) [data-reka-select-viewport]{height:auto}
 :root:has(input[name='passengers'],main>div.container>div.mt-8>section.h-fit.shadow-center) [data-slot='select-content'] [data-slot='select-group']:empty::after{content:var(--adv-tr-noopt);display:block;padding:10px 12px;font-size:14px;color:#5A5F78}
 :root:has(input[name='passengers'],main>div.container>div.mt-8>section.h-fit.shadow-center) [data-slot='sheet-content'] [role='radiogroup']:empty::after{content:var(--adv-tr-noopt);display:block;padding:28px 16px;border:1px dashed #D9CCEF;border-radius:14px;background:var(--adv-mist);text-align:center;font-size:15px;font-weight:600;color:#46506A}
@@ -1331,10 +1308,10 @@ img:is([src*='/templates/star.avif'],[src*='templates%2Fstar.avif']){content:url
 /* "Ask the assistant" launcher (fixed pill at the bottom inline end, rendered outside main and outside any block, so the brand button rule never
    reached it): the brand gradient of every other primary button instead of the theme's flat blue, bold label, and the same white ring as the
    WhatsApp disc so both floating controls read as one pair on the navy search band and on white pages. */
-button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *){border-color:transparent;background-image:var(--adv-btn);background-size:180% 100%;background-position:0 50%;background-origin:border-box;color:#fff;font-weight:700;box-shadow:0 0 0 2px #fff,0 12px 26px -10px rgba(91,63,160,.8)}
-button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *):hover{background-position:100% 50%;box-shadow:0 0 0 2px #fff,0 14px 28px -10px rgba(176,48,111,.75)}
-button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *):focus-visible{outline:3px solid #8EDCF2;outline-offset:3px;box-shadow:0 0 0 2px #fff}
-@media (prefers-reduced-motion:no-preference){button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *){transition:background-position .4s ease,box-shadow .25s ease}}
+:is(button[data-slot='button'].fixed.rounded-full.bg-primary,[data-floating-help='assistant']):not(main *){border-color:transparent;background-image:var(--adv-btn);background-size:180% 100%;background-position:0 50%;background-origin:border-box;color:#fff;font-weight:700;box-shadow:0 0 0 2px #fff,0 12px 26px -10px rgba(91,63,160,.8)}
+:is(button[data-slot='button'].fixed.rounded-full.bg-primary,[data-floating-help='assistant']):not(main *):hover{background-position:100% 50%;box-shadow:0 0 0 2px #fff,0 14px 28px -10px rgba(176,48,111,.75)}
+:is(button[data-slot='button'].fixed.rounded-full.bg-primary,[data-floating-help='assistant']):not(main *):focus-visible{outline:3px solid #8EDCF2;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+@media (prefers-reduced-motion:no-preference){:is(button[data-slot='button'].fixed.rounded-full.bg-primary,[data-floating-help='assistant']):not(main *){transition:background-position .4s ease,box-shadow .25s ease}}
 
 /* Phones: the taller search band (tab row + transport forms) put the WhatsApp disc (theme: 56px, 80px up, 32px in) over field labels and inputs
    at first view, half a row above the assistant pill. Below 768 the disc takes the pill's own row, size and inset (48px / 16px below 640,
@@ -1342,11 +1319,11 @@ button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *):focus-visib
    instead of two. The blog post's floating "book now" pill (theme 144px up, stacked above the old disc) moves down to sit 12px above it. */
 @media (max-width:767.98px){
 [data-block-id='whatsapp-chat']{bottom:max(1rem,env(safe-area-inset-bottom));inset-inline-start:16px;width:48px;height:48px}
-main button[data-slot='button'].fixed.rounded-full{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 60px)}
+main button[data-slot='button'].fixed:is(.rounded-full,.rounded-pill){bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 60px)}
 }
 @media (min-width:640px) and (max-width:767.98px){
 [data-block-id='whatsapp-chat']{inset-inline-start:24px;width:56px;height:56px}
-main button[data-slot='button'].fixed.rounded-full{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 68px);inset-inline-start:24px}
+main button[data-slot='button'].fixed:is(.rounded-full,.rounded-pill){bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 68px);inset-inline-start:24px}
 }
 
 /* ===== Hotel picker: the optional "Hotel" field after the destination (advisor-site.js part 2, owner request 2026-11-13; v1.0.6 list and widths) =====
@@ -1361,24 +1338,24 @@ main button[data-slot='button'].fixed.rounded-full{bottom:calc(max(1rem,env(safe
    Layout: one row of six fields from 1280px; from 1536px the hotel keeps about its 1280 width (256px) and the space it gave back becomes side margin
    (home band: tabs, heading and form narrow together; search cards: the fields start at the card's inline start, under the tab row); 1024-1279 two rows of three in every language;
    640-1023 the theme's two columns; phones the stack, the hotel under the destination. */
-[data-block-id='hotel-search'] [data-adv-hotel]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:8px;min-width:0}
-[data-block-id='hotel-search'] [data-adv-hotel]>label{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hotel-box{position:relative;min-width:0;--adv-hf-h:40px;--adv-hf-r:6px;--adv-hf-ch:14px}
-[data-block-id='hotel-search'] [data-adv-hotel] select{display:none!important}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:8px;min-width:0}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel]>label{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hotel-box{position:relative;min-width:0;--adv-hf-h:40px;--adv-hf-r:6px;--adv-hf-ch:14px}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] select{display:none!important}
 /* the box: the theme's phone trigger (results phone sheet): 40px, theme border, 6px corners, white, accent on hover, offset ring on keyboard focus */
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger{-webkit-appearance:none;appearance:none;display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;height:var(--adv-hf-h);margin:0;padding-block:0;padding-inline:14px calc(22px + var(--adv-hf-ch));border:1px solid var(--border);border-radius:var(--adv-hf-r);background-color:var(--background);background-image:none;color:var(--foreground);box-shadow:none;outline:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:start;text-transform:none;white-space:nowrap;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-value{display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:start}
-@media (prefers-reduced-motion:no-preference){[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger{transition:color .15s,background-color .15s,border-color .15s,box-shadow .15s}}
-@media (hover:hover){[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger:enabled:hover{background-color:var(--accent)}}
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger:focus-visible{outline:none;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--ring)}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger{-webkit-appearance:none;appearance:none;display:flex;align-items:center;box-sizing:border-box;width:100%;min-width:0;height:var(--adv-hf-h);margin:0;padding-block:0;padding-inline:14px calc(22px + var(--adv-hf-ch));border:1px solid var(--border);border-radius:var(--adv-hf-r);background-color:var(--background);background-image:none;color:var(--foreground);box-shadow:none;outline:none;font-family:inherit;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:start;text-transform:none;white-space:nowrap;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-value{display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:start}
+@media (prefers-reduced-motion:no-preference){:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger{transition:color .15s,background-color .15s,border-color .15s,box-shadow .15s}}
+@media (hover:hover){:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger:enabled:hover{background-color:var(--accent)}}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger:focus-visible{outline:none;box-shadow:0 0 0 2px var(--background),0 0 0 4px var(--ring)}
 /* chevron (lucide chevron-down, as in the destination trigger): 14px in the text colour on phones, 16px muted at half strength from 768 */
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hotel-box::after{content:'';position:absolute;top:50%;inset-inline-end:15px;width:var(--adv-hf-ch);height:var(--adv-hf-ch);margin-top:calc(var(--adv-hf-ch) / -2);background-color:var(--foreground);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hotel-box::after{content:'';position:absolute;top:50%;inset-inline-end:15px;width:var(--adv-hf-ch);height:var(--adv-hf-ch);margin-top:calc(var(--adv-hf-ch) / -2);background-color:var(--foreground);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 @media (min-width:768px){
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hotel-box{--adv-hf-h:44px;--adv-hf-ch:16px}
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger{border-color:var(--input);background-color:transparent;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger:enabled:hover{background-color:transparent}
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent),0 1px 2px 0 rgba(0,0,0,.05)}
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hotel-box::after{background-color:var(--muted-foreground);opacity:.5}}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hotel-box{--adv-hf-h:44px;--adv-hf-ch:16px}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger{border-color:var(--input);background-color:transparent;box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger:enabled:hover{background-color:transparent}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger:focus-visible{border-color:var(--ring);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 50%,transparent),0 1px 2px 0 rgba(0,0,0,.05)}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hotel-box::after{background-color:var(--muted-foreground);opacity:.5}}
 /* home band: the 48px white box with the soft drop shadow, lilac edge on hover, cyan ring on keyboard focus */
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-adv-hotel] .adv-hotel-box{--adv-hf-h:48px;--adv-hf-r:12px}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-adv-hotel] .adv-hl-trigger{border-color:#fff;background-color:#fff;color:#1A2238;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
@@ -1393,16 +1370,16 @@ main [data-block-id='hotel-search'] .bg-card [data-adv-hotel] .adv-hl-trigger{bo
 main [data-block-id='hotel-search'] .bg-card [data-adv-hotel] .adv-hl-trigger:enabled:hover{border-color:#6F5FA6;background-color:#fff}
 main [data-block-id='hotel-search'] .bg-card [data-adv-hotel] .adv-hl-trigger:focus-visible{border-color:#8E80B8;outline:2px solid #8E80B8;outline-offset:2px}
 /* list open: the box keeps its hover edge while the pointer and focus are in the list */
-[data-block-id='hotel-search'] [data-adv-hotel][data-adv-open] .adv-hl-trigger{border-color:var(--ring)}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel][data-adv-open] .adv-hl-trigger{border-color:var(--ring)}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-adv-hotel][data-adv-open] .adv-hl-trigger{border-color:#C9B6E6}
 main [data-block-id='hotel-search'] .bg-card [data-adv-hotel][data-adv-open] .adv-hl-trigger{border-color:#6F5FA6}
 /* no hotels in this destination / list loading: a quiet, still readable box (the theme's half opacity left the message at about 2:1 on the band) */
-[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger:disabled{cursor:not-allowed;border-color:var(--border);background-color:#F5F3F9;color:#5A5F78;box-shadow:none}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger:disabled{cursor:not-allowed;border-color:var(--border);background-color:#F5F3F9;color:#5A5F78;box-shadow:none}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-adv-hotel] .adv-hl-trigger:disabled{border-color:transparent;background-color:rgba(255,255,255,.8);color:#3F475E;box-shadow:none}
 main [data-block-id='hotel-search'] .bg-card [data-adv-hotel] .adv-hl-trigger:disabled{border-color:#D9D2E6;background-color:#F5F3F9;color:#5A5F78;box-shadow:none}
-[data-block-id='hotel-search'] [data-adv-hotel]:not([data-adv-state='ready']) .adv-hotel-box::after{opacity:.35}
+:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel]:not([data-adv-state='ready']) .adv-hotel-box::after{opacity:.35}
 /* Windows high contrast: the chevron is a mask on a background, which forced colours would repaint; draw it in the system text colour (grey when disabled) */
-@media (forced-colors:active){[data-block-id='hotel-search'] [data-adv-hotel] .adv-hotel-box::after{forced-color-adjust:none;background-color:CanvasText!important;opacity:1!important}[data-block-id='hotel-search'] [data-adv-hotel]:has(.adv-hl-trigger:disabled) .adv-hotel-box::after{background-color:GrayText!important}[data-block-id='hotel-search'] [data-adv-hotel] .adv-hl-trigger:disabled{color:GrayText}}
+@media (forced-colors:active){:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hotel-box::after{forced-color-adjust:none;background-color:CanvasText!important;opacity:1!important}:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel]:has(.adv-hl-trigger:disabled) .adv-hotel-box::after{background-color:GrayText!important}:is([data-block-id='hotel-search'],[data-slot='sheet-content']) [data-adv-hotel] .adv-hl-trigger:disabled{color:GrayText}}
 
 /* --- the hotel list (div[data-adv-pop].adv-hl-pop, put in <body> or in the open sheet and positioned under the field by the script) ---
    The site's drop-down look: white panel, lilac edge, 12px corners, soft navy shadow, above the sticky header and the floating buttons; a search box;
@@ -1460,36 +1437,16 @@ main [data-block-id='hotel-search'] .bg-card [data-adv-hotel] .adv-hl-trigger:di
 /* >=1280: one row everywhere; destination narrower, hotel medium, a compact search button (two balanced lines if a longer label is ever set) */
 @media (min-width:1280px){
 [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden]))>button[type='submit']{padding-inline:12px;white-space:normal;line-height:1.15;text-wrap:balance}
-[data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,150fr) minmax(0,236fr) minmax(0,300fr) minmax(0,214fr) minmax(0,146fr) minmax(0,134fr)}
-html[dir='ltr'] [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,172fr) minmax(0,160fr) minmax(0,330fr) minmax(0,248fr) minmax(0,166fr) minmax(0,104fr)}
-html[dir='ltr']:lang(fr) [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,130fr) minmax(0,156fr) minmax(0,326fr) minmax(0,278fr) minmax(0,170fr) minmax(0,120fr)}
-main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,146fr) minmax(0,222fr) minmax(0,298fr) minmax(0,210fr) minmax(0,140fr) minmax(0,130fr);grid-template-columns:var(--adv-hcols)}
-html[dir='ltr'] main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,172fr) minmax(0,140fr) minmax(0,328fr) minmax(0,246fr) minmax(0,164fr) minmax(0,96fr);grid-template-columns:var(--adv-hcols)}
-html[dir='ltr']:lang(fr) main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hgap:8px;column-gap:var(--adv-hgap);--adv-hcols:minmax(0,130fr) minmax(0,154fr) minmax(0,310fr) minmax(0,276fr) minmax(0,192fr) minmax(0,104fr);grid-template-columns:var(--adv-hcols)}}
-/* >=1536 (the container grows from 1240 to 1496px: 1536 laptops, 1920 desktops, and 1920 screens at 125%): the hotel keeps about its 1280 width (256px,
-   room for "All hotels" and about 25 letters of a name), the other fields keep their v1.0.5 widths here (the French promo placeholder whole), and nothing
-   else grows: the width the hotel gave back becomes side margin.
-   Home band: tabs row, heading and form narrow together to what the six fields need and stay centred (on every tab, so the row never jumps when a tab is
-   clicked; the transport forms get the room they have at 1280-1535 or more). */
-@media (min-width:1536px){
-[data-block-id^='hero-section'] [data-block-id='hotel-search']{--adv-hb-w:1320px}
-html[dir='ltr'] [data-block-id^='hero-section'] [data-block-id='hotel-search']{--adv-hb-w:1376px}
-html[dir='ltr']:lang(fr) [data-block-id^='hero-section'] [data-block-id='hotel-search']{--adv-hb-w:1424px}
-[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form>.container{max-width:calc(var(--adv-hb-w) + 40px)}
-[data-block-id^='hero-section'] [data-block-id='hotel-search']>div>div:has(>button[data-slot='button']){--adv-tab-half:calc(var(--adv-hb-w) / 2)}
-[data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,160fr) minmax(0,256fr) minmax(0,310fr) minmax(0,224fr) minmax(0,156fr) minmax(0,154fr)}
-html[dir='ltr'] [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,180fr) minmax(0,256fr) minmax(0,340fr) minmax(0,256fr) minmax(0,170fr) minmax(0,114fr)}
-html[dir='ltr']:lang(fr) [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,140fr) minmax(0,256fr) minmax(0,340fr) minmax(0,286fr) minmax(0,214fr) minmax(0,128fr)}
-/* search cards (results page, /transport in Hotels mode): the card stays as wide as the breadcrumb, tab row and results around it (the page's
-   column); the six fields keep their widths and start at its inline start, so the destination stays under the Hotels tab as in v1.0.5, and the
-   width the hotel gave back is left at the card's inline end (fix: centred, the fields had moved 98px (Arabic) / 64px (English) in from the tab) */
-main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){max-width:1300px;margin-inline:0 auto;--adv-hcols:minmax(0,156fr) minmax(0,256fr) minmax(0,308fr) minmax(0,220fr) minmax(0,150fr) minmax(0,150fr);grid-template-columns:var(--adv-hcols)}
-html[dir='ltr'] main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){max-width:1368px;--adv-hcols:minmax(0,180fr) minmax(0,256fr) minmax(0,338fr) minmax(0,254fr) minmax(0,172fr) minmax(0,108fr);grid-template-columns:var(--adv-hcols)}
-html[dir='ltr']:lang(fr) main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){max-width:1406px;--adv-hgap:12px;column-gap:var(--adv-hgap);--adv-hcols:minmax(0,136fr) minmax(0,256fr) minmax(0,330fr) minmax(0,284fr) minmax(0,216fr) minmax(0,124fr);grid-template-columns:var(--adv-hcols)}}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,202fr) minmax(0,204fr) minmax(0,298fr) minmax(0,242fr) minmax(0,130fr) minmax(0,104fr)}
+html[dir='ltr'] [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,190fr) minmax(0,182fr) minmax(0,278fr) minmax(0,252fr) minmax(0,168fr) minmax(0,110fr)}
+html[dir='ltr']:lang(fr) [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,170fr) minmax(0,168fr) minmax(0,252fr) minmax(0,270fr) minmax(0,212fr) minmax(0,108fr)}
+main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,195fr) minmax(0,196fr) minmax(0,296fr) minmax(0,241fr) minmax(0,122fr) minmax(0,96fr);grid-template-columns:var(--adv-hcols)}
+html[dir='ltr'] main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,180fr) minmax(0,174fr) minmax(0,272fr) minmax(0,250fr) minmax(0,166fr) minmax(0,104fr);grid-template-columns:var(--adv-hcols)}
+html[dir='ltr']:lang(fr) main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hgap:8px;column-gap:var(--adv-hgap);--adv-hcols:minmax(0,168fr) minmax(0,166fr) minmax(0,248fr) minmax(0,268fr) minmax(0,212fr) minmax(0,104fr);grid-template-columns:var(--adv-hcols)}}
 /* French 1280-1535 (one row of six in a 1240px container): in the search cards the stay range is 9px wider than its box in Noto (Macs, phones) and the
    promo placeholder longer than its box in both fonts; that was so on /hotels/search in v1.0.5 and /transport now has the same card. The range takes a
    second balanced line inside the 48px box when it does not fit (one line as before in Calibri), and a placeholder that does not fit ends in an ellipsis. */
-@media (min-width:1280px) and (max-width:1535.98px){
+@media (min-width:1280px){
 html:lang(fr) main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden]))>div [role='button']>div.h-11>span.truncate{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;padding-block:2px;white-space:normal;text-overflow:clip;line-height:1.3;text-wrap:balance}
 html:lang(fr) [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])) input[data-slot='form-control']{text-overflow:ellipsis}}
 /* /transport in Hotels mode: the transport card's own grid (sized for the transport forms, and more specific) was also laid on the hotel form there:
@@ -1750,34 +1707,34 @@ html:lang(fr) [data-block-id^='hero-section'] [data-block-id='hotel-search'] for
    (the header, breadcrumb, footer and the contact card all sit 20px in), not 16px; and it is 880px wide, not 960: about the site's own article
    column (blog posts: max-w-4xl, 896px), so a full line holds about 95 characters in English and French and 110 in Arabic, as in a blog post
    (102 there); the raw pages ran 180-250 at 1440-1920. */
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']){--leading-normal:1.9;width:min(880px,calc(100% - 40px));margin-inline:auto;margin-block:clamp(28px,3.4vw,52px) clamp(0px,3.4vw - 32px,20px);padding:clamp(20px,4vw,48px);border:0 solid transparent;border-top-width:4px;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,var(--adv-grad) border-box;box-shadow:0 24px 50px -32px rgba(20,41,74,.45);color:#2A3350;font-size:clamp(16px,.14vw + 15px,17px)}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2{--leading-normal:1.4;margin-top:1.6em;font-size:clamp(20px,1.1vw + .9rem,28px);font-weight:800;color:#14294A}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2::after{content:'';display:block;width:56px;height:4px;margin-top:8px;border-radius:4px;background:var(--adv-grad)}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']){--leading-normal:1.9;width:min(880px,calc(100% - 40px));margin-inline:auto;margin-block:clamp(28px,3.4vw,52px) clamp(0px,3.4vw - 32px,20px);padding:clamp(20px,4vw,48px);border:0 solid transparent;border-top-width:4px;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,var(--adv-grad) border-box;box-shadow:0 24px 50px -32px rgba(20,41,74,.45);color:#2A3350;font-size:clamp(16px,.14vw + 15px,17px)}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2{--leading-normal:1.4;margin-top:1.6em;font-size:clamp(20px,1.1vw + .9rem,28px);font-weight:800;color:#14294A}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2::after{content:'';display:block;width:56px;height:4px;margin-top:8px;border-radius:4px;background:var(--adv-grad)}
 /* the first h2 is the visible page title (the real h1 is sr-only): page-title size, gradient text (in the gradient-text block above) and accent */
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child{width:fit-content;max-width:100%;margin-top:0;font-size:clamp(28px,1.6vw + 18px,40px);--leading-normal:1.3}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child::after{width:72px;height:5px;margin-top:12px;border-radius:5px}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child+p{font-size:clamp(17px,.2vw + 16px,19px);color:#1F2A44}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) h3{--leading-normal:1.4;font-size:1.15rem;font-weight:700;color:#14294A}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) :is(ul,ol){padding-inline-start:1.5em;list-style:disc}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) ol{list-style:decimal}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) li::marker{color:#7A45A0}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) a{color:#1E64AB;text-decoration:underline;text-underline-offset:3px}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child{width:fit-content;max-width:100%;margin-top:0;font-size:clamp(28px,1.6vw + 18px,40px);--leading-normal:1.3}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child::after{width:72px;height:5px;margin-top:12px;border-radius:5px}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child+p{font-size:clamp(17px,.2vw + 16px,19px);color:#1F2A44}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) h3{--leading-normal:1.4;font-size:1.15rem;font-weight:700;color:#14294A}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) :is(ul,ol){padding-inline-start:1.5em;list-style:disc}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) ol{list-style:decimal}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) li::marker{color:#7A45A0}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) a{color:#1E64AB;text-decoration:underline;text-underline-offset:3px}
 /* the editor's trailing empty <p> left 16px extra inside the bottom of the card */
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>p:empty:last-child{display:none}
-main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>:nth-last-child(2):has(+p:empty:last-child){margin-block-end:0}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>p:empty:last-child{display:none}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>:nth-last-child(2):has(+p:empty:last-child){margin-block-end:0}
 /* about page only (scoped by the active header/footer link, so privacy and terms keep normal bullets): the two short lists become 2-column tiles */
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-inline-start:0;list-style:none}
-@media (min-width:768px){:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li{position:relative;display:flex;align-items:center;min-height:60px;padding:12px 16px;padding-inline-start:54px;border:1px solid #E6E0F2;border-radius:14px;background:#fff;box-shadow:0 10px 22px -18px rgba(20,41,74,.5);color:#1F2A44;--leading-normal:1.7}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::before{content:'';position:absolute;inset-inline-start:15px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--adv-grad-tile);box-shadow:0 4px 10px -4px rgba(91,63,160,.6)}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::after{content:'';position:absolute;inset-inline-start:24.5px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-inline-start:0;list-style:none}
+@media (min-width:768px){:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li{position:relative;display:flex;align-items:center;min-height:60px;padding:12px 16px;padding-inline-start:54px;border:1px solid #E6E0F2;border-radius:14px;background:#fff;box-shadow:0 10px 22px -18px rgba(20,41,74,.5);color:#1F2A44;--leading-normal:1.7}
+:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::before{content:'';position:absolute;inset-inline-start:15px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--adv-grad-tile);box-shadow:0 4px 10px -4px rgba(91,63,160,.6)}
+:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::after{content:'';position:absolute;inset-inline-start:24.5px;top:50%;width:6px;height:11px;margin-top:-8px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 /* business details (second list): calm credential tiles with a gradient edge bar, no tick */
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li{padding-inline-start:32px;border-color:rgba(122,69,160,.16);background:var(--adv-mist);box-shadow:none;color:#14294A;font-variant-numeric:tabular-nums}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li::before{inset-inline-start:14px;top:14px;bottom:14px;width:4px;height:auto;margin:0;border-radius:4px;background:var(--adv-grad-v);box-shadow:none}
-:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li::after{content:none}
-@media (max-width:639.98px){:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li{padding:12px 14px;padding-inline-start:48px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::before{inset-inline-start:12px;width:24px;height:24px;margin-top:-12px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::after{inset-inline-start:20.5px;width:5.5px;height:10px;margin-top:-7px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li{padding-inline-start:30px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li::before{inset-inline-start:13px;width:4px;height:auto;margin:0}}
+:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li{padding-inline-start:32px;border-color:rgba(122,69,160,.16);background:var(--adv-mist);box-shadow:none;color:#14294A;font-variant-numeric:tabular-nums}
+:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li::before{inset-inline-start:14px;top:14px;bottom:14px;width:4px;height:auto;margin:0;border-radius:4px;background:var(--adv-grad-v);box-shadow:none}
+:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li::after{content:none}
+@media (max-width:639.98px){:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li{padding:12px 14px;padding-inline-start:48px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::before{inset-inline-start:12px;width:24px;height:24px;margin-top:-12px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul>li::after{inset-inline-start:20.5px;width:5.5px;height:10px;margin-top:-7px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li{padding-inline-start:30px}:root:has(:is([data-block-id='header'],[data-block-id='footer']) a[aria-current='page'][href$='/about-us']) main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>ul:last-of-type:not(:first-of-type)>li::before{inset-inline-start:13px;width:4px;height:auto;margin:0}}
 /* the page title in the brand gradient text, as in the heading block of v1.0.5 */
-@supports ((-webkit-background-clip:text) or (background-clip:text)){@media (forced-colors:none){main>div.gap-12>div.space-y-4:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child{background-image:var(--adv-grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){@media (forced-colors:none){main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2:first-child{background-image:var(--adv-grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}}}
 
 /* --- Contact page: Subject drop-down, "Other" text and the optional hotel (advisor-site.js part 5) ---
    Markup from the script, inside the theme's Subject form item (marked [data-adv-subject]; the theme's own label and input stay there, hidden,
@@ -1892,21 +1849,21 @@ html:not(:lang(ar)) [data-slot='sheet-content'] button[data-slot='sheet-trigger'
 button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *){width:48px;min-width:48px;height:48px;padding:0;gap:0;inset-inline-end:16px}
 button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *)>:not(svg){position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *)>svg{width:22px;height:22px;margin:0}
-main button[data-slot='button'].fixed.rounded-full{inset-inline-end:auto;inset-inline-start:16px;bottom:max(1rem,env(safe-area-inset-bottom))}
+main button[data-slot='button'].fixed:is(.rounded-full,.rounded-pill){inset-inline-end:auto;inset-inline-start:16px;bottom:max(1rem,env(safe-area-inset-bottom))}
 }
 @media (min-width:640px) and (max-width:767.98px){
 [data-block-id='whatsapp-chat']{inset-inline-end:24px;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 64px);width:48px;height:48px}
 button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *){inset-inline-end:24px}
-main button[data-slot='button'].fixed.rounded-full{inset-inline-start:24px;bottom:max(1rem,env(safe-area-inset-bottom))}
+main button[data-slot='button'].fixed:is(.rounded-full,.rounded-pill){inset-inline-start:24px;bottom:max(1rem,env(safe-area-inset-bottom))}
 }
-:is([data-block-id='whatsapp-chat'],button[data-slot='button'].fixed.rounded-full)[data-adv-tuck]{opacity:0;visibility:hidden;pointer-events:none}
+:is([data-block-id='whatsapp-chat'],button[data-slot='button'].fixed.rounded-full,[data-floating-help='assistant'])[data-adv-tuck]{opacity:0;visibility:hidden;pointer-events:none}
 /* v1.0.9: the theme's phone help pill («مساعدة» / Help, [data-floating-help-menu]) is tucked by the same rules (never while its menu is open,
    the focus is in its menu or it has the keyboard focus); faded only, so a keyboard still reaches it, and it shows again at once when focused
    from the keyboard. A tap leaves it focused (Chromium, Firefox) without :focus-visible: it fades again once its menu is closed (review fix). */
 [data-floating-help-menu]>button.fixed[data-adv-tuck]:not(:focus){opacity:0;pointer-events:none}
 [data-floating-help-menu]>button.fixed[data-adv-tuck]:focus:not(:focus-visible){opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){[data-floating-help-menu]>button.fixed{transition:opacity .2s ease}}
-@media (prefers-reduced-motion:no-preference){:is([data-block-id='whatsapp-chat'],button[data-slot='button'].fixed.rounded-full){transition:opacity .2s ease,visibility .2s,transform .18s ease,box-shadow .18s ease,background-position .4s ease}}
+@media (prefers-reduced-motion:no-preference){:is([data-block-id='whatsapp-chat'],button[data-slot='button'].fixed.rounded-full,[data-floating-help='assistant']){transition:opacity .2s ease,visibility .2s,transform .18s ease,box-shadow .18s ease,background-position .4s ease}}
 /* v1.0.10 (owner, 20 Nov 2026): the WhatsApp and assistant buttons may step aside while they cover something, but never go away, on any
    screen; WhatsApp on one side and the assistant on the other, as the theme had them (Arabic: WhatsApp on the right, the assistant on the
    left; mirrored on English and French pages). Desktop already is. Phones: since Jood's update of 15 Nov the theme hides the WhatsApp disc
@@ -1932,7 +1889,7 @@ html[data-adv-lift] [data-floating-help-menu] [popover]{bottom:calc(var(--adv-fl
 html[data-adv-lift] a[data-block-id='whatsapp-chat']{bottom:calc(var(--adv-float-lift,0px) + 12px);z-index:40}
 }
 @media (min-width:768px) and (max-width:1279.98px){
-html[data-adv-lift] button[data-slot='button'].fixed.rounded-full.bg-primary:not(main *){display:inline-flex;bottom:calc(var(--adv-float-lift,0px) + 12px)}
+html[data-adv-lift] :is(button[data-slot='button'].fixed.rounded-full.bg-primary,[data-floating-help='assistant']):not(main *){display:inline-flex;bottom:calc(var(--adv-float-lift,0px) + 12px)}
 }
 
 /* --- F03 guests and rooms pop-over: the Done bar (advisor-site.js part 7) is the calendar's bar. The pop-over is capped to the room left in
@@ -1982,25 +1939,21 @@ html[dir='ltr'] main [data-block-id] :is(h3.truncate:has(>a[href*='/hotels/']),a
 
 /* city page suggested hotels at 1280-1535 (one row: photo, text, price): the text column was 217px between a 288px photo and a 224px price
    column that is empty at the top; a 240px photo and a price column sized to its content give the name and address about 330px */
-@media (min-width:1280px) and (max-width:1535.98px){
+@media (min-width:1280px){
 [data-block-id^='city-search'] article>div.relative.shrink-0:has([data-slot='carousel']){width:15rem}
 [data-block-id^='city-search'] article [data-slot='hotel-price-column']{width:auto;min-width:9.5rem;max-width:12rem}}
 
 /* --- F07 map view (results "show map" sheet, portalled outside main): the search card gets the results card's one-row layout (the theme's
        12-column grid left six 90px cells with cut values), and Leaflet's zoom buttons move below the sheet's close button. --- */
 @media (min-width:1280px){
-[role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:8px;--adv-hcols:minmax(0,146fr) minmax(0,222fr) minmax(0,298fr) minmax(0,210fr) minmax(0,140fr) minmax(0,130fr);grid-template-columns:var(--adv-hcols)}
-html[dir='ltr'] [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,172fr) minmax(0,140fr) minmax(0,328fr) minmax(0,246fr) minmax(0,164fr) minmax(0,96fr)}
+[role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:8px;--adv-hcols:minmax(0,195fr) minmax(0,196fr) minmax(0,296fr) minmax(0,241fr) minmax(0,122fr) minmax(0,96fr);grid-template-columns:var(--adv-hcols)}
+html[dir='ltr'] [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,180fr) minmax(0,174fr) minmax(0,272fr) minmax(0,250fr) minmax(0,166fr) minmax(0,104fr)}
 /* fix2: French 1280-1535 (the sheet's card is 1208px): 6px gaps and dates 316px (they were cut at 295px: «mar., novembre 24 - jeu., novembre 26»
    needs 248px in Calibri, 259px in Noto), destination 122, guests 266 (its text does not shrink: 262px Calibri), promo 208 (placeholder 205px
    Calibri), search 112 (it was 104: «Rechercher» touched its edges) */
-html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:6px;--adv-hcols:minmax(0,122fr) minmax(0,154fr) minmax(0,316fr) minmax(0,266fr) minmax(0,208fr) minmax(0,112fr)}
+html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:6px;--adv-hcols:minmax(0,170fr) minmax(0,168fr) minmax(0,252fr) minmax(0,268fr) minmax(0,212fr) minmax(0,108fr)}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel][hidden]){grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,2.4fr) minmax(0,1.6fr) minmax(0,1.4fr)}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel][hidden])>*{grid-column:auto}}
-@media (min-width:1536px){
-[role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,156fr) minmax(0,256fr) minmax(0,308fr) minmax(0,220fr) minmax(0,150fr) minmax(0,150fr)}
-html[dir='ltr'] [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,180fr) minmax(0,256fr) minmax(0,338fr) minmax(0,254fr) minmax(0,172fr) minmax(0,108fr)}
-html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:8px;--adv-hcols:minmax(0,136fr) minmax(0,240fr) minmax(0,316fr) minmax(0,270fr) minmax(0,250fr) minmax(0,124fr)}}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid [data-slot='form-item'],[role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid>div{min-width:0}
 [role='dialog'] .leaflet-container .leaflet-top.leaflet-left{top:56px}
 /* fix review 14 Nov: the results card's field look (its rules are scoped to main, and the sheet is portalled outside it): one 48px height, 12px corners
@@ -2021,6 +1974,7 @@ html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id=
 html:is([data-adv-tr-mode]:not([data-adv-tr-searched]),:not([data-adv-tr-mode]):not(:has(main>div.container>div.mt-8>section:not(.h-fit)>div.flex-wrap>button))):lang(ar){--adv-tr-none:'ابدأ بالبحث عن رحلتك';--adv-tr-hint:'اختر مكان الانطلاق والوصول والتاريخ، ثم اضغط زر البحث لعرض السيارات المتاحة.'}
 html:is([data-adv-tr-mode]:not([data-adv-tr-searched]),:not([data-adv-tr-mode]):not(:has(main>div.container>div.mt-8>section:not(.h-fit)>div.flex-wrap>button))):lang(en){--adv-tr-none:'Start by searching for your trip';--adv-tr-hint:'Choose where you leave from, where you are going and the date, then press search to see the available vehicles.'}
 html:is([data-adv-tr-mode]:not([data-adv-tr-searched]),:not([data-adv-tr-mode]):not(:has(main>div.container>div.mt-8>section:not(.h-fit)>div.flex-wrap>button))):lang(fr){--adv-tr-none:'Commencez par rechercher votre trajet';--adv-tr-hint:"Choisissez le lieu de départ, la destination et la date, puis lancez la recherche pour voir les véhicules disponibles."}
+html:is([data-adv-tr-mode]:not([data-adv-tr-searched]),:not([data-adv-tr-mode]):not(:has(main>div.container>div.mt-8>section:not(.h-fit)>div.flex-wrap>button))):lang(tr){--adv-tr-none:'Yolculuğunuzu aramaya başlayın';--adv-tr-hint:'Kalkış ve varış noktasını ve tarihi seçin, ardından uygun araçları görmek için ara düğmesine basın.'}
 html:is([data-adv-tr-mode]:not([data-adv-tr-searched]),:not([data-adv-tr-mode]):not(:has(main>div.container>div.mt-8>section:not(.h-fit)>div.flex-wrap>button))) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit)>div:last-child>div.flex-col:empty{background-color:#fff}
 html:is([data-adv-tr-mode]:not([data-adv-tr-searched]),:not([data-adv-tr-mode]):not(:has(main>div.container>div.mt-8>section:not(.h-fit)>div.flex-wrap>button))) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>div.mt-8>section:not(.h-fit):has(>div:last-child>div.flex-col:empty)>div:first-child>p{visibility:hidden}
 /* fix2: on phones the count line has a row of its own (the rate / filter buttons wrap under it): it leaves the layout instead of an 86px blank band */
@@ -2031,6 +1985,7 @@ html:is([data-adv-tr-mode]:not([data-adv-tr-searched]),:not([data-adv-tr-mode]):
 html:lang(ar){--adv-tr-m-transportation:'المواصلات';--adv-tr-m-airport:'النقل من المطار'}
 html:lang(en){--adv-tr-m-transportation:'Transportation';--adv-tr-m-airport:'Airport transfer'}
 html:lang(fr){--adv-tr-m-transportation:'Transport';--adv-tr-m-airport:"Transfert depuis l'aéroport"}
+html:lang(tr){--adv-tr-m-transportation:'Ulaşım';--adv-tr-m-airport:'Havalimanı transferi'}
 @media (max-width:767.98px){
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>section.hidden:has([data-block-id='hotel-search']){display:block;margin-bottom:14px}
 main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>section.hidden [data-block-id='hotel-search']>div>div:not(:has(>button[data-slot='button'])){display:none}
@@ -2066,6 +2021,7 @@ main div.container.mx-auto>[data-slot='sheet-trigger'].md\:hidden svg.lucide-set
 html:lang(ar){--adv-tr-loading:'جارٍ التحميل…'}
 html:lang(en){--adv-tr-loading:'Loading…'}
 html:lang(fr){--adv-tr-loading:'Chargement…'}
+html:lang(tr){--adv-tr-loading:'Yükleniyor…'}
 html[data-adv-tr-loading]{--adv-tr-noopt:var(--adv-tr-loading)}
 html[data-adv-tr-loading] :is([data-slot='select-content'] [data-slot='select-group'],[data-slot='sheet-content'] [role='radiogroup']):empty::after{border-style:solid;background-image:none}
 html[data-adv-tr-loading] :is([data-slot='select-content'] [data-slot='select-group'],[data-slot='sheet-content'] [role='radiogroup']):empty::before{content:'';display:block;width:18px;height:18px;margin:12px auto 0;border:2px solid #E3D9F2;border-top-color:#6B3FA0;border-radius:50%}
@@ -2090,10 +2046,9 @@ main [data-slot='dropdown-menu-trigger']:focus-visible,main div.md\:max-w-80 :is
 main :is(a,button,input,select,textarea,[role='button'],[role='combobox'],[role='checkbox'],[role='radio'],[role='tab'],[role='switch']):focus-visible{outline-color:#8E80B8}
 main [role='slider']:focus-visible{outline:2px solid #8E80B8;outline-offset:2px}
 
-/* --- F19 outer margin at 1536-1780px (125% laptops): the theme's container jumped from 1280px to the full 1536px there, so the side margin fell
-       from 143px to 20px; it now stays about 140px until the wider container fits with its own margin (1920 unchanged). The home search band
-       keeps its own width. --- */
-@media (min-width:1536px){.container:not([data-block-id='hotel-search'] *):not([data-slot='sheet-content'] *){padding-inline:max(20px,calc(143px - (100vw - 1536px) / 2))}}
+/* --- F19 (v1.0.13): the theme's own container stops at 1336px now, so the wide-screen margin made for the old one is gone (it squeezed every page
+       to 1050px at 1536). The header, which the theme leaves full width, starts and ends with the content under it. --- */
+@media (min-width:1024px){[data-block-id='header'] div.container.justify-between{padding-inline:max(16px,calc((100% - 1304px) / 2))}}
 
 /* --- F21 footer copyright in Arabic: right-to-left order and a separator between the brand and «كل الحقوق محفوظة»
        («© 2026 ذا أدفايزر · كل الحقوق محفوظة»); English and French get the same separator --- */
@@ -2102,15 +2057,8 @@ html[dir='rtl'] [data-block-id='footer'] p[dir='ltr']:has(>[data-theme-property=
 [data-block-id='footer'] p>[data-theme-property='copyrightLabel']::before{content:'·';margin-inline-end:.4em;font-weight:700}
 
 /* --- F23 the current breadcrumb item starts with a capital on English and French pages (home > hotels) --- */
-:is(:lang(en),:lang(fr)) [data-slot='breadcrumb-page']{display:inline-block}
-:is(:lang(en),:lang(fr)) [data-slot='breadcrumb-page']::first-letter{text-transform:uppercase}
-
-/* --- F25 French transport card on /transport from 1536px: one row like Arabic and English (it kept the 1280px two-row layout: 479px places and
-       date, 357px passengers and promo code, a 725px search button); 1280-1535 keeps two rows --- */
-@media (min-width:1536px){
-html:lang(fr) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>section>[data-block-id='hotel-search'] form:has(input[name='passengers'])>div{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1fr) auto}
-html:lang(fr) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>section>[data-block-id='hotel-search'] form:has(input[name='passengers'])>div>:nth-child(n){grid-column:auto}
-html:lang(fr) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>section>[data-block-id='hotel-search'] form:has(input[name='passengers'])>div>button[type='submit']{grid-column:auto;max-width:230px;padding-inline:18px;white-space:normal;line-height:1.15;text-wrap:balance}}
+:is(:lang(en),:lang(fr),:lang(tr)) [data-slot='breadcrumb-page']{display:inline-block}
+:is(:lang(en),:lang(fr),:lang(tr)) [data-slot='breadcrumb-page']::first-letter{text-transform:uppercase}
 
 /* --- F26 phone stay calendar: a month caption above each of the two months (advisor-site.js part 7) --- */
 .adv-cal-cap{margin:14px 4px 4px;font-size:15px;font-weight:700;color:#14294A;text-align:center}
@@ -2134,13 +2082,14 @@ html:lang(fr) main>div.container:has(>div.mt-8>section.h-fit.shadow-center)>sect
 [data-slot='dialog-content']:has(input[name='bookingKey']) button[type='submit']:focus-visible{outline:2px solid #8E80B8;outline-offset:3px}
 [data-slot='dialog-content']:has(input[name='bookingKey']) [data-slot='dialog-footer'] p{font-size:13px;line-height:1.7;color:#5A5F78}
 [data-slot='dialog-content']:has(input[name='bookingKey'])>button.absolute{color:#4A2A7A;opacity:1}
-:is(:lang(en),:lang(fr)) [data-slot='dialog-content']:has(input[name='bookingKey']) :is([data-slot='dialog-title'],[data-slot='dialog-description'],label)::first-letter{text-transform:uppercase}
+:is(:lang(en),:lang(fr),:lang(tr)) [data-slot='dialog-content']:has(input[name='bookingKey']) :is([data-slot='dialog-title'],[data-slot='dialog-description'],label)::first-letter{text-transform:uppercase}
 main div.sticky.self-start [data-slot='card'] [data-slot='card-content']>button{height:44px;padding-inline:22px;border:0;border-radius:12px;background-color:#5B3FA0;background-image:var(--adv-btn);background-size:180% 100%;background-position:0 50%;color:#fff;font-weight:700;box-shadow:0 10px 22px -14px rgba(91,63,160,.8)}
 main div.sticky.self-start [data-slot='card'] [data-slot='card-content']>button:hover{background-position:100% 50%}
 main div.sticky.self-start [data-slot='card'] [data-slot='card-content']>button:focus-visible{outline:2px solid #8E80B8;outline-offset:2px}
 html:lang(ar){--adv-pick-room:'اختر غرفة لعرض السعر'}
 html:lang(en){--adv-pick-room:'Choose a room to see the price'}
 html:lang(fr){--adv-pick-room:'Choisissez une chambre pour voir le prix'}
+html:lang(tr){--adv-pick-room:'Fiyatı görmek için bir oda seçin'}
 main div.sticky.self-start>div.shadow-center:has(>button:disabled)>div.flex-col>div.items-end:has(>p.text-4xl){display:none}
 main div.sticky.self-start>div.shadow-center:has(>button:disabled)>div.flex-col::before{content:var(--adv-pick-room);max-width:16em;font-size:18px;font-weight:800;line-height:1.4;color:#14294A}
 /* fix2: the total's two captions («السعر الإجمالي», «شامل الضرائب والرسوم») wait for a price too: the hint stands alone above the button */
@@ -2185,6 +2134,7 @@ html:lang(ar) [data-block-id='contact-form'] div.flex:has(>div.grid>button:is([d
 html:lang(ar){--adv-empty-hint:'جرّب وجهة أو تواريخ أخرى، أو تواصل معنا على واتساب لمساعدتك.';--adv-empty-blog:'جرّب كلمة أخرى أو تصفّح كل المقالات.'}
 html:lang(en){--adv-empty-hint:'Try another destination or other dates, or contact us on WhatsApp and we will help you.';--adv-empty-blog:'Try another word or browse all the posts.'}
 html:lang(fr){--adv-empty-hint:"Essayez une autre destination ou d'autres dates, ou contactez-nous sur WhatsApp pour vous aider.";--adv-empty-blog:'Essayez un autre mot ou parcourez tous les articles.'}
+html:lang(tr){--adv-empty-hint:'Başka bir destinasyon veya tarih deneyin ya da WhatsApp üzerinden bize yazın, yardımcı olalım.';--adv-empty-blog:'Başka bir kelime deneyin veya tüm yazılara göz atın.'}
 :root{--adv-empty-tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231AA0C8'/%3E%3Cstop offset='.55' stop-color='%237A45A0'/%3E%3Cstop offset='1' stop-color='%23E8604A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='29' cy='29' r='11' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='m37 37 8 8' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E")}
 main section div.min-h-64.rounded-2xl.bg-card.text-center:is(:has(>p.text-muted-foreground:only-child),:has(>p.text-muted-foreground:first-child+a:last-child)),
 main section.container>p.mt-8.text-center.text-muted-foreground{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:104px clamp(20px,4vw,48px) 32px;border:1px solid #E4DDF0;border-radius:20px;background:var(--adv-empty-tile) center 32px/56px no-repeat,var(--adv-mist);box-shadow:none;text-align:center}
@@ -2204,16 +2154,16 @@ main div.relative.overflow-hidden.rounded-2xl.border.bg-muted>div.absolute.inset
 [data-slot='dropdown-menu-content'] nav a[data-adv-current]>span>p::before{content:'';position:absolute;inset-inline-start:0;top:.15em;bottom:.15em;width:4px;border-radius:4px;background:var(--adv-grad-v)}
 
 /* --- F36 sign-in and sign-up: the contact form's 48px / 12px fields and button, and no 160px gap above the button on phones --- */
-main form:has(input[type='password']) input:is([data-slot='form-control'],[data-slot='input']){height:48px;padding-inline:14px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#1A2238}
-main form:has(input[type='password']) input:is([data-slot='form-control'],[data-slot='input']):hover{border-color:#6F5FA6}
-main form:has(input[type='password']) input:is([data-slot='form-control'],[data-slot='input']):focus-visible{border-color:#7A45A0;box-shadow:0 0 0 3px rgba(122,69,160,.22)}
-main form:has(input[type='password']) label{font-weight:700;color:#14294A}
-main form:has(input[type='password']) [data-slot='form-item']>button:is([data-slot='sheet-trigger'],[data-slot='popover-trigger']){height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff}
-main form:has(input[type='password']) button[type='submit']{height:50px;border-radius:12px;font-size:16px;font-weight:800}
-@media (max-width:767.98px){main form:has(input[type='password']).justify-between{justify-content:flex-start;height:auto}main div.flex-col:has(>form input[type='password']).h-full{height:auto}}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) input:is([data-slot='form-control'],[data-slot='input']){height:48px;padding-inline:14px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#1A2238}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) input:is([data-slot='form-control'],[data-slot='input']):hover{border-color:#6F5FA6}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) input:is([data-slot='form-control'],[data-slot='input']):focus-visible{border-color:#7A45A0;box-shadow:0 0 0 3px rgba(122,69,160,.22)}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) label{font-weight:700;color:#14294A}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) [data-slot='form-item']>button:is([data-slot='sheet-trigger'],[data-slot='popover-trigger']){height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']{height:50px;border-radius:12px;font-size:16px;font-weight:800}
+@media (max-width:767.98px){main form:is(:has(input[type='password']),:has(button>a[href$='/login'])).justify-between{justify-content:flex-start;height:auto}main div.flex-col:has(>form input[type='password']).h-full{height:auto}}
 
 /* --- F38 home latest posts on phones (English, French): three lines of title before the cut --- */
-@media (max-width:767.98px){:is(:lang(en),:lang(fr)) main a.group[href*='/blog/'] p.line-clamp-2{-webkit-line-clamp:3;line-clamp:3}}
+@media (max-width:767.98px){:is(:lang(en),:lang(fr),:lang(tr)) main a.group[href*='/blog/'] p.line-clamp-2{-webkit-line-clamp:3;line-clamp:3}}
 
 /* --- F39 /transport and /packages/search heading (the pages had no h1; advisor-site.js part 8 adds it) in the page-title style --- */
 main h1.adv-page-h1{position:relative;width:fit-content;max-width:100%;margin:4px 0 22px;font-size:clamp(24px,2vw + 14px,40px);font-weight:800;line-height:1.3;color:#14294A}
@@ -2222,8 +2172,8 @@ main h1.adv-page-h1::after{content:'';display:block;width:72px;height:5px;margin
 @media (max-width:767.98px){main h1.adv-page-h1{margin-bottom:14px}}
 
 /* --- F40 assistant page: the "Smart Booking" bar lines up with the header's container (it sat about 40px from the edges) --- */
-@media (min-width:1280px){div.flex.h-dvh>main section.mx-auto>header.h-14{padding-inline:max(20px,calc((100% - 1240px) / 2))}}
-@media (min-width:1536px){div.flex.h-dvh>main section.mx-auto>header.h-14{padding-inline:max(139px,calc((100% - 1496px) / 2))}}
+@media (min-width:1280px){div.flex.h-dvh>main section.mx-auto>header.h-14{padding-inline:max(16px,calc((100% - 1304px) / 2))}}
+
 
 /* --- v1.0.11 «أكمل الحجز عبر واتساب» / Complete booking on WhatsApp / Finaliser la réservation sur WhatsApp (advisor-site.js part 12) ---
    A secondary button after the theme's «احجز» (hotel page booking bar below 1280px, booking card from 1280px) and under «ادفع بأمان»
@@ -2272,3 +2222,149 @@ form div:has(>[data-adv-wa-book-wrap]):has(>button[type='submit'])>*{grid-column
 form div:has(>[data-adv-wa-book-wrap]):has(>button[type='submit'])>button[type='submit']{grid-column:1;justify-self:stretch;width:auto;min-width:20rem;max-width:100%;height:auto;min-height:2.75rem;padding-block:.375rem;white-space:normal}
 form div:has(>[data-adv-wa-book-wrap]):has(>button[type='submit'])>[data-adv-wa-book-wrap]{grid-column:1;justify-self:stretch;width:auto;min-width:0;max-width:100%}
 }
+
+/* ===== v1.0.13 (31 Dec 2026): Jood's theme build of late December 2026 =====
+   Nothing of ours had changed: the build changed the markup under our rules (the page wrapper lost .gap-12, the search form has a new destination
+   box and a two-half stay field, the footer an accordion on phones, the assistant button and several cards new classes). The selectors that only
+   needed the new class are corrected in place above; the new pieces are drawn here. */
+
+/* --- G01 home: the hero block keeps no bottom padding (the photo and search band end on the next section) --- */
+main>div>[data-block-id^='hero-section']{padding-block:0}
+
+/* --- G02 search form: the destination box ([data-slot='destination-field'], a div with a search icon, the text input and a clear button) and the
+       stay field ([data-search-field].grid, two button halves) are one box each: 48px, 12px corners, like the hotel, guests and promo fields.
+       The theme's inner input and buttons draw nothing of their own. --- */
+[data-block-id='hotel-search'] form [data-search-field]:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *),[data-block-id^='city-search'] aside form [data-search-field]{box-sizing:border-box;height:48px;min-height:48px;border-radius:12px}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-search-field]{--foreground:#1A2238;--background:#fff;--muted:#F4EFFB;border:1px solid #fff;background-color:#fff;color:#1A2238;box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-search-field]:hover{border-color:#C9B6E6}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-search-field]:has(:focus-visible){outline:3px solid #8EDCF2;outline-offset:2px}
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]{--muted:#F4EFFB;border:1px solid #8E80B8;background-color:#fff;color:#1A2238}
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]:hover{border-color:#6F5FA6}
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]:has(:focus-visible){outline:2px solid #8E80B8;outline-offset:2px}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-search-field]:has([aria-invalid='true']){border-color:#FFB4AB;box-shadow:0 0 0 2px #FFB4AB}
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field]:has([aria-invalid='true']){border-color:var(--destructive)}
+/* the parts inside: no box, shadow or ring of their own (the ring is on the box) */
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-search-field][data-search-field] :is(button,input),
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field][data-search-field] :is(button,input){border-width:0;background-color:transparent;box-shadow:none;outline:none}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form [data-slot='destination-field'][data-search-field] input[data-slot][data-slot],
+[data-block-id='hotel-search'] .bg-card [data-slot='destination-field'][data-search-field] input[data-slot][data-slot]{background-color:transparent;border-width:0;height:46px;min-height:0;padding:0;border-radius:0;text-overflow:ellipsis}
+/* clear button: a 32px round target inside the box (phones keep 44px) */
+[data-block-id='hotel-search'] form:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *) [data-slot='destination-field'][data-search-field] button{width:32px;height:32px;margin-inline-end:-6px;border-radius:50%}
+[data-block-id='hotel-search'] form:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *) [data-slot='destination-field'][data-search-field] button:hover{background-color:#F4EFFB;color:#4A2A7A}
+/* keyboard focus: the box carries the ring; the focused half of the dates and the clear button have a ring of their own too */
+:is([data-block-id='hotel-search'] .bg-card,[data-block-id^='city-search'] aside form) [data-search-field][data-search-field][data-search-field] :is(button,input):focus-visible{outline:none}
+[data-block-id='hotel-search'] form [data-search-field][data-search-field][data-search-field]>button[data-stay-date]:focus-visible,[data-block-id^='city-search'] aside form [data-search-field][data-search-field]>button[data-stay-date]:focus-visible{background-color:#F4EFFB}
+:is([data-block-id='hotel-search'] form,[data-block-id^='city-search'] aside form) [data-search-field][data-search-field][data-search-field][data-search-field]>button[data-stay-date]:focus-visible{outline:2px solid #6F5FA6;outline-offset:-3px}
+:is([data-block-id='hotel-search'] form,[data-block-id^='city-search'] aside form) [data-slot='destination-field'][data-search-field][data-search-field][data-search-field][data-search-field] button:focus-visible{background-color:#F4EFFB;color:#4A2A7A;outline:2px solid #6F5FA6;outline-offset:-2px}
+[data-block-id='hotel-search'] form [data-slot='destination-field'] button svg{width:18px;height:18px}
+@media (max-width:767.98px){[data-block-id='hotel-search'] form:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *) [data-slot='destination-field'][data-search-field] button{width:44px;height:44px;margin-inline-end:-12px}}
+@media (min-width:768px){[data-block-id='hotel-search'] form [data-slot='destination-field'][data-search-field]{padding-inline:12px;gap:8px}[data-block-id='hotel-search'] form [data-slot='destination-field']>svg{width:18px;height:18px}}
+/* the two halves of the stay: corners follow the box, a lilac hairline between them, lilac on hover and keyboard focus */
+:is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field][data-search-field][data-search-field]>button[data-stay-date]{height:100%;min-height:0;border-radius:0;padding-inline:12px;gap:9px}
+:is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field][data-search-field][data-search-field]>button[data-stay-date='start']{border-start-start-radius:11px;border-end-start-radius:11px}
+:is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field][data-search-field][data-search-field]>button[data-stay-date='end']{border-inline-start:1px solid #E3D9F2;border-start-end-radius:11px;border-end-end-radius:11px}
+:is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field][data-search-field][data-search-field]>button[data-stay-date]:is(:hover,:focus-visible,[aria-expanded='true']){background-color:#F4EFFB;color:#1A2238}
+@media (min-width:768px){:is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field]:has(>button[data-stay-date]){grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
+@media (min-width:1280px){html:lang(fr) [data-block-id='hotel-search'] form>div.grid:has([data-slot='destination-field'])>button[type='submit']{font-size:15px}}
+/* a field never grows out of its column (a long guests text ran under the promo code): the text ends in an ellipsis */
+[data-block-id='hotel-search'] form>div.grid [data-slot='form-item']{grid-template-columns:minmax(0,1fr);min-width:0}
+/* the field icons in the site's purple */
+:is([data-block-id='hotel-search'] :is(.dark-form,.bg-card),[data-block-id^='city-search'] aside) form :is([data-search-field] svg:not(button.size-10 svg),[data-slot='form-item'] button>svg:first-child,[data-slot='form-item'] button>span>svg.lucide-users,div.relative>svg.lucide-tags){color:#7A45A0}
+/* the labels on one line: the stay's label sits in a div with its own margin */
+@media (min-width:768px){[data-block-id='hotel-search'] form div:has(>[role='group']>[data-search-field])>div.mb-2,[data-block-id='hotel-search'] form div:has(>[data-search-field])>div.mb-2{line-height:1.25rem}}
+/* results page, phones: the edit-search screen starts 16px under its title bar, and an icon never shrinks beside a long label */
+[data-slot='sheet-content']>[data-slot='sheet-header']+div:has(form[role='search']){padding-top:16px}
+[data-slot='sheet-content'] button>svg{flex:none}
+/* our hotel field in that screen: one more flush row like the others (56px, icon, no box) */
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel]:not([hidden]){display:block}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hotel-box{--adv-hf-h:56px;--adv-hf-r:0px;--adv-hf-ch:16px}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hl-trigger{height:56px;padding-inline:calc(var(--sheet-gutter,1.25rem) + 32px) calc(var(--sheet-gutter,1.25rem) + 24px);border:0;border-radius:0;background-color:transparent;box-shadow:none;font-size:16px}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hl-trigger:disabled{background-color:transparent;color:#5A5F78}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hl-trigger:focus-visible{background-color:#F4EFFB;box-shadow:none;outline:2px solid #8E80B8;outline-offset:-2px}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hotel-box::after{inset-inline-end:var(--sheet-gutter,1.25rem)}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hotel-box::before{content:'';position:absolute;z-index:1;top:50%;inset-inline-start:var(--sheet-gutter,1.25rem);width:20px;height:20px;margin-top:-10px;background-color:var(--foreground);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* phones: the promo code and the search button take a full row each (the placeholder was cut beside the button), and the text starts after
+   the field's new icon */
+@media (max-width:767.98px){[data-block-id='hotel-search'] form:not([data-slot='sheet-content']:not(:has(.leaflet-container)) *) div.relative:has(>svg.lucide-tags)>input{padding-inline-start:44px!important}}
+@media (max-width:639.98px){[data-block-id='hotel-search'] form>div.grid:has([data-slot='destination-field'])>:is(div,button){grid-column:1/-1}}
+
+/* --- G03 floating buttons. The theme now hides the WhatsApp disc whenever any link or button is under it (opacity 0 and inert), at every width: on
+       most screens it was simply gone. Owner's rule: it may step aside for a main button, never go away: only our own [data-adv-tuck] hides it
+       (advisor-site.js part 6 also takes the inert off). The phone help pill gets the brand gradient of the assistant button. --- */
+a[data-block-id='whatsapp-chat']:not([data-adv-tuck]){opacity:1;pointer-events:auto}
+body[style*='pointer-events: none'] a[data-block-id='whatsapp-chat']:not([data-adv-tuck]){pointer-events:none}
+[data-floating-help-menu]>button.fixed{background-color:#5B3FA0;background-image:var(--adv-btn);background-size:180% 100%;background-position:0 50%;box-shadow:0 0 0 2px #fff,0 12px 26px -10px rgba(91,63,160,.8)}
+[data-floating-help-menu]>button.fixed:focus-visible{outline:3px solid #8EDCF2;outline-offset:3px}
+
+/* --- G04 footer on phones: each column is an accordion now (button + a second, hidden title that our heading rule had switched back on) --- */
+@media (max-width:767.98px){
+[data-block-id='footer'] section>nav>span.max-md\:hidden{display:none}
+[data-block-id='footer'] section>nav>button[aria-expanded]>svg{color:#C9B6E6;transition:transform .2s ease}
+[data-block-id='footer'] section>nav>button[aria-expanded]:focus-visible{outline:2px solid #8EDCF2;outline-offset:2px;border-radius:8px}}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){@media (max-width:767.98px) and (forced-colors:none){[data-block-id='footer'] section>nav>button[aria-expanded]>span{background:var(--adv-grad-soft);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}}}
+
+/* --- G05 results on phones: the summary bar in the brand gradient, its dates and guests readable (grey on purple) --- */
+[data-slot='mobile-results-header']>button[data-slot='sheet-trigger']{border-radius:14px;background-color:#5B3FA0;background-image:var(--adv-btn);color:#fff}
+[data-slot='mobile-results-header']>button[data-slot='sheet-trigger'] .text-muted-foreground{color:rgba(255,255,255,.92)}
+[data-slot='mobile-results-header']>button[data-slot='sheet-trigger']:focus-visible{outline:2px solid #8E80B8;outline-offset:2px}
+
+/* --- G06 phone stay calendar: the theme names each month itself now; ours (F26) stays only where it does not --- */
+[data-slot='calendar-month']>p~.adv-cal-cap{display:none}
+
+/* --- G07 hotel page: «نبذة عن الفندق» is tabs in a section now: the white card again (the "read more" fade is white), pill tabs --- */
+main section.container>h2+[data-slot='tabs']{gap:16px;padding:clamp(16px,2.4vw,28px) clamp(16px,2.6vw,32px);border:1px solid #E2DCEE;border-radius:18px;background:#fff;box-shadow:0 16px 34px -26px rgba(20,41,74,.55);color:#2A3350}
+main section.container>h2+[data-slot='tabs']>[data-slot='tabs-list']{border-radius:12px;background:#F4EFFB}
+main section.container>h2+[data-slot='tabs'] [data-slot='tabs-trigger']{border-radius:9px;font-weight:700;color:#4A2A7A}
+main section.container>h2+[data-slot='tabs'] [data-slot='tabs-trigger'][data-state='active']{background:#fff;color:#4A2A7A;box-shadow:0 4px 12px -6px rgba(74,42,122,.5)}
+main section.container>h2+[data-slot='tabs'] [data-slot='tabs-trigger']:focus-visible{outline:2px solid #8E80B8;outline-offset:1px;box-shadow:none}
+/* «اختر غرفة» beside the "view map" pill: a pill too */
+main button[data-slot='button'][data-room-price-guard]{height:auto;min-height:44px;border-radius:999px;font-weight:700}
+/* no rooms for the dates: a long button label (French) wraps inside the card, and a hotel's name takes two lines instead of losing its start */
+[data-no-availability-card] :is([data-slot='button'],[data-notify-toggle]){max-width:100%;height:auto;min-height:44px;padding-block:8px;border-radius:12px;white-space:normal;text-wrap:balance}
+[data-no-availability-card] [data-alternatives] li>a>span>span.truncate:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal}
+
+/* --- G08 city page: «تخطيط الرحلة» keeps one accent (the bar under the title, like its neighbours), not the theme's side bar as well --- */
+main [data-block-id^='city-'] div.border-s-4[data-theme-property='title']{border-inline-start-width:0;padding-inline-start:0}
+
+/* --- G09 about, privacy and terms: the block is also a .container: the card's own padding at every width, and one title accent (no side bar) --- */
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']){max-width:none;padding-inline:clamp(20px,4vw,48px)!important}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2{padding-inline-start:0}
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content'])>h2::before{content:none}
+/* the new "licensed and registered" card under the about text: the same width, corners and gradient edge */
+main>div>[data-block-id='booking-confidence']>section.container{width:min(880px,calc(100% - 40px));padding-inline:0!important}
+[data-block-id='booking-confidence'] section>div.bg-card{border:0 solid transparent;border-top-width:4px;border-radius:24px;background:linear-gradient(#fff,#fff) padding-box,var(--adv-grad) border-box;box-shadow:0 24px 50px -32px rgba(20,41,74,.45)}
+[data-block-id='booking-confidence'] h2{font-size:clamp(20px,1.1vw + .9rem,28px);font-weight:800;line-height:1.4;color:#14294A}
+[data-block-id='booking-confidence'] svg{color:#7A45A0}
+[data-block-id='booking-confidence'] a{color:#14294A;text-decoration-color:#7A45A0}
+
+/* --- G10 contact details: the labels are wider spaced by the theme (p-4 column, 44px links); the phone field's hint starts on the Arabic side --- */
+[data-block-id='contact-info']>div>div:has(>div>p:first-child){padding-inline:0}
+[data-block-id='contact-info'] div:has(>p.text-muted-foreground:first-child)>a.min-h-11{min-height:32px}
+@media (max-width:767.98px){[data-block-id='contact-info'] div:has(>p.text-muted-foreground:first-child)>a.min-h-11{min-height:44px}}
+html[dir='rtl'] [data-block-id='contact-form'] input[type='tel'][dir='ltr']{text-align:right}
+
+/* --- G11 the home articles: rounded slides and the brand scrim on the new slide markup; «عرض الكل» as the site's outlined pill --- */
+[data-block-id^='landing-latest-posts'] section a.rounded-pill.border{border:1.5px solid #7A45A0;background:#fff;color:#4A2A7A;font-weight:700}
+[data-block-id^='landing-latest-posts'] section a.rounded-pill.border:hover{background:#F4EFFB}
+[data-block-id^='landing-latest-posts'] [data-slot='carousel-item'] a h3{text-shadow:0 2px 14px rgba(10,20,40,.45);text-wrap:balance}
+
+/* --- G12 English, French and Turkish: theme texts sent in lower case («login», «filter», «arrivée», «prix», «şimdi ara») start with a capital.
+       A label inside a flex button needs an inline-block box for ::first-letter --- */
+html:not(:lang(ar)) :is(main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,main button[data-slot='select-trigger']>span,main button[data-room-price-guard]>span,main div.inset-0>p.items-center>span:first-child,main div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,main div:has(>search)>button[data-slot='button']>span,[data-slot='sheet-content'] div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,[data-slot='sheet-content'] form button[type='submit']>span:first-child,main [data-slot='tabs-trigger']>span,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span):not(.hidden,.sr-only,[class*=':hidden']){display:inline-block}
+html:not(:lang(ar)) main button[data-slot='select-trigger']>span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(:lang(ar)) :is(main p.text-2xl.font-extrabold,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) label,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,main search>label,main button[data-slot='select-trigger']>span,main button[data-room-price-guard]>span,main div.inset-0>p.items-center>span:first-child,main div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,main div:has(>search)>button[data-slot='button']>span,[data-slot='sheet-content'] div.grid-cols-2:not([data-search-field])>button[data-slot='button']>span,[data-slot='sheet-content'] form button[type='submit']>span:first-child,main [data-slot='tabs-trigger']>span,[data-search-field]>button[data-stay-date] span.text-xs,[data-block-id='hotel-search'] form label,[data-block-id^='city-search'] aside form label,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span,[data-slot='mobile-results-header'] [data-slot='dropdown-menu-trigger']>span,[data-slot='sheet-content'] p.text-lg.font-medium,[data-slot='sheet-content'] label[data-slot='label'],main div.flex-col>p.text-lg.font-medium,main div.grid>label[data-slot='label'])::first-letter{text-transform:uppercase}
+
+/* --- G13 carousels with their arrows in a row under the slides: an arrow that has nowhere to go is faded, not removed (one arrow alone sat
+       off-centre) --- */
+main div.justify-center>:is([data-slot='carousel-previous'],[data-slot='carousel-next']):disabled{visibility:visible;opacity:.4;box-shadow:none}
+
+/* --- G14 /forgot-password: the "back" button the size of the one above it --- */
+main form button[type='button']:has(>a[href$='/login']){height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#4A2A7A;font-size:15px;font-weight:700}
+main form button[type='button']>a[href$='/login']{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+html:lang(en) main form input[type='password']::placeholder{text-transform:capitalize}
+
+/* --- G15 the theme's red text (cancellation notes, form errors) on our tinted cards: 3.9:1, now 5.9:1 --- */
+main :is(p,span,div,li).text-destructive{color:#B3261E}
+[data-block-id^='hero-section'] [data-block-id='hotel-search'] .dark-form :is(p,span,div,li).text-destructive{color:#FFB4AB}
+/* legal and static pages: list text in the paragraphs' colour (it was paler, 4.2:1) */
+main>div>div:is([data-block-id='html-content'],[data-block-id='privacy-policy-content'],[data-block-id='terms-and-conditions-content']) li{color:#2A3350}
