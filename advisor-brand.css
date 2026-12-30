@@ -501,7 +501,7 @@ html[dir='rtl'] main nav[data-slot='pagination'] span[role='status']>span[aria-h
 [data-block-id='contact-form'] :is(input[data-slot='form-control'],button[data-slot='popover-trigger'],button[data-slot='sheet-trigger']){height:48px;border-radius:12px}
 [data-block-id='contact-form'] input[data-slot='form-control']{padding-inline:14px;text-overflow:ellipsis}
 /* phones: next to the country code the phone field was ~186px (156px at 360) and cut the EN/FR placeholder mid-word; each takes a full row like the other fields */
-@media (max-width:639.98px){[data-block-id='contact-form'] div.flex:has(>div.grid>button:is([data-slot='popover-trigger'],[data-slot='sheet-trigger'])){flex-wrap:wrap;row-gap:22px}[data-block-id='contact-form'] div.flex:has(>div.grid>button:is([data-slot='popover-trigger'],[data-slot='sheet-trigger']))>div{flex:1 1 100%}}
+@media (max-width:639.98px){[data-block-id='contact-form'] div.flex.items-end:has(>div>input[type='tel']){flex-wrap:wrap;row-gap:22px}[data-block-id='contact-form'] div.flex.items-end:has(>div>input[type='tel'])>div{flex:1 1 100%}}
 [data-block-id='contact-form'] textarea{min-height:140px;padding:12px 14px;border-radius:12px;line-height:1.7}
 [data-block-id='contact-form'] :is(input[data-slot='form-control'],textarea,button[data-slot='popover-trigger'],button[data-slot='sheet-trigger']):not([aria-invalid='true']):hover{border-color:#6F5FA6}
 [data-block-id='contact-form'] :is(input,textarea):focus-visible{border-color:#7A45A0;box-shadow:0 0 0 3px rgba(122,69,160,.22)}
@@ -526,7 +526,7 @@ html:not(:lang(ar)) [data-block-id='contact-info'] div:has(>p:is(.text-xs,.text-
 /* phones: the theme's hairline under the framed form card is redundant */
 @media (max-width:767.98px){[data-block-id='contact-info']>div{border-top:0;padding-top:0;row-gap:20px}}
 /* >=1024: form and details side by side, details above the fold; the map fills the rest of the sidebar */
-@media (min-width:1024px){main div:has(>[data-block-id='contact-form']):has(>[data-block-id='contact-info']){display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.62fr);column-gap:clamp(24px,2.4vw,36px);max-width:none;padding-bottom:clamp(8px,2vw,24px)}[data-block-id='contact-info']>div{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(260px,1fr);row-gap:16px}}
+@media (min-width:1024px){main div:has(>div>div>[data-block-id='contact-form']):has(>div>div>[data-block-id='contact-info']){display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.62fr);gap:clamp(24px,2.4vw,36px);width:100%;max-width:1336px;margin-inline:auto;padding:0 16px clamp(8px,2vw,24px)}main div:has(>div>[data-block-id='contact-form'],>div>[data-block-id='contact-info']){min-width:0;padding-inline:0}main div:has(>[data-block-id='contact-form'],>[data-block-id='contact-info']){height:100%;max-width:none}main [data-block-id='contact-info']{flex:1}[data-block-id='contact-info']>div{height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(260px,1fr);row-gap:16px}}
 
 /* ===== Breadcrumb ===== */
 [data-slot='breadcrumb-page']{color:#6B3FA0;font-weight:700}
@@ -2157,13 +2157,13 @@ main div.relative.overflow-hidden.rounded-2xl.border.bg-muted>div.absolute.inset
 [data-slot='dropdown-menu-content'] nav a[data-adv-current]>span>p::before{content:'';position:absolute;inset-inline-start:0;top:.15em;bottom:.15em;width:4px;border-radius:4px;background:var(--adv-grad-v)}
 
 /* --- F36 sign-in and sign-up: the contact form's 48px / 12px fields and button, and no 160px gap above the button on phones --- */
-main form:has(input[type='password']) input:is([data-slot='form-control'],[data-slot='input']){height:48px;padding-inline:14px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#1A2238}
-main form:has(input[type='password']) input:is([data-slot='form-control'],[data-slot='input']):hover{border-color:#6F5FA6}
-main form:has(input[type='password']) input:is([data-slot='form-control'],[data-slot='input']):focus-visible{border-color:#7A45A0;box-shadow:0 0 0 3px rgba(122,69,160,.22)}
-main form:has(input[type='password']) label{font-weight:700;color:#14294A}
-main form:has(input[type='password']) [data-slot='form-item']>button:is([data-slot='sheet-trigger'],[data-slot='popover-trigger']){height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff}
-main form:has(input[type='password']) button[type='submit']{height:50px;border-radius:12px;font-size:16px;font-weight:800}
-@media (max-width:767.98px){main form:has(input[type='password']).justify-between{justify-content:flex-start;height:auto}main div.flex-col:has(>form input[type='password']).h-full{height:auto}}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) input:is([data-slot='form-control'],[data-slot='input']){height:48px;padding-inline:14px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#1A2238}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) input:is([data-slot='form-control'],[data-slot='input']):hover{border-color:#6F5FA6}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) input:is([data-slot='form-control'],[data-slot='input']):focus-visible{border-color:#7A45A0;box-shadow:0 0 0 3px rgba(122,69,160,.22)}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) label{font-weight:700;color:#14294A}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) [data-slot='form-item']>button:is([data-slot='sheet-trigger'],[data-slot='popover-trigger']){height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff}
+main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']{height:50px;border-radius:12px;font-size:16px;font-weight:800}
+@media (max-width:767.98px){main form:is(:has(input[type='password']),:has(button>a[href$='/login'])).justify-between{justify-content:flex-start;height:auto}main div.flex-col:has(>form input[type='password']).h-full{height:auto}}
 
 /* --- F38 home latest posts on phones (English, French): three lines of title before the cut --- */
 @media (max-width:767.98px){:is(:lang(en),:lang(fr),:lang(tr)) main a.group[href*='/blog/'] p.line-clamp-2{-webkit-line-clamp:3;line-clamp:3}}
@@ -2347,9 +2347,14 @@ html[dir='rtl'] [data-block-id='contact-form'] input[type='tel'][dir='ltr']{text
 
 /* --- G12 English, French and Turkish: theme texts sent in lower case («login», «filter», «arrivée», «prix», «şimdi ara») start with a capital.
        A label inside a flex button needs an inline-block box for ::first-letter --- */
-html:not(:lang(ar)) :is(main form:has(input[type='password']) button[type='submit']>span,main form a[href*='password']>span,[data-slot='sheet-content'] div.grid-cols-2>button[data-slot='button']>span,main [data-slot='tabs-trigger']>span,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span){display:inline-block}
-html:not(:lang(ar)) :is(main p.text-2xl.font-extrabold,main form:has(input[type='password']) label,main form:has(input[type='password']) button[type='submit']>span,main form a[href*='password']>span,[data-slot='sheet-content'] div.grid-cols-2>button[data-slot='button']>span,main [data-slot='tabs-trigger']>span,[data-search-field]>button[data-stay-date] span.text-xs,[data-block-id='hotel-search'] form label,[data-block-id^='city-search'] aside form label,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span,[data-slot='mobile-results-header'] [data-slot='dropdown-menu-trigger']>span,[data-slot='sheet-content'] p.text-lg.font-medium,[data-slot='sheet-content'] label[data-slot='label'],main div.flex-col>p.text-lg.font-medium,main div.grid>label[data-slot='label'])::first-letter{text-transform:uppercase}
+html:not(:lang(ar)) :is(main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,[data-slot='sheet-content'] div.grid-cols-2>button[data-slot='button']>span,main [data-slot='tabs-trigger']>span,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span){display:inline-block}
+html:not(:lang(ar)) :is(main p.text-2xl.font-extrabold,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) label,main form:is(:has(input[type='password']),:has(button>a[href$='/login'])) button[type='submit']>span,main form a:is([href*='password'],[href$='/login'])>span,[data-slot='sheet-content'] div.grid-cols-2>button[data-slot='button']>span,main [data-slot='tabs-trigger']>span,[data-search-field]>button[data-stay-date] span.text-xs,[data-block-id='hotel-search'] form label,[data-block-id^='city-search'] aside form label,[data-block-id='hotel-search'] form button[type='submit']>span,[data-block-id^='city-search'] aside form button[type='submit']>span,[data-slot='mobile-results-header'] [data-slot='dropdown-menu-trigger']>span,[data-slot='sheet-content'] p.text-lg.font-medium,[data-slot='sheet-content'] label[data-slot='label'],main div.flex-col>p.text-lg.font-medium,main div.grid>label[data-slot='label'])::first-letter{text-transform:uppercase}
 
 /* --- G13 carousels with their arrows in a row under the slides: an arrow that has nowhere to go is faded, not removed (one arrow alone sat
        off-centre) --- */
 main div.justify-center>:is([data-slot='carousel-previous'],[data-slot='carousel-next']):disabled{visibility:visible;opacity:.4;box-shadow:none}
+
+/* --- G14 /forgot-password: the "back" button the size of the one above it --- */
+main form:has(button>a[href$='/login']) button[type='button']{height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#4A2A7A;font-size:15px;font-weight:700}
+main form:has(button>a[href$='/login']) button[type='button']>a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+html:lang(en) main form input[type='password']::placeholder{text-transform:capitalize}
