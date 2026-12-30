@@ -1953,10 +1953,6 @@ html[dir='ltr'] [role='dialog']:has(.leaflet-container) [data-block-id='hotel-se
 html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:6px;--adv-hcols:minmax(0,170fr) minmax(0,168fr) minmax(0,252fr) minmax(0,268fr) minmax(0,212fr) minmax(0,108fr)}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel][hidden]){grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,2.4fr) minmax(0,1.6fr) minmax(0,1.4fr)}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel][hidden])>*{grid-column:auto}}
-@media (min-width:1536px){
-[role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,156fr) minmax(0,256fr) minmax(0,308fr) minmax(0,220fr) minmax(0,150fr) minmax(0,150fr)}
-html[dir='ltr'] [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,180fr) minmax(0,256fr) minmax(0,338fr) minmax(0,254fr) minmax(0,172fr) minmax(0,108fr)}
-html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:8px;--adv-hcols:minmax(0,136fr) minmax(0,240fr) minmax(0,316fr) minmax(0,270fr) minmax(0,250fr) minmax(0,124fr)}}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid [data-slot='form-item'],[role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid>div{min-width:0}
 [role='dialog'] .leaflet-container .leaflet-top.leaflet-left{top:56px}
 /* fix review 14 Nov: the results card's field look (its rules are scoped to main, and the sheet is portalled outside it): one 48px height, 12px corners
@@ -2274,13 +2270,13 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
 [data-slot='sheet-content']>[data-slot='sheet-header']+div:has(form[role='search']){padding-top:16px}
 [data-slot='sheet-content'] button>svg{flex:none}
 /* our hotel field in that screen: one more flush row like the others (56px, icon, no box) */
-[data-slot='sheet-content'] form[role='search'] [data-adv-hotel]:not([hidden]){display:block}
-[data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hotel-box{--adv-hf-h:56px;--adv-hf-r:0px;--adv-hf-ch:16px}
-[data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hl-trigger{height:56px;padding-inline:calc(var(--sheet-gutter,1.25rem) + 32px) calc(var(--sheet-gutter,1.25rem) + 24px);border:0;border-radius:0;background-color:transparent;box-shadow:none;font-size:16px}
-[data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hl-trigger:disabled{background-color:transparent;color:#5A5F78}
-[data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hl-trigger:focus-visible{background-color:#F4EFFB;box-shadow:none;outline:2px solid #8E80B8;outline-offset:-2px}
-[data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hotel-box::after{inset-inline-end:var(--sheet-gutter,1.25rem)}
-[data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hotel-box::before{content:'';position:absolute;z-index:1;top:50%;inset-inline-start:var(--sheet-gutter,1.25rem);width:20px;height:20px;margin-top:-10px;background-color:var(--foreground);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel]:not([hidden]){display:block}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hotel-box{--adv-hf-h:56px;--adv-hf-r:0px;--adv-hf-ch:16px}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hl-trigger{height:56px;padding-inline:calc(var(--sheet-gutter,1.25rem) + 32px) calc(var(--sheet-gutter,1.25rem) + 24px);border:0;border-radius:0;background-color:transparent;box-shadow:none;font-size:16px}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hl-trigger:disabled{background-color:transparent;color:#5A5F78}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hl-trigger:focus-visible{background-color:#F4EFFB;box-shadow:none;outline:2px solid #8E80B8;outline-offset:-2px}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hotel-box::after{inset-inline-end:var(--sheet-gutter,1.25rem)}
+[data-slot='sheet-content']:not(:has(.leaflet-container)) form[role='search'] [data-adv-hotel] .adv-hotel-box::before{content:'';position:absolute;z-index:1;top:50%;inset-inline-start:var(--sheet-gutter,1.25rem);width:20px;height:20px;margin-top:-10px;background-color:var(--foreground);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 /* phones: the promo code and the search button take a full row each (the placeholder was cut beside the button), and the text starts after
    the field's new icon */
 @media (max-width:767.98px){[data-block-id='hotel-search'] form:not([data-slot='sheet-content'] *) div.relative:has(>svg.lucide-tags)>input{padding-inline-start:44px!important}}
@@ -2358,3 +2354,6 @@ main div.justify-center>:is([data-slot='carousel-previous'],[data-slot='carousel
 main form:has(button>a[href$='/login']) button[type='button']{height:48px;border-color:#8E80B8;border-radius:12px;background-color:#fff;color:#4A2A7A;font-size:15px;font-weight:700}
 main form:has(button>a[href$='/login']) button[type='button']>a{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
 html:lang(en) main form input[type='password']::placeholder{text-transform:capitalize}
+
+/* --- G15 the theme's red text (cancellation notes, form errors) on our tinted cards: 3.9:1, now 5.9:1 --- */
+main :is(p,span,div,li).text-destructive{color:#B3261E}
