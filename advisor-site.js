@@ -2521,6 +2521,8 @@
   // browser check 20 Nov: the theme now writes the stay summary in French too, «1 chambres · Voyageurs : 2» -> «1 chambre · Voyageurs\u00a0: 2»
   var FRN = /^(?:prix pour )?\d+ (?:chambre|adulte|enfant|nuit)s?(?:, ?\d+ (?:chambre|adulte|enfant)s?)*(?: · Voyageurs? ?: ?\d+)?$/;
   function frn(k) {
+    var hd = /^(\d+) hôtels? disponibles?$/.exec(k); // v1.0.13: the results heading, «40 hôtel disponible»
+    if (hd) { hd = hd[1] + (+hd[1] > 1 ? ' hôtels disponibles' : ' hôtel disponible'); return hd === k ? null : hd; }
     if (!FRN.test(k)) return null;
     var out = k.replace(/(\d+) (chambre|adulte|enfant|nuit)s?(?![a-z])/g, function (m, n, w) { return n + ' ' + w + (+n > 1 ? 's' : ''); })
       .replace(/ · (Voyageurs?) ?: ?(\d+)$/, ' · $1\u00a0: $2');
