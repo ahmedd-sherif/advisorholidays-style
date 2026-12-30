@@ -1438,10 +1438,10 @@ main [data-block-id='hotel-search'] .bg-card [data-adv-hotel] .adv-hl-trigger:di
 [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden]))>button[type='submit']{padding-inline:12px;white-space:normal;line-height:1.15;text-wrap:balance}
 [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,202fr) minmax(0,204fr) minmax(0,298fr) minmax(0,242fr) minmax(0,130fr) minmax(0,104fr)}
 html[dir='ltr'] [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,190fr) minmax(0,182fr) minmax(0,278fr) minmax(0,252fr) minmax(0,168fr) minmax(0,110fr)}
-html[dir='ltr']:lang(fr) [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,174fr) minmax(0,156fr) minmax(0,268fr) minmax(0,264fr) minmax(0,212fr) minmax(0,106fr)}
+html[dir='ltr']:lang(fr) [data-block-id^='hero-section'] [data-block-id='hotel-search'] form>div.grid:has(>[data-adv-hotel]:not([hidden])){grid-template-columns:minmax(0,170fr) minmax(0,168fr) minmax(0,252fr) minmax(0,270fr) minmax(0,212fr) minmax(0,108fr)}
 main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,195fr) minmax(0,196fr) minmax(0,296fr) minmax(0,241fr) minmax(0,122fr) minmax(0,96fr);grid-template-columns:var(--adv-hcols)}
 html[dir='ltr'] main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hcols:minmax(0,180fr) minmax(0,174fr) minmax(0,272fr) minmax(0,250fr) minmax(0,166fr) minmax(0,104fr);grid-template-columns:var(--adv-hcols)}
-html[dir='ltr']:lang(fr) main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hgap:8px;column-gap:var(--adv-hgap);--adv-hcols:minmax(0,176fr) minmax(0,150fr) minmax(0,262fr) minmax(0,262fr) minmax(0,212fr) minmax(0,104fr);grid-template-columns:var(--adv-hcols)}}
+html[dir='ltr']:lang(fr) main [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){--adv-hgap:8px;column-gap:var(--adv-hgap);--adv-hcols:minmax(0,168fr) minmax(0,166fr) minmax(0,248fr) minmax(0,268fr) minmax(0,212fr) minmax(0,104fr);grid-template-columns:var(--adv-hcols)}}
 /* French 1280-1535 (one row of six in a 1240px container): in the search cards the stay range is 9px wider than its box in Noto (Macs, phones) and the
    promo placeholder longer than its box in both fonts; that was so on /hotels/search in v1.0.5 and /transport now has the same card. The range takes a
    second balanced line inside the 48px box when it does not fit (one line as before in Calibri), and a placeholder that does not fit ends in an ellipsis. */
@@ -1950,7 +1950,7 @@ html[dir='ltr'] [role='dialog']:has(.leaflet-container) [data-block-id='hotel-se
 /* fix2: French 1280-1535 (the sheet's card is 1208px): 6px gaps and dates 316px (they were cut at 295px: «mar., novembre 24 - jeu., novembre 26»
    needs 248px in Calibri, 259px in Noto), destination 122, guests 266 (its text does not shrink: 262px Calibri), promo 208 (placeholder 205px
    Calibri), search 112 (it was 104: «Rechercher» touched its edges) */
-html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:6px;--adv-hcols:minmax(0,176fr) minmax(0,154fr) minmax(0,266fr) minmax(0,264fr) minmax(0,212fr) minmax(0,106fr)}
+html[dir='ltr']:lang(fr) [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel]:not([hidden])){column-gap:6px;--adv-hcols:minmax(0,170fr) minmax(0,168fr) minmax(0,252fr) minmax(0,268fr) minmax(0,212fr) minmax(0,108fr)}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel][hidden]){grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,2.4fr) minmax(0,1.6fr) minmax(0,1.4fr)}
 [role='dialog']:has(.leaflet-container) [data-block-id='hotel-search'] .bg-card form>div.grid:has(>[data-adv-hotel][hidden])>*{grid-column:auto}}
 @media (min-width:1536px){
@@ -2263,6 +2263,7 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
 :is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field][data-search-field][data-search-field]>button[data-stay-date='end']{border-inline-start:1px solid #E3D9F2;border-start-end-radius:11px;border-end-end-radius:11px}
 :is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field][data-search-field][data-search-field]>button[data-stay-date]:is(:hover,:focus-visible,[aria-expanded='true']){background-color:#F4EFFB;color:#1A2238}
 @media (min-width:768px){:is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field]:has(>button[data-stay-date]){grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
+@media (min-width:1280px){html:lang(fr) [data-block-id='hotel-search'] form>div.grid:has([data-slot='destination-field'])>button[type='submit']{font-size:15px}}
 /* a field never grows out of its column (a long guests text ran under the promo code): the text ends in an ellipsis */
 [data-block-id='hotel-search'] form>div.grid [data-slot='form-item']{grid-template-columns:minmax(0,1fr);min-width:0}
 /* the field icons in the site's purple */
