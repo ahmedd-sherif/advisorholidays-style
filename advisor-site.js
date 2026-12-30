@@ -109,7 +109,7 @@
     fr: { label: 'Hôtel (facultatif)', all: 'Tous les hôtels', loading: 'Chargement des hôtels…', none: 'Aucun hôtel', noneFull: 'Aucun hôtel pour cette destination', search: 'Rechercher un hôtel…', noMatch: 'Aucun hôtel ne correspond', first: 'Choisir une ville', firstFull: "Choisissez une ville comme destination pour voir ses hôtels" },
     tr: { label: 'Otel (isteğe bağlı)', all: 'Tüm oteller', loading: 'Oteller yükleniyor…', none: 'Otel yok', noneFull: 'Bu destinasyonda otel yok', search: 'Otel ara…', noMatch: 'Bu ada uyan otel yok', first: 'Önce şehir seçin', firstFull: 'Otellerini görmek için destinasyon olarak bir şehir seçin' }
   };
-  var CACHE_MS = 30 * 60 * 1000, data = {}, cityMap = {}, pending = null, started = false;
+  var CACHE_MS = 30 * 60 * 1000, data = {}, cityMap = {}, spots = {}, pending = null, started = false;
   var DEST = '[data-theme-property*=destination]'; // the label key "destination" (lower case, so the airport form's "arrivalDestination" never matches)
   var LIST_MAX = 320, MIN_ROWS = 108, GAP = 6, EDGE = 12, cur = null;
   var ICON_SEARCH = '<svg class="adv-hl-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -184,6 +184,8 @@
     if (map[name]) return { c: map[name], s: 'city' };
     at = Math.max(name.lastIndexOf('،'), name.lastIndexOf(','));
     if (at > 0 && map[name.slice(at + 1).trim()]) return { c: map[name.slice(at + 1).trim()], s: 'city' };
+    // a landmark («بالقرب من المسجد الحرام»): the list said which city it is in
+    for (var k in spots) if (k && name.length >= k.length && name.slice(-k.length) === k && map[spots[k]]) return { c: map[spots[k]], s: 'city' };
     if (name === form.__advFirst && /\/hotels\/search\/?$/.test(location.pathname)) {
       var c = new URLSearchParams(location.search).get('city');
       if (c) return { c: c, s: 'city' };
@@ -191,6 +193,16 @@
     return { c: '', s: 'other' };
   }
   function cityOf(form) { var d = destOf(form); return d ? d.c : ''; }
+  // the destination list: each line is a name (<bdi>) and under it "religious site in Makkah": keeps name -> city for the lines that name a city
+  function learn() {
+    var map = cityMap[lang()];
+    if (!map || !document.querySelector('form[role=search] [data-slot=destination-field]')) return;
+    document.querySelectorAll('[role=option][data-slot=command-item]').forEach(function (o) {
+      var b = o.querySelector('bdi'), sub = b && b.nextElementSibling, n = norm(b && b.textContent), t = norm(sub && sub.textContent);
+      if (!n || !t || map[n]) return;
+      Object.keys(map).some(function (c) { if (t.slice(-c.length) !== c) return false; spots[n] = c; return true; });
+    });
+  }
 
   /* ----- the field: label, a button drawn like a select (opens the list), the value in a hidden native select ----- */
   function build(cell) {
@@ -558,7 +570,7 @@
       pending = null;
       if (to.query && to.query.city && p.city && to.query.city !== p.city) return true;
       var q = {};
-      Object.keys(to.query || {}).forEach(function (k) { if (k !== 'city') q[k] = to.query[k]; });
+      Object.keys(to.query || {}).forEach(function (k) { if (k !== 'city' && k !== 'landmarkId' && k !== 'orderBy') q[k] = to.query[k]; });
       return { path: m[1] + '/hotels/' + encodeURIComponent(p.slug), query: q };
     });
   }
@@ -573,7 +585,7 @@
     hookRouter(a);
     mountAll();
     var t = null;
-    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { guard(mountAll); }, 120); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { guard(mountAll); guard(learn); }, 120); }).observe(document.body, { childList: true, subtree: true });
     setInterval(function () { if (document.querySelector('[data-adv-hotel]')) guard(sync); }, 500);
     (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(function () { if (forms().length) load(lang()); });
   }
