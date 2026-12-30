@@ -2297,7 +2297,7 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
 :is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field][data-search-field][data-search-field]>button[data-stay-date]:is(:hover,:focus-visible,[aria-expanded='true']){background-color:#F4EFFB;color:#1A2238}
 @media (min-width:768px){:is([data-block-id='hotel-search'],[data-block-id^='city-search'] aside) form [data-search-field]:has(>button[data-stay-date]){grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}}
 /* the field icons in the site's purple */
-:is([data-block-id='hotel-search'] :is(.dark-form,.bg-card),[data-block-id^='city-search'] aside) form :is([data-search-field] svg:not(button.size-10 svg),[data-slot='form-item']>button>svg:first-child,div.relative>svg.lucide-tags){color:#7A45A0}
+:is([data-block-id='hotel-search'] :is(.dark-form,.bg-card),[data-block-id^='city-search'] aside) form :is([data-search-field] svg:not(button.size-10 svg),[data-slot='form-item'] button>svg:first-child,[data-slot='form-item'] button>span>svg.lucide-users,div.relative>svg.lucide-tags){color:#7A45A0}
 /* the labels on one line: the stay's label sits in a div with its own margin */
 @media (min-width:768px){[data-block-id='hotel-search'] form div:has(>[role='group']>[data-search-field])>div.mb-2,[data-block-id='hotel-search'] form div:has(>[data-search-field])>div.mb-2{line-height:1.25rem}}
 /* results page, phones: the edit-search screen starts 16px under its title bar, and an icon never shrinks beside a long label */
@@ -2311,8 +2311,10 @@ main>div>[data-block-id^='hero-section']{padding-block:0}
 [data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hl-trigger:focus-visible{background-color:#F4EFFB;box-shadow:none;outline:2px solid #8E80B8;outline-offset:-2px}
 [data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hotel-box::after{inset-inline-end:var(--sheet-gutter,1.25rem)}
 [data-slot='sheet-content'] form[role='search'] [data-adv-hotel] .adv-hotel-box::before{content:'';position:absolute;z-index:1;top:50%;inset-inline-start:var(--sheet-gutter,1.25rem);width:20px;height:20px;margin-top:-10px;background-color:var(--foreground);pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M12 4v6M2 18h20'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-/* phones, English, French and Turkish: the promo code and the search button take a full row each (the placeholder was cut beside the button) */
-@media (max-width:639.98px){html[dir='ltr'] [data-block-id='hotel-search'] form>div.grid:has([data-slot='destination-field'])>*{grid-column:1/-1}}
+/* phones: the promo code and the search button take a full row each (the placeholder was cut beside the button), and the text starts after
+   the field's new icon */
+@media (max-width:767.98px){[data-block-id='hotel-search'] form:not([data-slot='sheet-content'] *) div.relative:has(>svg.lucide-tags)>input{padding-inline-start:44px!important}}
+@media (max-width:639.98px){[data-block-id='hotel-search'] form>div.grid:has([data-slot='destination-field'])>*{grid-column:1/-1}}
 
 /* --- G03 floating buttons. The theme now hides the WhatsApp disc whenever any link or button is under it (opacity 0 and inert), at every width: on
        most screens it was simply gone. Owner's rule: it may step aside for a main button, never go away: only our own [data-adv-tuck] hides it
