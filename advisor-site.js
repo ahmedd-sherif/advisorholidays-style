@@ -44,7 +44,8 @@
   var FALLBACK = {
     ar: 'السلام عليكم، أرغب في الاستفسار عن عروض الفنادق',
     en: "Hello, I'd like to ask about your hotel offers.",
-    fr: "Bonjour, je souhaite me renseigner sur vos offres d'hôtels."
+    fr: "Bonjour, je souhaite me renseigner sur vos offres d'hôtels.",
+    tr: 'Merhaba, otel teklifleriniz hakkında bilgi almak istiyorum.'
   };
   function lang() {
     var l = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
@@ -94,14 +95,19 @@
    a button drawn like the old box opens a panel (div[data-adv-pop].adv-hl-pop) under the field, or above it when there is no room below,
    at most 320px of rows with a visible scrollbar and a search box (Arabic letter forms and Latin accents folded, slugs match English typing).
    The panel is put in <body> (inside the open sheet on the results page), positioned against the field and kept there on scroll and resize.
-   The value still lives in a hidden native select (same class), so the search redirect below reads it as before. */
+   The value still lives in a hidden native select (same class), so the search redirect below reads it as before.
+   v1.0.13 (31 Dec 2026): Jood's theme replaced the destination drop-down with a search box ([data-slot=destination-field] input: cities, areas,
+   landmarks and hotels; the choice is only in input.value), so the field always said "no hotels". destOf() reads the new box: a city or an area
+   ("area, city") lists that city's hotels; on the results page a landmark takes the city of the address while the box still shows what the page
+   opened with; nothing chosen yet, or a place whose city is not known, shows a short text instead of a wrong "no hotels". */
 (function () {
   if (window.__advHotelPick) return;
   window.__advHotelPick = 1;
   var T = {
-    ar: { label: 'الفندق (اختياري)', all: 'كل الفنادق', loading: 'جارٍ تحميل الفنادق…', none: 'لا توجد فنادق', noneFull: 'لا توجد فنادق في هذه الوجهة', search: 'ابحث عن فندق…', noMatch: 'لا يوجد فندق بهذا الاسم' },
-    en: { label: 'Hotel (optional)', all: 'All hotels', loading: 'Loading hotels…', none: 'No hotels', noneFull: 'No hotels in this destination', search: 'Search hotels…', noMatch: 'No hotel matches this name' },
-    fr: { label: 'Hôtel (facultatif)', all: 'Tous les hôtels', loading: 'Chargement des hôtels…', none: 'Aucun hôtel', noneFull: 'Aucun hôtel pour cette destination', search: 'Rechercher un hôtel…', noMatch: 'Aucun hôtel ne correspond' }
+    ar: { label: 'الفندق (اختياري)', all: 'كل الفنادق', loading: 'جارٍ تحميل الفنادق…', none: 'لا توجد فنادق', noneFull: 'لا توجد فنادق في هذه الوجهة', search: 'ابحث عن فندق…', noMatch: 'لا يوجد فندق بهذا الاسم', first: 'اختر المدينة أولًا', firstFull: 'اختر مدينة في خانة الوجهة لعرض فنادقها' },
+    en: { label: 'Hotel (optional)', all: 'All hotels', loading: 'Loading hotels…', none: 'No hotels', noneFull: 'No hotels in this destination', search: 'Search hotels…', noMatch: 'No hotel matches this name', first: 'Pick a city first', firstFull: 'Choose a city as your destination to list its hotels' },
+    fr: { label: 'Hôtel (facultatif)', all: 'Tous les hôtels', loading: 'Chargement des hôtels…', none: 'Aucun hôtel', noneFull: 'Aucun hôtel pour cette destination', search: 'Rechercher un hôtel…', noMatch: 'Aucun hôtel ne correspond', first: 'Choisir une ville', firstFull: "Choisissez une ville comme destination pour voir ses hôtels" },
+    tr: { label: 'Otel (isteğe bağlı)', all: 'Tüm oteller', loading: 'Oteller yükleniyor…', none: 'Otel yok', noneFull: 'Bu destinasyonda otel yok', search: 'Otel ara…', noMatch: 'Bu ada uyan otel yok', first: 'Önce şehir seçin', firstFull: 'Otellerini görmek için destinasyon olarak bir şehir seçin' }
   };
   var CACHE_MS = 30 * 60 * 1000, data = {}, cityMap = {}, pending = null, started = false;
   var DEST = '[data-theme-property*=destination]'; // the label key "destination" (lower case, so the airport form's "arrivalDestination" never matches)
@@ -150,20 +156,41 @@
   }
   // the destination cell = the grid item that holds the destination label (desktop: a select with a hidden native select[name=city];
   // phones: a button that opens a sheet and shows the city name)
+  function destBox(form) { return form.querySelector('[data-slot=destination-field]'); } // v1.0.13: the theme's new search box
   function destCell(form) {
-    var lab = form.querySelector(DEST), cell = lab && lab.closest('[data-slot=form-item]');
+    var lab = destBox(form) || form.querySelector(DEST), cell = lab && lab.closest('[data-slot=form-item]');
     if (!cell || !form.contains(cell) || !cell.parentElement || !/\bgrid\b/.test(cell.parentElement.className)) return null;
     return cell; // its parent is the form's field grid
   }
-  function cityOf(form) {
+  // what the destination says: { c: city slug or '', s: 'city' | 'empty' (nothing chosen) | 'other' (a place, hotel or typed text of no known city) };
+  // null = not to be read now (the city list is not in yet, or the destination list is open: the box is then empty or half typed)
+  function destOf(form) {
     var s = form.querySelector('select[name=city]');
-    if (s && s.value) return s.value;
-    var cell = destCell(form), map = cityMap[lang()];
-    if (!cell || !map) return '';
-    var shown = cell.querySelector('button span.truncate, button [data-slot=select-value], button span');
-    var name = norm(shown ? shown.textContent : '');
-    return map[name] || '';
+    if (s && s.value) return { c: s.value, s: 'city' };
+    var cell = destCell(form), map = cityMap[lang()], box = destBox(form), name, at;
+    if (!cell || !map) return null;
+    if (!box) { // the older drop-down: its button shows the city name
+      var shown = cell.querySelector('button span.truncate, button [data-slot=select-value], button span');
+      name = norm(shown ? shown.textContent : '');
+      return map[name] ? { c: map[name], s: 'city' } : { c: '', s: 'none' };
+    }
+    var inp = box.querySelector('input');
+    if (!inp || box.classList.contains('pointer-events-none') || inp.getAttribute('aria-hidden') === 'true' || inp.getAttribute('aria-expanded') === 'true') return null;
+    name = norm(inp.value);
+    // the first text shown for this address belongs to the city in the address (results page)
+    var q = location.pathname + location.search;
+    if (form.__advAt !== q) { form.__advAt = q; form.__advFirst = name; } else if (!form.__advFirst) form.__advFirst = name;
+    if (!name) return { c: '', s: 'empty' };
+    if (map[name]) return { c: map[name], s: 'city' };
+    at = Math.max(name.lastIndexOf('،'), name.lastIndexOf(','));
+    if (at > 0 && map[name.slice(at + 1).trim()]) return { c: map[name.slice(at + 1).trim()], s: 'city' };
+    if (name === form.__advFirst && /\/hotels\/search\/?$/.test(location.pathname)) {
+      var c = new URLSearchParams(location.search).get('city');
+      if (c) return { c: c, s: 'city' };
+    }
+    return { c: '', s: 'other' };
   }
+  function cityOf(form) { var d = destOf(form); return d ? d.c : ''; }
 
   /* ----- the field: label, a button drawn like a select (opens the list), the value in a hidden native select ----- */
   function build(cell) {
@@ -218,27 +245,34 @@
     trig.disabled = sel.disabled;
   }
   function fill(form, wrap, force) {
-    var l = lang(), city = cityOf(form), t = T[l];
-    if (!force && wrap.__city === city && wrap.__lang === l) return;
-    wrap.__city = city; wrap.__lang = l;
+    var l = lang(), t = T[l], d = destOf(form);
+    if (!d && cityMap[l]) return; // the destination list is open: sync() comes back when it closes
+    if (!force && d && wrap.__key === d.s + d.c && wrap.__lang === l) return;
+    if (!d && wrap.__wait === l) return; // the lists are on their way
+    if (!d) wrap.__wait = l;
+    if (d) { wrap.__key = d.s + d.c; wrap.__lang = l; }
     if (cur && cur.wrap === wrap) close(false);
     var sel = wrap.__sel, trig = wrap.__trig;
     if (wrap.querySelector('label').textContent !== t.label) wrap.querySelector('label').textContent = t.label;
     load(l).then(function (v) {
-      if (!city) { city = cityOf(form); wrap.__city = city; } // phones: the city name could only be matched once the city list was in
-      if (cityOf(form) !== city || lang() !== l) return; // changed meanwhile: sync() refills
+      wrap.__wait = '';
+      if (lang() !== l) return; // changed meanwhile: sync() refills
+      d = destOf(form);
+      if (!d) { wrap.__key = null; return; }
+      wrap.__key = d.s + d.c; wrap.__lang = l;
       if (cur && cur.wrap === wrap) close(false);
-      var list = v.by[city] || [], keep = sel.value;
-      sel.innerHTML = '<option value="">' + esc(list.length ? t.all : t.none) + '</option>' +
+      var list = v.by[d.c] || [], keep = sel.value, ask = d.s === 'empty' || d.s === 'other';
+      sel.innerHTML = '<option value="">' + esc(list.length ? t.all : ask ? t.first : t.none) + '</option>' +
         list.map(function (h) { return '<option value="' + esc(h.slug) + '">' + esc(h.name) + '</option>'; }).join('');
       sel.disabled = !list.length;
       wrap.__items = list.map(function (h) { return { v: h.slug, t: h.name, k: ' ' + key(h.name) + ' ' + key(h.slug) + ' ' }; });
-      if (list.length) trig.removeAttribute('title'); else trig.title = t.noneFull; // short text in the box, full sentence on hover
+      if (list.length) trig.removeAttribute('title'); else trig.title = ask ? t.firstFull : t.noneFull; // short text in the box, full sentence on hover
       if (keep && list.some(function (h) { return h.slug === keep; })) sel.value = keep;
       show(wrap);
       wrap.removeAttribute('hidden');
       wrap.setAttribute('data-adv-state', list.length ? 'ready' : 'empty');
     }, function () {
+      wrap.__wait = '';
       if (cur && cur.wrap === wrap) close(false);
       wrap.setAttribute('data-adv-state', 'error');
       wrap.setAttribute('hidden', '');
@@ -481,7 +515,7 @@
 
   function forms() {
     return Array.prototype.filter.call(document.querySelectorAll('form'), function (f) {
-      return f.querySelector(DEST) && !f.closest("[data-block-id='hotel-detail-content']");
+      return (destBox(f) || f.querySelector(DEST)) && !f.closest("[data-block-id='hotel-detail-content']");
     });
   }
   function mountAll() {
@@ -576,7 +610,8 @@
   var T = {
     ar: { done: 'تم', out: 'اختر تاريخ المغادرة', loc: 'ar-u-nu-latn', n: function (k) { return k === 1 ? 'ليلة واحدة' : k === 2 ? 'ليلتان' : k <= 10 ? k + ' ليالٍ' : k + ' ليلة'; } },
     en: { done: 'Done', out: 'Select your check-out date', loc: 'en-US', n: function (k) { return k === 1 ? '1 night' : k + ' nights'; } },
-    fr: { done: 'Valider', out: 'Choisissez la date de départ', loc: 'fr-FR', n: function (k) { return k === 1 ? '1 nuit' : k + ' nuits'; } }
+    fr: { done: 'Valider', out: 'Choisissez la date de départ', loc: 'fr-FR', n: function (k) { return k === 1 ? '1 nuit' : k + ' nuits'; } },
+    tr: { done: 'Tamam', out: 'Çıkış tarihini seçin', loc: 'tr-TR', n: function (k) { return k + ' gece'; } }
   };
   var CAL = "[data-slot='range-calendar'],[data-slot='calendar']";
   var POP = "[data-slot='popover-content'],[data-slot='dialog-content'],[data-slot='sheet-content'],[data-slot='drawer-content']";
@@ -1079,6 +1114,13 @@
         hotelLabel: 'Hôtel souhaité', optional: '(facultatif)', hotelPh: 'Cherchez ou saisissez un hôtel',
         otherSep: ' : ', hotelJoin: ' — Hôtel : ', loading: 'Chargement des hôtels…',
         noMatch: "Absent de notre liste : nous enverrons le nom tel que saisi", clear: "Effacer le nom de l'hôtel", otherMissing: 'Veuillez préciser votre demande'
+      },
+      tr: {
+        subjects: ['Mekke otel rezervasyonu', 'Medine otel rezervasyonu', 'Mekke ve Medine birlikte', 'Ulaşım, transfer ve vize', 'Diğer'],
+        choose: 'Konu seçin', otherLabel: 'Neye ihtiyacınız var?', otherPh: 'ör. umre vizesi',
+        hotelLabel: 'İlgilendiğiniz otel', optional: '(isteğe bağlı)', hotelPh: 'Otel adı arayın veya yazın',
+        otherSep: ': ', hotelJoin: ' — Otel: ', loading: 'Oteller yükleniyor…',
+        noMatch: 'Listemizde yok, adı yazdığınız gibi göndereceğiz', clear: 'Otel adını sil', otherMissing: 'Lütfen neye ihtiyacınız olduğunu yazın'
       }
     };
     var CITY = ['makkah', 'medina', null, null, null]; // hotel suggestions per subject (null = every city, grouped)
@@ -1197,7 +1239,9 @@
       var s = { item: item, input: input, lang: l, t: t, idx: -1, last: input.value, open: null, active: -1, opts: [] };
       var labCls = themeLabel ? themeLabel.className : 'text-sm font-medium leading-none';
       var inCls = input.className;
-      var subjText = clean(themeLabel ? themeLabel.textContent : '') || ({ ar: 'الموضوع', en: 'Subject', fr: 'Objet' })[l];
+      // v1.0.13: the theme's label ends in its own red star now (a second span): kept as a star, not as part of the text
+      var star = themeLabel && themeLabel.querySelector('span.text-destructive');
+      var subjText = clean(themeLabel ? themeLabel.textContent : '').replace(/\s*\*$/, '') || ({ ar: 'الموضوع', en: 'Subject', fr: 'Objet', tr: 'Konu' })[l];
       var optText = (optSpan && clean(optSpan.textContent)) || t.optional;
       var optCls = optSpan ? optSpan.className : 'ms-1 text-muted-foreground text-xs';
       var ids = { lab: 'adv-cf-l' + n, trig: 'adv-cf-t' + n, hlab: 'adv-cf-hl' + n, hin: 'adv-cf-h' + n, olab: 'adv-cf-ol' + n, oin: 'adv-cf-o' + n, omsg: 'adv-cf-om' + n };
@@ -1207,7 +1251,7 @@
       ui.innerHTML =
         '<div class="adv-cf-grid">' +
           '<div class="adv-cf-cell adv-cf-subject">' +
-            '<label class="' + esc(labCls) + '" id="' + ids.lab + '" for="' + ids.trig + '">' + esc(subjText) + '</label>' +
+            '<label class="' + esc(labCls) + '" id="' + ids.lab + '" for="' + ids.trig + '">' + esc(subjText) + (star ? '<span class="' + esc(star.className) + '" aria-hidden="true">*</span>' : '') + '</label>' +
             '<button type="button" class="' + esc(inCls) + ' adv-cf-trigger" id="' + ids.trig + '" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="' + ids.lab + '" data-empty="">' +
               '<span class="adv-cf-val">' + esc(t.choose) + '</span></button>' +
           '</div>' +
@@ -1709,7 +1753,7 @@
 (function () {
   if (window.__advChrome) return;
   window.__advChrome = 1;
-  var NAME = { ar: 'القائمة', en: 'Menu', fr: 'Menu' };
+  var NAME = { ar: 'القائمة', en: 'Menu', fr: 'Menu', tr: 'Menü' };
   var TOP = 80, started = false, shield = null, tuckT = null, scanT = null;
   function lang() {
     var l = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
@@ -1789,8 +1833,8 @@
 
   /* --- floating buttons: tucked away on the first screen while they would cover a control --- */
   function floats() {
-    var out = [], w = document.querySelectorAll("a[data-block-id='whatsapp-chat'], button[data-slot='button'].fixed.rounded-full, [data-floating-help-menu]>button.fixed");
-    for (var i = 0; i < w.length; i++) out.push(w[i]);
+    var out = [], w = document.querySelectorAll("a[data-block-id='whatsapp-chat'], button[data-slot='button'].fixed.rounded-full, [data-floating-help='assistant'], [data-floating-help-menu]>button.fixed");
+    for (var i = 0; i < w.length; i++) if (out.indexOf(w[i]) < 0) out.push(w[i]);
     return out;
   }
   var CTRL = "a[href],button,input:not([type='hidden']),select,textarea,label,[role='button'],[role='combobox'],[data-slot='popover-trigger'],[data-slot='sheet-trigger'],.cursor-pointer"; // .cursor-pointer: clickable photos / tiles (hotel gallery)
@@ -1881,9 +1925,18 @@
     floats().forEach(function (f) {
       var on = !held(f) && ((top && covers(f)) || covers(f, MAINBTN9, MAINKEY));
       if (on !== f.hasAttribute('data-adv-tuck')) { if (on) f.setAttribute('data-adv-tuck', ''); else f.removeAttribute('data-adv-tuck'); }
+      if (f.getAttribute('data-block-id') === 'whatsapp-chat') awake(f);
     });
   }
   function soon(ms) { if (!tuckT) tuckT = setTimeout(safe(tuck), ms || 120); }
+  // v1.0.13: the theme now hides the WhatsApp disc whenever any link or button lies under it (opacity 0 and the inert attribute), so on most
+  // screens it was gone. Only [data-adv-tuck] may hide it: advisor-brand.css keeps it visible, and the inert is taken off here as soon as it comes.
+  function awake(f) {
+    if (f.hasAttribute('inert') && !f.hasAttribute('data-adv-tuck')) f.removeAttribute('inert');
+    if (f.__advAwake) return;
+    f.__advAwake = 1;
+    new MutationObserver(safe(function () { if (f.hasAttribute('inert') && !f.hasAttribute('data-adv-tuck')) f.removeAttribute('inert'); })).observe(f, { attributes: true, attributeFilter: ['inert', 'data-adv-tuck'] });
+  }
 
   /* --- header current item, footer badges, WhatsApp targets --- */
   var HOTELISH = /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/(?:hotels\/[^\/]+|cities\/[^\/]+)\/?$/i;
@@ -1965,7 +2018,8 @@
   var T = {
     ar: { done: 'تم', loc: 'ar-u-nu-latn' },
     en: { done: 'Done', loc: 'en-US' },
-    fr: { done: 'Valider', loc: 'fr-FR' }
+    fr: { done: 'Valider', loc: 'fr-FR' },
+    tr: { done: 'Tamam', loc: 'tr-TR' }
   };
   var started = false, timer = null;
   function lang() {
@@ -2058,6 +2112,10 @@
       if (!nx || nx.getAttribute('data-slot') !== 'range-calendar-grid' || grids.length < 2) old[k].parentNode.removeChild(old[k]);
     }
     if (grids.length < 2) return;
+    if (grids[0].closest('[data-slot=calendar-month]')) { // v1.0.13: the theme names each month itself now (a <p> above each grid)
+      [].forEach.call(cal.querySelectorAll('.adv-cal-cap'), function (x) { x.parentNode.removeChild(x); });
+      return;
+    }
     var loc = T[lang()].loc;
     for (var i = 0; i < grids.length; i++) {
       var g = grids[i], d = g.querySelector("[data-slot='range-calendar-trigger']:not([data-outside-view])"), v = d && d.getAttribute('data-value');
@@ -2151,7 +2209,8 @@
   var N = {
     ar: { transportation: 'المواصلات', airport: 'النقل من المطار', packages: 'الباقات' },
     en: { transportation: 'Transportation', airport: 'Airport transfer', packages: 'Packages' },
-    fr: { transportation: 'Transport', airport: "Transfert depuis l'aéroport", packages: 'Forfaits' }
+    fr: { transportation: 'Transport', airport: "Transfert depuis l'aéroport", packages: 'Forfaits' },
+    tr: { transportation: 'Ulaşım', airport: 'Havalimanı transferi', packages: 'Paketler' }
   };
   var TR = /^((?:\/[a-z]{2}(?:-[a-z]{2})?)?)\/transport\/?$/i, PK = /^((?:\/[a-z]{2}(?:-[a-z]{2})?)?)\/packages\/search\/?$/i;
   var PAGER = /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/(hotels\/search|blog)\/?$/i;
@@ -2346,7 +2405,9 @@
    rating title, the room +/- names). Hotel names, room names (JoodBooking data such as «فلات») and CMS texts are never touched.
    v1.0.9 review fixes: the stay calendar's label (aria-label and screen-reader heading); the theme's own French counts on French pages (whole
    short texts made only of counts: «1 chambres», «0 enfants», «prix pour 2 nuit»: singular for 0 and 1, plural from 2); a no-break space
-   before the French «:». */
+   before the French «:».
+   v1.0.13: «عرض الكل» on French pages, and on every language the doubled unit of the distance on result cards («1.37 Kmكم إلى الحرم»,
+   "1.37 Kmkm From Haram", «1.37 Kmkm Du Haram»: the number comes with "Km" now and the theme adds its own). */
 (function () {
   if (window.__advI18n) return;
   window.__advI18n = 1;
@@ -2394,7 +2455,8 @@
     'اقرأ المزيد': 'Lire la suite',
     'قيّم تجربتك مع الحجز': 'Évaluez votre expérience de réservation',
     'إزالة غرفة واحدة': 'Retirer une chambre',
-    'إضافة غرفة واحدة': 'Ajouter une chambre'
+    'إضافة غرفة واحدة': 'Ajouter une chambre',
+    'عرض الكل': 'Voir tout'
   };
   var EN = {
     'احجز الآن': 'Book now',
@@ -2455,9 +2517,13 @@
   function lang() { return (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase(); }
   function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
   function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
+  var KM = /^([\d.,]+)\s*km\s*(km|كم)\s*(\S.*)$/i;
   function tr(s, l) {
     var k = s.replace(/\s+/g, ' ').trim();
     if (!k) return null;
+    var km = KM.exec(k);
+    if (km) return km[1] + ' ' + km[2].toLowerCase() + ' ' + (l === 'en' || l === 'fr' ? km[3].charAt(0).toLowerCase() + km[3].slice(1) : km[3]);
+    if (l !== 'fr' && l !== 'en') return null; // Arabic and Turkish pages: only the distance
     if (!ARABIC.test(k)) return l !== 'fr' ? null : (Object.prototype.hasOwnProperty.call(FR_EN, k) ? FR_EN[k] : frn(k));
     var d = l === 'fr' ? FR : EN;
     if (Object.prototype.hasOwnProperty.call(d, k)) return d[k];
@@ -2471,7 +2537,7 @@
   function latin(v, l) { if (l !== 'fr' || v.length >= 40) return false; var k = v.replace(/\s+/g, ' ').trim(); return Object.prototype.hasOwnProperty.call(FR_EN, k) || frn(k) !== null; }
   function doText(n, l) {
     var v = n.nodeValue;
-    if (!v || !(ARABIC.test(v) || latin(v, l)) || skip(n.parentElement)) return;
+    if (!v || !(l === 'ar' || l === 'tr' ? KM.test(v.trim()) : ARABIC.test(v) || latin(v, l) || KM.test(v.trim())) || skip(n.parentElement)) return;
     var out = tr(v, l);
     if (out === null) return;
     var lead = /^\s*/.exec(v)[0], tail = /\s*$/.exec(v)[0];
@@ -2481,6 +2547,7 @@
     if (nv !== v) n.nodeValue = nv;
   }
   function doAttrs(el, l) {
+    if (l !== 'fr' && l !== 'en') return;
     var a = ['aria-label', 'placeholder', 'title'];
     for (var i = 0; i < a.length; i++) {
       var v = el.getAttribute(a[i]);
@@ -2501,7 +2568,6 @@
   function flush() {
     timer = null;
     var l = lang();
-    if (l !== 'fr' && l !== 'en') { pend = []; full = false; return; }
     if (full) { full = false; pend = []; walk(document.body, l); return; }
     var list = pend; pend = [];
     for (var i = 0; i < list.length; i++) if (list[i].isConnected !== false) walk(list[i], l);
@@ -2513,9 +2579,9 @@
     full = true; flush();
     new MutationObserver(function (recs) {
       var l = lang();
-      if (l !== 'fr' && l !== 'en') return;
       for (var i = 0; i < recs.length; i++) {
         var r = recs[i];
+        if (r.type === 'attributes' && l !== 'fr' && l !== 'en') continue;
         if (r.type === 'characterData') queue(r.target);
         else if (r.type === 'attributes') queue(r.target);
         else for (var j = 0; j < r.addedNodes.length; j++) queue(r.addedNodes[j]);
@@ -2660,6 +2726,13 @@
       rooms: 'Chambres', guests: 'Voyageurs', total: 'Total affiché', link: "Lien de l'hôtel", cur: 'SAR', sep: ' : ', and: ', ',
       ad: function (n) { return n + (n > 1 ? ' adultes' : ' adulte'); }, ch: function (n) { return n + (n > 1 ? ' enfants' : ' enfant'); },
       loc: 'fr-FR', long: false
+    },
+    tr: {
+      btn: "Rezervasyonu WhatsApp'ta tamamlayın", short: "WhatsApp'ta rezervasyon", or: 'veya', note: "Seçiminiz WhatsApp'taki rezervasyon ekibimize iletilir; rezervasyonu sizinle birlikte tamamlarlar.",
+      hello: "Merhaba, bu rezervasyonu WhatsApp üzerinden tamamlamak istiyorum:", hotel: 'Otel', cin: 'Giriş', cout: 'Çıkış', nights: 'Gece',
+      rooms: 'Odalar', guests: 'Misafirler', total: 'Gösterilen toplam', link: 'Otel bağlantısı', cur: 'SAR', sep: ': ', and: ', ',
+      ad: function (n) { return n + ' yetişkin'; }, ch: function (n) { return n + ' çocuk'; },
+      loc: 'tr-TR', long: false
     }
   };
   var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>';
