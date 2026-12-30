@@ -2468,7 +2468,8 @@
     'قيّم تجربتك مع الحجز': 'Évaluez votre expérience de réservation',
     'إزالة غرفة واحدة': 'Retirer une chambre',
     'إضافة غرفة واحدة': 'Ajouter une chambre',
-    'عرض الكل': 'Voir tout'
+    'عرض الكل': 'Voir tout',
+    'rechercher hôtel': 'Rechercher un hôtel'
   };
   var EN = {
     'احجز الآن': 'Book now',
