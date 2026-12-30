@@ -2419,7 +2419,7 @@
    short texts made only of counts: «1 chambres», «0 enfants», «prix pour 2 nuit»: singular for 0 and 1, plural from 2); a no-break space
    before the French «:».
    v1.0.13: «عرض الكل» on French pages, and on every language the doubled unit of the distance on result cards («1.37 Kmكم إلى الحرم»,
-   "1.37 Kmkm From Haram", «1.37 Kmkm Du Haram»: the number comes with "Km" now and the theme adds its own). */
+   "1.37 Kmkm From Haram", «1.37 Kmkm Du Haram»: the number comes with "Km" now and the theme adds its own), and the hotel page's «3.48 Km إلى الحرم», which read backwards in Arabic. */
 (function () {
   if (window.__advI18n) return;
   window.__advI18n = 1;
@@ -2531,12 +2531,13 @@
   function lang() { return (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase(); }
   function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
   function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
-  var KM = /^([\d.,]+)\s*km\s*(km|كم)\s*(\S.*)$/i;
+  var KM = /^(· ?)?([\d.,]+) ?km(?: ?(?:km|كم) ?(\S.*))?$/i, LOW = { 'To the Haram': 'to the Haram', 'Vers la Mosquée sacrée': 'vers la Mosquée sacrée' };
   function tr(s, l) {
     var k = s.replace(/\s+/g, ' ').trim();
     if (!k) return null;
     var km = KM.exec(k);
-    if (km) return km[1] + ' ' + km[2].toLowerCase() + ' ' + (l === 'en' || l === 'fr' ? km[3].charAt(0).toLowerCase() + km[3].slice(1) : km[3]);
+    if (km) return (km[1] || '') + km[2] + (l === 'ar' ? ' كم' : ' km') + (km[3] ? ' ' + (l === 'en' || l === 'fr' ? km[3].charAt(0).toLowerCase() + km[3].slice(1) : km[3]) : '');
+    if (Object.prototype.hasOwnProperty.call(LOW, k)) return LOW[k];
     if (l !== 'fr' && l !== 'en') return null; // Arabic and Turkish pages: only the distance
     if (!ARABIC.test(k)) return l !== 'fr' ? null : (Object.prototype.hasOwnProperty.call(FR_EN, k) ? FR_EN[k] : frn(k));
     var d = l === 'fr' ? FR : EN;
@@ -2551,7 +2552,7 @@
   function latin(v, l) { if (l !== 'fr' || v.length >= 40) return false; var k = v.replace(/\s+/g, ' ').trim(); return Object.prototype.hasOwnProperty.call(FR_EN, k) || frn(k) !== null; }
   function doText(n, l) {
     var v = n.nodeValue;
-    if (!v || !(l === 'ar' || l === 'tr' ? KM.test(v.trim()) : ARABIC.test(v) || latin(v, l) || KM.test(v.trim())) || skip(n.parentElement)) return;
+    if (!v || !(l === 'ar' || l === 'tr' ? KM.test(v.trim()) : ARABIC.test(v) || latin(v, l) || KM.test(v.trim()) || Object.prototype.hasOwnProperty.call(LOW, v.trim())) || skip(n.parentElement)) return;
     var out = tr(v, l);
     if (out === null) return;
     var lead = /^\s*/.exec(v)[0], tail = /\s*$/.exec(v)[0];

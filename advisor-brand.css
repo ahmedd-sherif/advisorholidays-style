@@ -2314,8 +2314,10 @@ main section.container>h2+[data-slot='tabs']>[data-slot='tabs-list']{border-radi
 main section.container>h2+[data-slot='tabs'] [data-slot='tabs-trigger']{border-radius:9px;font-weight:700;color:#4A2A7A}
 main section.container>h2+[data-slot='tabs'] [data-slot='tabs-trigger'][data-state='active']{background:#fff;color:#4A2A7A;box-shadow:0 4px 12px -6px rgba(74,42,122,.5)}
 main section.container>h2+[data-slot='tabs'] [data-slot='tabs-trigger']:focus-visible{outline:2px solid #8E80B8;outline-offset:1px;box-shadow:none}
+/* «اختر غرفة» beside the "view map" pill: a pill too */
+main button[data-slot='button'][data-room-price-guard]{height:auto;min-height:44px;border-radius:999px;font-weight:700}
 /* no rooms for the dates: a long button label (French) wraps inside the card, and a hotel's name takes two lines instead of losing its start */
-[data-no-availability-card] :is(button,a)[data-slot='button']{max-width:100%;height:auto;min-height:44px;padding-block:8px;border-radius:12px;white-space:normal;text-wrap:balance}
+[data-no-availability-card] :is([data-slot='button'],[data-notify-toggle]){max-width:100%;height:auto;min-height:44px;padding-block:8px;border-radius:12px;white-space:normal;text-wrap:balance}
 [data-no-availability-card] [data-alternatives] li>a>span>span.truncate:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal}
 
 /* --- G08 city page: «تخطيط الرحلة» keeps one accent (the bar under the title, like its neighbours), not the theme's side bar as well --- */
