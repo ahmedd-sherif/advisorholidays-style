@@ -14,6 +14,11 @@
    11. Services list: each service card gets the kind of service (meal, parking, visa...) for its icon (20 Nov 2026).
    12. Booking: «أكمل الحجز عبر واتساب» / Complete booking on WhatsApp next to «احجز» and on /hotels/booking-request, with the stay in the
        message and a GA4 event (24 Nov 2026).
+   13. French hotel pages: the rooms are asked in English when Jood's French request fails (31 Dec 2026).
+   14. The assistant button on the booking, sign-in, sign-up and password pages, where the theme leaves it out (31 Dec 2026).
+   15. Error pages (404): advisor-brand.css is added, since the theme leaves the CMS head's <link> out there (31 Dec 2026).
+   v1.0.14 = v1.0.13 + parts 13, 14 and 15, and part 10 on Turkish pages (menu, home sections, FAQ, footer, contact, about, hotel facilities
+   and policies, which the CMS and JoodBooking only have in Arabic).
    v1.0.11 = v1.0.10 + part 12 (card payment is the only way to book and no web card payment has gone through yet; asked by the ads review).
    v1.0.10 = v1.0.9 + part 11, for Jood's new service cards (about 15 Nov 2026; the new card look is in advisor-brand.css), and part 6
    lifts the floating buttons over the hotel page's booking bar below 1280px (owner: the WhatsApp and assistant buttons never go away).
@@ -1284,6 +1289,7 @@
       // v1.0.13: the theme's label ends in its own red star now (a second span): kept as a star, not as part of the text
       var star = themeLabel && themeLabel.querySelector('span.text-destructive');
       var subjText = clean(themeLabel ? themeLabel.textContent : '').replace(/\s*\*$/, '') || ({ ar: 'الموضوع', en: 'Subject', fr: 'Objet', tr: 'Konu' })[l];
+      if (l !== 'ar' && /[؀-ۿ]/.test(subjText)) subjText = { en: 'Subject', fr: 'Objet', tr: 'Konu' }[l]; // v1.0.14: Turkish has it in Arabic
       var optText = (optSpan && clean(optSpan.textContent)) || t.optional;
       var optCls = optSpan ? optSpan.className : 'ms-1 text-muted-foreground text-xs';
       var ids = { lab: 'adv-cf-l' + n, trig: 'adv-cf-t' + n, hlab: 'adv-cf-hl' + n, hin: 'adv-cf-h' + n, olab: 'adv-cf-ol' + n, oin: 'adv-cf-o' + n, omsg: 'adv-cf-om' + n };
@@ -2449,7 +2455,12 @@
    short texts made only of counts: «1 chambres», «0 enfants», «prix pour 2 nuit»: singular for 0 and 1, plural from 2); a no-break space
    before the French «:».
    v1.0.13: «عرض الكل» on French pages, and on every language the doubled unit of the distance on result cards («1.37 Kmكم إلى الحرم»,
-   "1.37 Kmkm From Haram", «1.37 Kmkm Du Haram»: the number comes with "Km" now and the theme adds its own), and the hotel page's «3.48 Km إلى الحرم», which read backwards in Arabic. */
+   "1.37 Kmkm From Haram", «1.37 Kmkm Du Haram»: the number comes with "Km" now and the theme adds its own), and the hotel page's «3.48 Km إلى الحرم», which read backwards in Arabic.
+   v1.0.14: Turkish pages: the texts the CMS and JoodBooking have in no Turkish, so they came out in Arabic (menu, home sections, FAQ, footer,
+   contact, about, blog headings, hotel facilities and policies); hotel names, descriptions, legal pages and articles are never touched. The
+   Arabic, English and Turkish pages share those Arabic source texts, and Vue does not rewrite a text that is the same in both languages, so every
+   replaced text keeps its original and is put back as soon as the page language changes. French and Turkish pages also get the WebBeds meal
+   names («Breakfast», «Room only», «Half board»), which come in English. */
 (function () {
   if (window.__advI18n) return;
   window.__advI18n = 1;
@@ -2517,9 +2528,150 @@
     // browser check 20 Nov: the theme now writes the blog dates in French itself («Publié le: »): the no-break space before ':' kept
     'Publié le:': 'Publié le\u00a0:',
     'Mis à jour le:': 'Mis à jour le\u00a0:',
-    'rechercher hôtel': 'Rechercher un hôtel'
+    'rechercher hôtel': 'Rechercher un hôtel',
+    // v1.0.14: WebBeds meals
+    'Room only': 'Chambre seule',
+    'Breakfast': 'Petit-déjeuner',
+    'Half board': 'Demi-pension',
+    'Half Board': 'Demi-pension',
+    'Full board': 'Pension complète',
+    'Full Board': 'Pension complète',
+    'All inclusive': 'Tout compris'
   };
-  // a known Arabic start + a name, or a number: [regex, fr, en] ($1 = the kept part); en null = leave as is on English pages
+  // v1.0.14: Turkish pages. English texts, then Arabic ones (exact texts only)
+  var TR_EN = {
+    'Room only': 'Sadece oda',
+    'Breakfast': 'Kahvaltı',
+    'Half board': 'Yarım pansiyon',
+    'Half Board': 'Yarım pansiyon',
+    'Full board': 'Tam pansiyon',
+    'Full Board': 'Tam pansiyon',
+    'All inclusive': 'Her şey dahil'
+  };
+  var TEL = '+966\u00a056\u00a0908\u00a03123';
+  var TR = {
+    // header and footer
+    'الصفحة الرئيسية': 'Ana Sayfa',
+    'الفنادق': 'Oteller',
+    'المدونة': 'Blog',
+    'من نحن': 'Hakkımızda',
+    'إتصل بنا': 'Bize Ulaşın',
+    'قائمة الحجوزات': 'Rezervasyonlar',
+    'تسجيل الدخول': 'Giriş yap',
+    'الروابط': 'Bağlantılar',
+    'السياسات والشروط': 'Politikalar ve koşullar',
+    'سياسة الخصوصية': 'Gizlilik politikası',
+    'الشروط والأحكام': 'Şartlar ve koşullar',
+    'معلومات الشركة': 'Şirket bilgileri',
+    'تواصل معنا': 'Bize ulaşın',
+    'حمّل تطبيقنا': 'Uygulamamızı indirin',
+    'كل الحقوق محفوظة': 'Tüm hakları saklıdır',
+    'احصل عليه من Google Play': "Google Play'den edinin",
+    'تنزيل من App Store': "App Store'dan indirin",
+    // home
+    'حجز الفنادق والحجوزات': 'Otel rezervasyonu',
+    'الوجهات الشائعة': 'Popüler destinasyonlar',
+    'استكشف أفضل المواقع': 'En iyi yerleri keşfedin',
+    'عرض الكل': 'Tümünü gör',
+    'الفنادق المميزة': 'Öne çıkan oteller',
+    'استكشف مجموعتنا': 'Otellerimizi keşfedin',
+    'عملية حجز سهلة': 'Kolay rezervasyon',
+    'خيارات متعددة': 'Çok sayıda seçenek',
+    'تصفح مجموعة واسعة من الفنادق وأماكن الإقامة': 'Geniş otel ve konaklama seçeneklerine göz atın',
+    'دعم مستمر': 'Kesintisiz destek',
+    'فريقنا متاح على مدار الساعة لمساعدتك': 'Ekibimiz size yardımcı olmak için 7/24 hizmetinizde',
+    'احجز بسهولة': 'Kolayca rezervasyon yapın',
+    'عملية حجز بسيطة وآمنة': 'Basit ve güvenli rezervasyon',
+    'أفضل الأسعار': 'En iyi fiyatlar',
+    'احصل على أفضل العروض والصفقات الحصرية': 'En iyi tekliflerden ve özel fırsatlardan yararlanın',
+    'أحدث المقالات': 'Son yazılar',
+    'اشترك في النشرة البريدية': 'E-posta bültenimize abone olun',
+    'أدخل بريدك الإلكتروني واحصل على آخر الأخبار والتحديثات': 'E-posta adresinizi girin, son haber ve güncellemeleri alın',
+    'اشتراك': 'Abone ol',
+    'أدخل بريدك الإلكتروني': 'E-posta adresinizi girin',
+    'الأسئلة الشائعة': 'Sık sorulan sorular',
+    'الأسئلة المتكررة': 'Merak edilenler',
+    'كيف أحجز فندقًا عبر الموقع؟': 'Site üzerinden nasıl otel rezervasyonu yaparım?',
+    'اختر المدينة وتواريخ الإقامة وعدد النزلاء ثم اضغط "ابحث"، واختر الفندق والغرفة المناسبة، ثم أدخل بيانات النزلاء بالإنجليزية وأكمل الدفع. ستصلك رسالة تأكيد الحجز فور إتمامه.': 'Şehri, konaklama tarihlerini ve misafir sayısını seçip arama düğmesine basın. Size uygun oteli ve odayı seçin, ardından misafir bilgilerini İngilizce karakterlerle girip ödemeyi tamamlayın. Rezervasyon tamamlanır tamamlanmaz onay mesajınız gelir.',
+    'هل الأسعار شاملة الضرائب والرسوم؟': 'Fiyatlara vergi ve ücretler dahil mi?',
+    'نعم، الأسعار المعروضة لكل ليلة وتشمل الضرائب والرسوم ما لم يُذكر غير ذلك في تفاصيل السعر قبل الحجز.': 'Evet. Gösterilen fiyatlar gecelik olup, rezervasyondan önce fiyat ayrıntılarında aksi belirtilmedikçe vergi ve ücretler dahildir.',
+    'هل يمكنني إلغاء الحجز أو تعديله؟': 'Rezervasyonumu iptal edebilir veya değiştirebilir miyim?',
+    'تختلف سياسة الإلغاء والتعديل حسب الفندق ونوع الغرفة والسعر المختار، وتظهر تفاصيلها قبل تأكيد الحجز. للإلغاء أو التعديل تواصل معنا عبر واتساب على الرقم 0569083123.': 'İptal ve değişiklik koşulları otele, oda tipine ve seçilen fiyata göre değişir; ayrıntıları rezervasyonu onaylamadan önce gösterilir. İptal veya değişiklik için bize WhatsApp üzerinden ' + TEL + ' numarasından ulaşın.',
+    'لماذا يجب كتابة أسماء النزلاء بالإنجليزية؟': 'Misafir adları neden İngilizce karakterlerle yazılmalı?',
+    'تُرسل بيانات الحجز إلى الفندق ومزوّدي الحجز، لذلك يجب كتابة اسم كل نزيل بالأحرف الإنجليزية ومطابقًا لجواز السفر أو الهوية حتى لا تواجه أي مشكلة عند تسجيل الدخول.': 'Rezervasyon bilgileri otele ve rezervasyon sağlayıcılarına gönderilir. Bu nedenle, girişte sorun yaşamamanız için her misafirin adı İngilizce karakterlerle, pasaport veya kimlikteki gibi yazılmalıdır.',
+    'ما مواعيد تسجيل الدخول والمغادرة في الفنادق؟': 'Otellerde giriş ve çıkış saatleri nedir?',
+    'تختلف المواعيد من فندق لآخر، وتجدها في صفحة كل فندق ضمن قسم "السياسات". وللاستفسار عن الدخول المبكر أو المغادرة المتأخرة تواصل معنا عبر واتساب.': 'Saatler otele göre değişir; her otelin sayfasındaki politikalar bölümünde bulabilirsiniz. Erken giriş veya geç çıkış için bize WhatsApp üzerinden yazın.',
+    'كيف أتواصل معكم؟': 'Size nasıl ulaşabilirim?',
+    'يسعدنا تواصلك عبر واتساب على الرقم 0569083123 أو من خلال نموذج صفحة "اتصل بنا"، وسيرد عليك فريقنا في أقرب وقت.': 'Bize WhatsApp üzerinden ' + TEL + ' numarasından veya "Bize Ulaşın" sayfasındaki formdan ulaşabilirsiniz; ekibimiz en kısa sürede yanıt verir.',
+    // contact
+    'اتصل بنا - تواصل معنا': 'Bize Ulaşın',
+    'اتصل بنا': 'Bize ulaşın',
+    'الاسم الكامل': 'Ad soyad',
+    'البريد الإلكتروني': 'E-posta',
+    'الموضوع': 'Konu',
+    'الهاتف': 'Telefon',
+    'رسالتك': 'Mesajınız',
+    'إرسال': 'Gönder',
+    'أدخل اسمك': 'Adınızı girin',
+    'موضوع رسالتك': 'Mesajınızın konusu',
+    'أدخل رقم الهاتف': 'Telefon numaranızı girin',
+    'اكتب رسالتك هنا': 'Mesajınızı buraya yazın',
+    'نحن هنا لخدمتك': 'Size yardımcı olmak için buradayız',
+    // about
+    'من نحن - قصتنا': 'Hakkımızda',
+    'ذا أدفايزر (The Advisor) وكالة سفر وسياحة سعودية مرخّصة، متخصصة في حجز فنادق مكة المكرمة والمدينة المنورة وجدة لضيوف الرحمن من المعتمرين والحجاج والزوار.': 'The Advisor; umreciler, hacılar ve ziyaretçiler için Mekke, Medine ve Cidde otel rezervasyonlarında uzmanlaşmış, lisanslı bir Suudi seyahat ve turizm acentesidir.',
+    'نوفّر لك خيارات متنوعة من الفنادق القريبة من الحرمين وفي مختلف الفئات، بأسعار تنافسية وحجز سهل وآمن عبر موقعنا، مع فريق جاهز لمساعدتك عبر واتساب قبل الحجز وبعده.': "Size Mescid-i Haram ve Mescid-i Nebevi'ye yakın, her kategoride çeşitli otel seçenekleri, uygun fiyatlar ve sitemiz üzerinden kolay ve güvenli rezervasyon sunuyoruz. Ekibimiz rezervasyondan önce de sonra da WhatsApp üzerinden yardıma hazır.",
+    'لماذا تحجز مع ذا أدفايزر؟': 'Neden The Advisor ile rezervasyon yapmalısınız?',
+    'وكالة سعودية مرخّصة من وزارة السياحة وموثّقة في المركز السعودي للأعمال.': "Suudi Arabistan Turizm Bakanlığı tarafından lisanslı ve Suudi İş Merkezi'nde (Saudi Business Center) doğrulanmış bir Suudi acentesi.",
+    'أسعار وتوفّر محدّث مباشرة من مزوّدي الفنادق.': 'Doğrudan otel sağlayıcılarından güncellenen fiyatlar ve müsaitlik.',
+    'فنادق قريبة من المسجد الحرام والمسجد النبوي بمختلف الفئات والميزانيات.': "Mescid-i Haram ve Mescid-i Nebevi'ye yakın, her kategori ve bütçeye uygun oteller.",
+    'دعم مباشر عبر واتساب على الرقم 0569083123.': 'WhatsApp üzerinden doğrudan destek: ' + TEL + '.',
+    'بيانات المنشأة': 'İşletme bilgileri',
+    'الاسم التجاري: ذا أدفايزر (The Advisor)': 'Ticari ad: The Advisor',
+    'وكالة سفر مرخّصة ومسجّلة رسميًا': 'Lisanslı ve resmî kayıtlı seyahat acentesi',
+    'الترخيص السياحي': 'Turizm lisansı',
+    'السجل التجاري': 'Ticaret sicili',
+    'تحدث مع فريقنا': 'Ekibimizle görüşün',
+    // blog
+    'المدونة - آخر الأخبار ونصائح السفر': 'Blog - Son haberler ve seyahat ipuçları',
+    'مزيد منشورات المدونة': 'Diğer blog yazıları',
+    'ابدأ البحث': 'Aramaya başlayın',
+    // hotel pages: facilities, policies and the two questions every hotel has
+    'الإنترنت': 'İnternet',
+    'المصاعد': 'Asansör',
+    'البطاقات الإتمانية': 'Kredi kartı',
+    'مكيف هواء': 'Klima',
+    'مطعم': 'Restoran',
+    'مطعم خاص': 'Özel yemek salonu',
+    'واتساب': 'WhatsApp',
+    'اسأل المساعد عن خيارات ثانية': 'Asistana başka seçenekler sorun',
+    'لا توجد غرف متاحة في الأسابيع الأربعة القريبة من تواريخك. تواصل معنا وسنساعدك في إيجاد إقامة.': 'Tarihlerinize yakın dört hafta içinde müsait oda yok. Bize ulaşın, konaklama bulmanıza yardımcı olalım.',
+    'مكّة المكرمة': 'Mekke',
+    'مكة المكرمة': 'Mekke',
+    'المدينة المنورة': 'Medine',
+    'مقهى': 'Kafe',
+    'خدمة غسيل الملابس': 'Çamaşırhane hizmeti',
+    'موقف سيارات': 'Otopark',
+    'المساعدة': 'Yardım',
+    'خدمة المواصلات': 'Ulaşım hizmeti',
+    'نادي رياضة': 'Spor salonu',
+    'قاعة إحتفالات': 'Davet salonu',
+    'أنشطة للأطفال': 'Çocuk etkinlikleri',
+    'مركز رجال الأعمال': 'İş merkezi',
+    'حمام بخار': 'Buhar odası',
+    'حمام سباحة': 'Yüzme havuzu',
+    'الدخول': 'Giriş',
+    'المغادرة': 'Çıkış',
+    'إلغاء / الدفع المسبق': 'İptal / ön ödeme',
+    'تختلف سياسات الإلغاء والدفع المسبق وفقا لنوع الغرفة': 'İptal ve ön ödeme koşulları oda tipine göre değişir.',
+    'سياسة الأطفال': 'Çocuk politikası',
+    'مسموح بطفلين تحت سن ال6 سنوات.': '6 yaşından küçük iki çocuğa izin verilir.',
+    'هل يمكنني إلغاء الحجز في هذا الفندق؟': 'Bu oteldeki rezervasyonumu iptal edebilir miyim?',
+    'تختلف سياسة الإلغاء حسب نوع الغرفة والسعر المختار، وتظهر تفاصيلها قبل تأكيد الحجز. للمساعدة تواصل معنا عبر واتساب على الرقم 0569083123.': 'İptal koşulları seçtiğiniz oda tipine ve fiyata göre değişir; ayrıntıları rezervasyonu onaylamadan önce gösterilir. Yardım için bize WhatsApp üzerinden ' + TEL + ' numarasından ulaşın.',
+    'هل يجب كتابة أسماء النزلاء بالإنجليزية؟': 'Misafir adları İngilizce karakterlerle mi yazılmalı?',
+    'نعم، يجب كتابة اسم كل نزيل بالأحرف الإنجليزية ومطابقًا لجواز السفر أو الهوية، لأن بيانات الحجز تُرسل إلى الفندق وتُطابق عند تسجيل الدخول.': 'Evet. Her misafirin adını İngilizce karakterlerle, pasaport veya kimlikteki gibi yazın; rezervasyon bilgileri otele gönderilir ve girişte kontrol edilir.'
+  };
+  // a known Arabic start + a name, or a number: [regex, fr, en, tr] ($1 = the kept part); en null (or no tr) = leave as is on those pages
   var RX = [
     [/^فنادق مقترحة في\s+(.+)$/, 'Hôtels suggérés à $1', null],
     [/^نصيحة\s*(\d+)$/, 'Conseil $1', null],
@@ -2544,9 +2696,16 @@
     [/^(\d+) chambres? · عدد النزلاء: (\d+)$/, '$1 chambres · Voyageurs\u00a0: $2', null],
     // v1.0.9 review: the stay calendar's accessible name and its screen-reader heading, the theme's Arabic label + the month(s) shown
     // («تاريخ الوصول والمغادرة, novembre - décembre 2026»); the English theme text is right already
-    [/^تاريخ الوصول والمغادرة\s*[,،]\s*(.+)$/, 'Dates du séjour, $1', null]
+    [/^تاريخ الوصول والمغادرة\s*[,،]\s*(.+)$/, 'Dates du séjour, $1', null],
+    // v1.0.14: the assistant button's accessible name (the theme has it in Arabic only), and Turkish pages
+    [/^افتح (براء)$/, 'Ouvrir $1', null, '$1 asistanını aç'],
+    [/^© (\d{4}) ذا أدفايزر$/, null, null, '© $1 The Advisor'],
+    [/^رقم السجل التجاري: (\d+)$/, null, null, 'Ticaret sicil no: $1'],
+    [/^الرقم الضريبي: (\d+)$/, null, null, 'Vergi no: $1'],
+    [/^رقم ترخيص السياحة: (\d+)$/, null, null, 'Turizm lisans no: $1']
   ];
-  var ARABIC = /[؀-ۿ]/, started = false, pend = [], timer = null, full = false;
+  var ARABIC = /[؀-ۿ]/, started = false, pend = [], timer = null, mo = null, full = false, last = '';
+  function has(d, k) { return Object.prototype.hasOwnProperty.call(d, k); }
   // v1.0.9 review: the theme's own French counts (whole short texts on html[lang=fr] only): «1 chambres», «0 enfants», «prix pour 2 nuit»,
   // «1 chambres, 2 adultes» -> singular for 0 and 1, plural from 2; a text that is not only counts (a room or hotel name) is never matched
   // browser check 20 Nov: the theme now writes the stay summary in French too, «1 chambres · Voyageurs : 2» -> «1 chambre · Voyageurs\u00a0: 2»
@@ -2569,37 +2728,55 @@
     var km = KM.exec(k);
     if (km) return (km[1] ? '· ' : '') + km[2] + (l === 'ar' ? ' كم' : ' km') + (km[3] ? ' ' + (l === 'en' || l === 'fr' ? km[3].charAt(0).toLowerCase() + km[3].slice(1) : km[3]) : '');
     if (Object.prototype.hasOwnProperty.call(LOW, k)) return LOW[k];
-    if (l !== 'fr' && l !== 'en') return null; // Arabic and Turkish pages: only the distance
+    if (l !== 'fr' && l !== 'en' && l !== 'tr') return null; // Arabic pages: only the distance
+    if (l === 'tr' && has(TR_EN, k)) return TR_EN[k];
     var pn = l === 'en' && /^price per (\d+) nights?$/.exec(k); // "price per 2 night"
     if (pn) return +pn[1] > 1 ? 'price for ' + pn[1] + ' nights' : 'price per night';
     if (!ARABIC.test(k)) return l !== 'fr' ? null : (Object.prototype.hasOwnProperty.call(FR_EN, k) ? FR_EN[k] : frn(k));
-    var d = l === 'fr' ? FR : EN;
-    if (Object.prototype.hasOwnProperty.call(d, k)) return d[k];
+    var d = l === 'fr' ? FR : l === 'tr' ? TR : EN;
+    if (has(d, k)) return d[k];
+    var co = l === 'tr' && /^(.*\S)\s*:$/.exec(k); // «سياسة الأطفال:»
+    if (co && has(TR, co[1])) return TR[co[1]] + ':';
     for (var i = 0; i < RX.length; i++) {
-      var m = RX[i][0].exec(k), out = l === 'fr' ? RX[i][1] : RX[i][2];
+      var m = RX[i][0].exec(k), out = RX[i][l === 'fr' ? 1 : l === 'en' ? 2 : 3];
       if (m && out) return out.replace('$1', m[1] || '').replace('$2', m[2] || '');
     }
     return null;
   }
   function skip(el) { return !el || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/.test(el.tagName) || el.isContentEditable || (el.closest && el.closest('[data-adv-cf],[data-adv-pop],[data-adv-hotel]')); }
-  function latin(v, l) { if (l === 'en') return /^\s*price per \d+ night/.test(v); if (l !== 'fr' || v.length >= 40) return false; var k = v.replace(/\s+/g, ' ').trim(); return Object.prototype.hasOwnProperty.call(FR_EN, k) || frn(k) !== null; }
+  function latin(v, l) { if (l === 'tr') return v.length < 40 && has(TR_EN, v.trim()); if (l === 'en') return /^\s*price per \d+ night/.test(v); if (l !== 'fr' || v.length >= 40) return false; var k = v.replace(/\s+/g, ' ').trim(); return Object.prototype.hasOwnProperty.call(FR_EN, k) || frn(k) !== null; }
+  // v1.0.14: an article, a legal text or a hotel's description that is still in Arabic on a Turkish page stays whole (only its title is changed)
+  function body(el) { var b = el.closest(".prose:not([data-block-id='html-content'])"); return !!b && !(b.hasAttribute('data-block-id') && b.firstElementChild === el); }
   function doText(n, l) {
     var v = n.nodeValue;
-    if (!v || !(l === 'ar' || l === 'tr' ? KM.test(v.trim()) : ARABIC.test(v) || latin(v, l) || KM.test(v.trim()) || Object.prototype.hasOwnProperty.call(LOW, v.trim())) || skip(n.parentElement)) return;
+    if (!v || !(l === 'ar' ? KM.test(v.trim()) : ARABIC.test(v) || latin(v, l) || KM.test(v.trim()) || Object.prototype.hasOwnProperty.call(LOW, v.trim())) || skip(n.parentElement)) return;
+    if (l === 'tr' && body(n.parentElement)) return;
     var out = tr(v, l);
     if (out === null) return;
     var lead = /^\s*/.exec(v)[0], tail = /\s*$/.exec(v)[0];
     // a label followed by a date (blog post) keeps one space before the <time>
     if (/[:：]$/.test(out) && !tail && n.nextSibling) tail = ' ';
     var nv = lead + out + tail;
-    if (nv !== v) n.nodeValue = nv;
+    if (nv !== v) { n.nodeValue = nv; n.__advWas = [v, nv]; }
   }
   function doAttrs(el, l) {
-    if (l !== 'fr' && l !== 'en') return;
+    if (l !== 'fr' && l !== 'en' && l !== 'tr' || l === 'tr' && body(el)) return;
     var a = ['aria-label', 'placeholder', 'title'];
     for (var i = 0; i < a.length; i++) {
       var v = el.getAttribute(a[i]);
-      if (v && (ARABIC.test(v) || latin(v, l))) { var out = tr(v, l); if (out !== null && out !== v) el.setAttribute(a[i], out); }
+      if (v && (ARABIC.test(v) || latin(v, l))) { var out = tr(v, l); if (out !== null && out !== v) { el.setAttribute(a[i], out); (el.__advWas = el.__advWas || {})[a[i]] = [v, out]; } }
+    }
+  }
+  // v1.0.14: the page language changed (the theme does it without loading the page again): a text still showing what was written here for the
+  // other language gets its original back, since Vue leaves a text alone when it is the same in both languages
+  function restore() {
+    var w = document.createTreeWalker(document.body, 1 | 4, null, false), n;
+    while ((n = w.nextNode())) {
+      var o = n.__advWas;
+      if (!o) continue;
+      if (n.nodeType === 3) { if (n.nodeValue === o[1]) n.nodeValue = o[0]; }
+      else for (var k in o) if (n.getAttribute(k) === o[k][1]) n.setAttribute(k, o[k][0]);
+      n.__advWas = null;
     }
   }
   function walk(root, l) {
@@ -2616,28 +2793,38 @@
   function flush() {
     timer = null;
     var l = lang();
+    if (l !== last) { if (last) { restore(); full = true; } last = l; }
     if (full) { full = false; pend = []; walk(document.body, l); return; }
     var list = pend; pend = [];
     for (var i = 0; i < list.length; i++) if (list[i].isConnected !== false) walk(list[i], l);
   }
-  function queue(n) { pend.push(n); if (pend.length > 400) { full = true; } if (!timer) timer = setTimeout(safe(flush), 60); }
+  // what the flush itself wrote is looked at once more, as before, but it is not a change by the theme
+  function flushed() { flush(); if (mo) records(mo.takeRecords(), true); }
+  function records(recs, own) {
+    var l = lang();
+    for (var i = 0; i < recs.length; i++) {
+      var r = recs[i], was = r.target.__advWas;
+      if (was && !own) { // the theme wrote over our text: nothing to put back any more
+        if (r.type === 'characterData' && r.oldValue === was[1]) r.target.__advWas = null;
+        else if (r.type === 'attributes' && was[r.attributeName] && r.oldValue === was[r.attributeName][1]) delete was[r.attributeName];
+      }
+      if (r.type === 'attributes' && l !== 'fr' && l !== 'en' && l !== 'tr') continue;
+      if (r.type === 'characterData') queue(r.target);
+      else if (r.type === 'attributes') queue(r.target);
+      else for (var j = 0; j < r.addedNodes.length; j++) queue(r.addedNodes[j]);
+    }
+  }
+  function queue(n) { pend.push(n); if (pend.length > 400) { full = true; } if (!timer) timer = setTimeout(safe(flushed), 60); }
   function go() {
     if (started) return;
     started = true;
     full = true; flush();
-    new MutationObserver(function (recs) {
-      var l = lang();
-      for (var i = 0; i < recs.length; i++) {
-        var r = recs[i];
-        if (r.type === 'attributes' && l !== 'fr' && l !== 'en') continue;
-        if (r.type === 'characterData') queue(r.target);
-        else if (r.type === 'attributes') queue(r.target);
-        else for (var j = 0; j < r.addedNodes.length; j++) queue(r.addedNodes[j]);
-      }
-    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title'] });
+    mo = new MutationObserver(function (recs) { records(recs); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, characterDataOldValue: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-label', 'placeholder', 'title'] });
+    new MutationObserver(function () { if (lang() !== last && !timer) timer = setTimeout(safe(flushed), 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     try {
       var r = app().config.globalProperties.$router;
-      if (r && !r.__advI18n) { r.__advI18n = 1; r.afterEach(function () { setTimeout(function () { full = true; if (!timer) timer = setTimeout(safe(flush), 300); }, 0); }); }
+      if (r && !r.__advI18n) { r.__advI18n = 1; r.afterEach(function () { setTimeout(function () { full = true; if (!timer) timer = setTimeout(safe(flushed), 300); }, 0); }); }
     } catch (e) {}
   }
   // v1.0.8 (fix2): start once Nuxt has hydrated the page (hook, or its isHydrating flag polled); no fixed 6 s timer (see part 2)
@@ -3052,4 +3239,245 @@
     else go();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', safe(start)); else safe(start)();
+})();
+
+/* ---------- 13. French hotel pages: the rooms when Jood's French request fails (v1.0.14, 31 Dec 2026) ----------
+   Since Jood's update of late December /api/hotels/<slug>/availability answers 502 for French (locale=fr, or no locale and a French
+   Accept-Language) at the hotels served by WebBeds, so a French visitor saw an error block and no rooms; ar, en and tr answer 200 with the same
+   rooms and prices. A GET of that address in French that ends in a 5xx is asked once more with locale=en, and that answer is given to the theme;
+   the French answer is returned untouched when it works, and when the English one fails too. After a failure that hotel goes to English first for
+   10 minutes (each French try costs the visitor 2 to 3 seconds), then French is tried again: once Jood repairs it this part does nothing. On the
+   other pages only a request without a language is concerned (the assistant's, in a French browser): asked again in the page's own language.
+   This file loads after the page, so the first request may have failed before it: that one is asked again through Nuxt's own refresh hook.
+   Only the reading of rooms is touched: the price check ("quote") and the booking itself are never changed. */
+(function () {
+  if (window.__advFrRooms) return;
+  window.__advFrRooms = 1;
+  var KEY = 'adv-fr-rooms', KEEP = 10 * 60 * 1000, failedAt = {}, noUse = {}, asked = {}, timer = null, tries = 0;
+  var PATH = /\/api\/hotels\/([^\/?#]+)\/availability(?=\?|$)/, FR = /([?&]locale=)fr(?=&|#|$)/, ANY = /[?&]locale=/;
+  function lang() { return (document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase(); }
+  function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
+  // remembered for each hotel: the hotels that are not served by WebBeds answer in French
+  function down(h) {
+    var t = failedAt[h] || 0;
+    try { t = +sessionStorage.getItem(KEY + ':' + h) || t; } catch (e) {}
+    var d = Date.now() - t;
+    return d >= 0 && d < KEEP;
+  }
+  function mark(h, on) {
+    failedAt[h] = on ? Date.now() : 0;
+    try { if (on) sessionStorage.setItem(KEY + ':' + h, String(failedAt[h])); else sessionStorage.removeItem(KEY + ':' + h); } catch (e) {}
+  }
+  // the hotel, the same address in the other language, and whether it is French; null when the request is not one of these
+  function other(input, init) {
+    if (init && init.method && !/^get$/i.test(init.method)) return null;
+    var u = typeof input === 'string' ? input : (window.URL && input instanceof URL ? input.href : ''), m = PATH.exec(u), l = lang();
+    if (!m) return null;
+    if (FR.test(u)) return { h: m[1], url: u.replace(FR, '$1en'), fr: true };
+    if (ANY.test(u) || !/^(?:ar|en|fr|tr)$/.test(l) || u.indexOf('#') >= 0) return null;
+    return { h: m[1], url: u + (u.indexOf('?') < 0 ? '?' : '&') + 'locale=' + (l === 'fr' ? 'en' : l), fr: l === 'fr' };
+  }
+  // the theme repeats a failed request once by itself: when this same address has just failed before this file was there, do not wait for it twice
+  function failedOnce(u) {
+    var l = performance.getEntriesByName(new URL(u, location.href).href, 'resource'), e = l[l.length - 1];
+    return !!e && e.responseStatus >= 500 && performance.now() - e.responseEnd < 120000;
+  }
+  var of = window.fetch;
+  if (!of) return;
+  var wrapped = function (input, init) {
+    var self = this, args = arguments, o = null;
+    try { o = other(input, init); } catch (e) {}
+    if (!o) return of.apply(self, args);
+    try { if (o.fr && !down(o.h) && failedOnce(String(input))) mark(o.h, true); } catch (e) {}
+    function retry(first) {
+      return of.call(self, o.url, init).then(function (r) {
+        if (o.fr) { if (r.ok) mark(o.h, true); else noUse[o.h] = 1; }
+        return r.ok ? r : first;
+      }, function (e) {
+        if (init && init.signal && init.signal.aborted) throw e; // the theme cancelled it (new dates): not a failure
+        return first;
+      });
+    }
+    function ask() { return of.apply(self, args).then(function (r) { return r.status < 500 ? r : retry(r); }); }
+    if (!o.fr || !down(o.h)) return ask();
+    return of.call(self, o.url, init).then(function (r) {
+      if (r.ok) return r;
+      mark(o.h, false);
+      return of.apply(self, args);
+    });
+  };
+  wrapped.__adv = 1;
+  window.fetch = wrapped;
+
+  /* the request that failed before this file was there */
+  function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
+  function nuxt() { var a = app(); return a ? a.config.globalProperties.$nuxt : null; }
+  function val(x) { return x && typeof x === 'object' && x.__v_isRef ? x.value : x; }
+  function heal() {
+    timer = null;
+    var h = /\/hotels\/([^\/]+)\/?$/.exec(location.pathname);
+    if (lang() !== 'fr' || !h) return;
+    var n = nuxt(), d = n && !n.isHydrating && n._asyncData, wait = !d;
+    if (d) Object.keys(d).forEach(function (k) {
+      if (!/^hotel-detail-availability:/.test(k) || !d[k]) return;
+      var s = val(d[k].status), e = val(d[k].error), id = location.href + ' ' + k;
+      if (s === 'pending' || s === 'idle') wait = true;
+      // once for each address, only after a server failure, and not when English has failed as well: then the theme's own "try again" is there
+      if (s !== 'error' || asked[id] || noUse[h[1]] || !(e && (e.statusCode || e.status) >= 500)) return;
+      asked[id] = 1;
+      n.hooks.callHookParallel('app:data:refresh', [k]);
+    });
+    if (wait && ++tries < 40) timer = setTimeout(safe(heal), 700);
+  }
+  function look() { tries = 0; if (!timer) timer = setTimeout(safe(heal), 300); }
+  function start() {
+    var a = app();
+    if (!a) { setTimeout(safe(start), 300); return; }
+    look();
+    var r = a.config.globalProperties.$router;
+    if (r) r.afterEach(function () { setTimeout(safe(look), 0); });
+  }
+  safe(start)();
+})();
+
+/* ---------- 14. The assistant button on the pages where the theme leaves it out (v1.0.14, 31 Dec 2026) ----------
+   The owner's rule: the WhatsApp and assistant buttons are on every page, phone and desktop. The theme never puts its assistant on the
+   booking pages (…/booking-request, …/booking-confirm) nor on the sign-in, sign-up and password pages (its "auth" layout). There, a link with the
+   same name, picture and look ([data-adv-assistant], advisor-brand.css) opens the site's own assistant page /ai-search in a new tab, so nothing
+   typed in the form is lost. It carries data-floating-help='assistant', so on phones the theme's help menu lists it beside WhatsApp, and part 6
+   moves it aside while it would cover a field or the main button. Nothing is added when the assistant is switched off in the CMS, or while the
+   theme shows its own. */
+(function () {
+  if (window.__advAssist) return;
+  window.__advAssist = 1;
+  var T = {
+    ar: ['اسأل المساعد', 'يفتح في صفحة جديدة'],
+    en: ['Ask the assistant', 'opens in a new tab'],
+    fr: ["Parler à l'assistant", "s'ouvre dans un nouvel onglet"],
+    tr: ['Asistana sorun', 'yeni sekmede açılır']
+  };
+  var BOOKING = /\/(?:booking-request|booking-confirm)(?:\/|$)/, mine = null, started = false, again = null, tries = 0;
+  function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
+  function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
+  function val(x) { return x && typeof x === 'object' && x.__v_isRef ? x.value : x; }
+  function wanted(g) {
+    var n = g.$nuxt, st = n && n.payload && n.payload.state, w = st && val(st.$swebsite), s = w && w.settings;
+    if (!s || val(n.payload.error)) return null;
+    if (!w.modules || w.modules.smart_booking !== true || s.smartBookingEnabled !== true || s.aiVisibilityEnabled === false || s.transportOnlyEnabled === true) return null;
+    if (w.businessModel === 'B2B' || val(st['$ssmart-booking-unavailable'])) return null;
+    var r = val(g.$router.currentRoute);
+    return r && (r.meta.layout === 'auth' || BOOKING.test(r.path)) ? s : null;
+  }
+  function drop() { if (mine && mine.parentNode) mine.parentNode.removeChild(mine); mine = null; }
+  function sync() {
+    var g = app().config.globalProperties, s = wanted(g);
+    if (!s || !cssOk()) { drop(); tries = 0; return; }
+    if (document.querySelector("[data-floating-help='assistant']:not([data-adv-assistant])")) {
+      // the theme's own is there: usually the old page, which stays until the new one has its data, however long that takes
+      drop();
+      if (!again && ++tries < 60) again = setTimeout(function () { again = null; safe(sync)(); }, 700);
+      return;
+    }
+    tries = 0;
+    var l = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase(), t = T[l] || T.en;
+    var pre = /^\/(?:en|fr|tr)(?=\/|$)/.exec(location.pathname), href = (pre ? pre[0] : '') + '/ai-search';
+    var name = String(s.smartBookingAssistantName || '').trim(), icon = String((s.smartBookingIconAsset && s.smartBookingIconAsset.url) || s.smartBookingIconUrl || '').trim();
+    if (mine && mine.isConnected && mine.getAttribute('href') === href && mine.lang === l) return;
+    drop();
+    var a = document.createElement('a'), sp = document.createElement('span');
+    a.setAttribute('data-floating-help', 'assistant');
+    a.setAttribute('data-adv-assistant', '');
+    a.setAttribute('href', href);
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener');
+    a.setAttribute('aria-label', (name ? t[0] + (l === 'tr' ? ': ' : ' ') + name : t[0]) + ' (' + t[1] + ')');
+    a.lang = l;
+    if (icon) {
+      var im = document.createElement('img');
+      im.alt = '';
+      im.addEventListener('error', function () { im.remove(); });
+      im.src = icon;
+      a.appendChild(im);
+    }
+    sp.setAttribute('dir', 'auto');
+    sp.textContent = name || t[0];
+    a.appendChild(sp);
+    mine = a;
+    document.body.appendChild(a);
+  }
+  function go() {
+    if (started) return;
+    started = true;
+    sync();
+    var r = app().config.globalProperties.$router;
+    r.afterEach(function () { [60, 600, 1800].forEach(function (ms) { setTimeout(safe(sync), ms); }); });
+    setTimeout(safe(sync), 1500);
+    var n = app().config.globalProperties.$nuxt;
+    if (n && n.hooks && n.hooks.hook) n.hooks.hook('page:finish', function () { [60, 600].forEach(function (ms) { setTimeout(safe(sync), ms); }); });
+  }
+  function cssOk() { try { return !!getComputedStyle(document.documentElement).getPropertyValue('--adv-btn'); } catch (e) { return false; } }
+  function hydrated(nuxt, f) {
+    var done = false, n = 0;
+    function run() { if (!done) { done = true; setTimeout(f, 0); } }
+    nuxt.hooks.hookOnce('app:suspense:resolve', run);
+    (function poll() { if (done) return; if (!nuxt.isHydrating) run(); else setTimeout(poll, ++n < 120 ? 500 : 3000); })();
+  }
+  function start() {
+    var a = app();
+    if (!a) { setTimeout(safe(start), 300); return; }
+    var n = 0, wait = function () { if (cssOk()) safe(go)(); else if (++n < 50) setTimeout(wait, 400); }; // our stylesheet missing: change nothing
+    var nuxt = a.config.globalProperties.$nuxt;
+    if (nuxt && nuxt.isHydrating && nuxt.hooks && nuxt.hooks.hookOnce) hydrated(nuxt, wait);
+    else wait();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', safe(start)); else safe(start)();
+})();
+
+/* ---------- 15. Error pages (404 and others): the site's look (v1.0.14, 31 Dec 2026) ----------
+   The theme's error page does not print the CMS custom head's <link>, so it came out plain white; the head's scripts do run there. While an
+   error is shown and advisor-brand.css is not on the page, it is added from this file's own address (same version), and taken off again once the
+   visitor is back on a normal page that brings its own. Only on error pages: elsewhere a missing stylesheet stays missing, so taking the <link>
+   out of the CMS still switches the design off. */
+(function () {
+  if (window.__advErrCss) return;
+  window.__advErrCss = 1;
+  var me = document.currentScript || document.querySelector("script[src*='/advisor-site.js']");
+  var href = me && /\/advisor-site\.js(?:[?#].*)?$/.test(me.src) ? me.src.replace(/\/advisor-site\.js.*$/, '/advisor-brand.css') : '';
+  if (!href) return;
+  var mine = null, timer = null, over = 0;
+  function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
+  function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
+  function check() {
+    timer = null;
+    var a = app(), n = a && a.config.globalProperties.$nuxt, err = n && n.payload && n.payload.error;
+    if (err && typeof err === 'object' && err.__v_isRef) err = err.value;
+    var l = document.querySelectorAll("link[rel~='stylesheet'][href*='/advisor-brand.css']"), own = null;
+    for (var i = 0; i < l.length; i++) if (l[i] !== mine) own = l[i];
+    if (own) { if (mine && own.sheet) { mine.remove(); mine = null; } else if (mine) later(300); return; }
+    if (!err) { // back on a normal page: its own link comes within a moment, or the design is switched off in the CMS and ours goes too
+      if (!mine) return;
+      if (!over) over = Date.now();
+      if (Date.now() - over <= 20000) { later(700); return; }
+      mine.remove(); mine = null; over = 0;
+      var b = document.querySelector('[data-adv-assistant]');
+      if (b) b.remove(); // part 14's button has no look without it
+      return;
+    }
+    over = 0;
+    if (mine && mine.isConnected) return;
+    mine = document.createElement('link');
+    mine.rel = 'stylesheet';
+    mine.href = href;
+    document.head.appendChild(mine);
+  }
+  function later(ms) { if (!timer) timer = setTimeout(safe(check), ms || 0); }
+  function start() {
+    if (!app()) { setTimeout(safe(start), 100); return; }
+    check();
+    new MutationObserver(function () { later(0); }).observe(document.head, { childList: true });
+    var g = app().config.globalProperties, n = g.$nuxt;
+    if (n && n.hooks) ['app:error', 'app:error:cleared'].forEach(function (k) { n.hooks.hook(k, function () { later(30); }); });
+    if (g.$router) g.$router.afterEach(function () { setTimeout(function () { later(0); }, 400); });
+  }
+  safe(start)();
 })();
