@@ -3356,7 +3356,7 @@
     fr: ["Parler à l'assistant", "s'ouvre dans un nouvel onglet"],
     tr: ['Asistana sorun', 'yeni sekmede açılır']
   };
-  var BOOKING = /\/(?:booking-request|booking-confirm)(?:\/|$)/, mine = null, started = false;
+  var BOOKING = /\/(?:booking-request|booking-confirm)(?:\/|$)/, mine = null, started = false, again = null, tries = 0;
   function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
   function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
   function val(x) { return x && typeof x === 'object' && x.__v_isRef ? x.value : x; }
@@ -3371,7 +3371,14 @@
   function drop() { if (mine && mine.parentNode) mine.parentNode.removeChild(mine); mine = null; }
   function sync() {
     var g = app().config.globalProperties, s = wanted(g);
-    if (!s || document.querySelector("[data-floating-help='assistant']:not([data-adv-assistant])")) { drop(); return; }
+    if (!s || !cssOk()) { drop(); tries = 0; return; }
+    if (document.querySelector("[data-floating-help='assistant']:not([data-adv-assistant])")) {
+      // the theme's own is there: usually the old page, which stays until the new one has its data, however long that takes
+      drop();
+      if (!again && ++tries < 60) again = setTimeout(function () { again = null; safe(sync)(); }, 700);
+      return;
+    }
+    tries = 0;
     var l = (document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase(), t = T[l] || T.en;
     var pre = /^\/(?:en|fr|tr)(?=\/|$)/.exec(location.pathname), href = (pre ? pre[0] : '') + '/ai-search';
     var name = String(s.smartBookingAssistantName || '').trim(), icon = String((s.smartBookingIconAsset && s.smartBookingIconAsset.url) || s.smartBookingIconUrl || '').trim();
@@ -3405,7 +3412,6 @@
     var r = app().config.globalProperties.$router;
     r.afterEach(function () { [60, 600, 1800].forEach(function (ms) { setTimeout(safe(sync), ms); }); });
     setTimeout(safe(sync), 1500);
-    // the old page stays on the screen until the new one has its data, however long that takes
     var n = app().config.globalProperties.$nuxt;
     if (n && n.hooks && n.hooks.hook) n.hooks.hook('page:finish', function () { [60, 600].forEach(function (ms) { setTimeout(safe(sync), ms); }); });
   }
@@ -3438,7 +3444,7 @@
   var me = document.currentScript || document.querySelector("script[src*='/advisor-site.js']");
   var href = me && /\/advisor-site\.js(?:[?#].*)?$/.test(me.src) ? me.src.replace(/\/advisor-site\.js.*$/, '/advisor-brand.css') : '';
   if (!href) return;
-  var mine = null, timer = null;
+  var mine = null, timer = null, over = 0;
   function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
   function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
   function check() {
@@ -3448,7 +3454,14 @@
     var l = document.querySelectorAll("link[rel~='stylesheet'][href*='/advisor-brand.css']"), own = null;
     for (var i = 0; i < l.length; i++) if (l[i] !== mine) own = l[i];
     if (own) { if (mine && own.sheet) { mine.remove(); mine = null; } else if (mine) later(300); return; }
-    if (!err || (mine && mine.isConnected)) return;
+    if (!err) { // back on a normal page: its own link comes within a moment, or the design is switched off in the CMS and ours goes too
+      if (!mine) return;
+      if (!over) over = Date.now();
+      if (Date.now() - over > 3000) { mine.remove(); mine = null; over = 0; } else later(700);
+      return;
+    }
+    over = 0;
+    if (mine && mine.isConnected) return;
     mine = document.createElement('link');
     mine.rel = 'stylesheet';
     mine.href = href;
