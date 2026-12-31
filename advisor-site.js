@@ -3256,12 +3256,18 @@
     if (FR.test(u)) return u.replace(FR, '$1en');
     return french() && !ANY.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'locale=en' : '';
   }
+  // the theme repeats a failed request once by itself: when this same address has just failed before this file was there, do not wait for it twice
+  function failedOnce(u) {
+    var l = performance.getEntriesByName(new URL(u, location.href).href, 'resource');
+    return !!l.length && l[l.length - 1].responseStatus >= 500;
+  }
   var of = window.fetch;
   if (!of) return;
   var wrapped = function (input, init) {
     var self = this, args = arguments, en = '';
     try { en = english(input, init); } catch (e) {}
     if (!en) return of.apply(self, args);
+    try { if (!down() && failedOnce(String(input))) mark(true); } catch (e) {}
     function retry(first) {
       return of.call(self, en, init).then(function (r) {
         if (r.ok) mark(true);
