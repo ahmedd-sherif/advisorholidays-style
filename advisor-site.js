@@ -2740,9 +2740,12 @@
   }
   function skip(el) { return !el || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|CODE|PRE)$/.test(el.tagName) || el.isContentEditable || (el.closest && el.closest('[data-adv-cf],[data-adv-pop],[data-adv-hotel]')); }
   function latin(v, l) { if (l === 'tr') return v.length < 40 && has(TR_EN, v.trim()); if (l === 'en') return /^\s*price per \d+ night/.test(v); if (l !== 'fr' || v.length >= 40) return false; var k = v.replace(/\s+/g, ' ').trim(); return Object.prototype.hasOwnProperty.call(FR_EN, k) || frn(k) !== null; }
+  // v1.0.14: an article, a legal text or a hotel's description that is still in Arabic on a Turkish page stays whole (only its title is changed)
+  function body(el) { var b = el.closest(".prose:not([data-block-id='html-content'])"); return !!b && !(b.hasAttribute('data-block-id') && b.firstElementChild === el); }
   function doText(n, l) {
     var v = n.nodeValue;
     if (!v || !(l === 'ar' ? KM.test(v.trim()) : ARABIC.test(v) || latin(v, l) || KM.test(v.trim()) || Object.prototype.hasOwnProperty.call(LOW, v.trim())) || skip(n.parentElement)) return;
+    if (l === 'tr' && body(n.parentElement)) return;
     var out = tr(v, l);
     if (out === null) return;
     var lead = /^\s*/.exec(v)[0], tail = /\s*$/.exec(v)[0];
@@ -2752,7 +2755,7 @@
     if (nv !== v) { n.nodeValue = nv; n.__advWas = [v, nv]; }
   }
   function doAttrs(el, l) {
-    if (l !== 'fr' && l !== 'en' && l !== 'tr') return;
+    if (l !== 'fr' && l !== 'en' && l !== 'tr' || l === 'tr' && body(el)) return;
     var a = ['aria-label', 'placeholder', 'title'];
     for (var i = 0; i < a.length; i++) {
       var v = el.getAttribute(a[i]);
