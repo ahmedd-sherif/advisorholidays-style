@@ -1289,6 +1289,7 @@
       // v1.0.13: the theme's label ends in its own red star now (a second span): kept as a star, not as part of the text
       var star = themeLabel && themeLabel.querySelector('span.text-destructive');
       var subjText = clean(themeLabel ? themeLabel.textContent : '').replace(/\s*\*$/, '') || ({ ar: 'الموضوع', en: 'Subject', fr: 'Objet', tr: 'Konu' })[l];
+      if (l !== 'ar' && /[؀-ۿ]/.test(subjText)) subjText = { en: 'Subject', fr: 'Objet', tr: 'Konu' }[l]; // v1.0.14: Turkish has it in Arabic
       var optText = (optSpan && clean(optSpan.textContent)) || t.optional;
       var optCls = optSpan ? optSpan.className : 'ms-1 text-muted-foreground text-xs';
       var ids = { lab: 'adv-cf-l' + n, trig: 'adv-cf-t' + n, hlab: 'adv-cf-hl' + n, hin: 'adv-cf-h' + n, olab: 'adv-cf-ol' + n, oin: 'adv-cf-o' + n, omsg: 'adv-cf-om' + n };
