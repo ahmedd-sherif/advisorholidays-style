@@ -2622,7 +2622,7 @@
     'ذا أدفايزر (The Advisor) وكالة سفر وسياحة سعودية مرخّصة، متخصصة في حجز فنادق مكة المكرمة والمدينة المنورة وجدة لضيوف الرحمن من المعتمرين والحجاج والزوار.': 'The Advisor; umreciler, hacılar ve ziyaretçiler için Mekke, Medine ve Cidde otel rezervasyonlarında uzmanlaşmış, lisanslı bir Suudi seyahat ve turizm acentesidir.',
     'نوفّر لك خيارات متنوعة من الفنادق القريبة من الحرمين وفي مختلف الفئات، بأسعار تنافسية وحجز سهل وآمن عبر موقعنا، مع فريق جاهز لمساعدتك عبر واتساب قبل الحجز وبعده.': "Size Mescid-i Haram ve Mescid-i Nebevi'ye yakın, her kategoride çeşitli otel seçenekleri, uygun fiyatlar ve sitemiz üzerinden kolay ve güvenli rezervasyon sunuyoruz. Ekibimiz rezervasyondan önce de sonra da WhatsApp üzerinden yardıma hazır.",
     'لماذا تحجز مع ذا أدفايزر؟': 'Neden The Advisor ile rezervasyon yapmalısınız?',
-    'وكالة سعودية مرخّصة من وزارة السياحة وموثّقة في المركز السعودي للأعمال.': "Turizm Bakanlığı tarafından lisanslı ve Suudi İş Merkezi'nde (Saudi Business Center) doğrulanmış bir Suudi acentesi.",
+    'وكالة سعودية مرخّصة من وزارة السياحة وموثّقة في المركز السعودي للأعمال.': "Suudi Arabistan Turizm Bakanlığı tarafından lisanslı ve Suudi İş Merkezi'nde (Saudi Business Center) doğrulanmış bir Suudi acentesi.",
     'أسعار وتوفّر محدّث مباشرة من مزوّدي الفنادق.': 'Doğrudan otel sağlayıcılarından güncellenen fiyatlar ve müsaitlik.',
     'فنادق قريبة من المسجد الحرام والمسجد النبوي بمختلف الفئات والميزانيات.': "Mescid-i Haram ve Mescid-i Nebevi'ye yakın, her kategori ve bütçeye uygun oteller.",
     'دعم مباشر عبر واتساب على الرقم 0569083123.': 'WhatsApp üzerinden doğrudan destek: ' + TEL + '.',
@@ -2643,6 +2643,7 @@
     'مكيف هواء': 'Klima',
     'مطعم': 'Restoran',
     'مطعم خاص': 'Özel yemek salonu',
+    'واتساب': 'WhatsApp',
     'مقهى': 'Kafe',
     'خدمة غسيل الملابس': 'Çamaşırhane hizmeti',
     'موقف سيارات': 'Otopark',
@@ -2698,7 +2699,7 @@
     [/^الرقم الضريبي: (\d+)$/, null, null, 'Vergi no: $1'],
     [/^رقم ترخيص السياحة: (\d+)$/, null, null, 'Turizm lisans no: $1']
   ];
-  var ARABIC = /[؀-ۿ]/, started = false, pend = [], timer = null, full = false, last = '';
+  var ARABIC = /[؀-ۿ]/, started = false, pend = [], timer = null, mo = null, full = false, last = '';
   function has(d, k) { return Object.prototype.hasOwnProperty.call(d, k); }
   // v1.0.9 review: the theme's own French counts (whole short texts on html[lang=fr] only): «1 chambres», «0 enfants», «prix pour 2 nuit»,
   // «1 chambres, 2 adultes» -> singular for 0 and 1, plural from 2; a text that is not only counts (a room or hotel name) is never matched
@@ -2789,25 +2790,33 @@
     var list = pend; pend = [];
     for (var i = 0; i < list.length; i++) if (list[i].isConnected !== false) walk(list[i], l);
   }
-  function queue(n) { pend.push(n); if (pend.length > 400) { full = true; } if (!timer) timer = setTimeout(safe(flush), 60); }
+  // what the flush itself wrote is looked at once more, as before, but it is not a change by the theme
+  function flushed() { flush(); if (mo) records(mo.takeRecords(), true); }
+  function records(recs, own) {
+    var l = lang();
+    for (var i = 0; i < recs.length; i++) {
+      var r = recs[i], was = r.target.__advWas;
+      if (was && !own) { // the theme wrote over our text: nothing to put back any more
+        if (r.type === 'characterData' && r.oldValue === was[1]) r.target.__advWas = null;
+        else if (r.type === 'attributes' && was[r.attributeName] && r.oldValue === was[r.attributeName][1]) delete was[r.attributeName];
+      }
+      if (r.type === 'attributes' && l !== 'fr' && l !== 'en' && l !== 'tr') continue;
+      if (r.type === 'characterData') queue(r.target);
+      else if (r.type === 'attributes') queue(r.target);
+      else for (var j = 0; j < r.addedNodes.length; j++) queue(r.addedNodes[j]);
+    }
+  }
+  function queue(n) { pend.push(n); if (pend.length > 400) { full = true; } if (!timer) timer = setTimeout(safe(flushed), 60); }
   function go() {
     if (started) return;
     started = true;
     full = true; flush();
-    new MutationObserver(function (recs) {
-      var l = lang();
-      for (var i = 0; i < recs.length; i++) {
-        var r = recs[i];
-        if (r.type === 'attributes' && l !== 'fr' && l !== 'en' && l !== 'tr') continue;
-        if (r.type === 'characterData') queue(r.target);
-        else if (r.type === 'attributes') queue(r.target);
-        else for (var j = 0; j < r.addedNodes.length; j++) queue(r.addedNodes[j]);
-      }
-    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'title'] });
-    new MutationObserver(function () { if (lang() !== last && !timer) timer = setTimeout(safe(flush), 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    mo = new MutationObserver(function (recs) { records(recs); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, characterDataOldValue: true, attributes: true, attributeOldValue: true, attributeFilter: ['aria-label', 'placeholder', 'title'] });
+    new MutationObserver(function () { if (lang() !== last && !timer) timer = setTimeout(safe(flushed), 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     try {
       var r = app().config.globalProperties.$router;
-      if (r && !r.__advI18n) { r.__advI18n = 1; r.afterEach(function () { setTimeout(function () { full = true; if (!timer) timer = setTimeout(safe(flush), 300); }, 0); }); }
+      if (r && !r.__advI18n) { r.__advI18n = 1; r.afterEach(function () { setTimeout(function () { full = true; if (!timer) timer = setTimeout(safe(flushed), 300); }, 0); }); }
     } catch (e) {}
   }
   // v1.0.8 (fix2): start once Nuxt has hydrated the page (hook, or its isHydrating flag polled); no fixed 6 s timer (see part 2)
@@ -3228,50 +3237,53 @@
    Since Jood's update of late December /api/hotels/<slug>/availability answers 502 for French (locale=fr, or no locale and a French
    Accept-Language) at the hotels served by WebBeds, so a French visitor saw an error block and no rooms; ar, en and tr answer 200 with the same
    rooms and prices. A GET of that address in French that ends in a 5xx is asked once more with locale=en, and that answer is given to the theme;
-   the French answer is returned untouched when it works, and when the English one fails too. After a failure the next 10 minutes go to English
-   first (each French try costs the visitor 2 to 3 seconds), then French is tried again: once Jood repairs it this part does nothing.
+   the French answer is returned untouched when it works, and when the English one fails too. After a failure that hotel goes to English first for
+   10 minutes (each French try costs the visitor 2 to 3 seconds), then French is tried again: once Jood repairs it this part does nothing. On the
+   other pages only a request without a language is concerned (the assistant's, in a French browser): asked again in the page's own language.
    This file loads after the page, so the first request may have failed before it: that one is asked again through Nuxt's own refresh hook.
    Only the reading of rooms is touched: the price check ("quote") and the booking itself are never changed. */
 (function () {
   if (window.__advFrRooms) return;
   window.__advFrRooms = 1;
-  var KEY = 'adv-fr-rooms', KEEP = 10 * 60 * 1000, failedAt = 0, asked = {}, timer = null, tries = 0;
-  var PATH = /\/api\/hotels\/[^\/?#]+\/availability(?=\?|$)/, FR = /([?&]locale=)fr(?=&|#|$)/, ANY = /[?&]locale=/;
-  function french() { return (document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase() === 'fr'; }
+  var KEY = 'adv-fr-rooms', KEEP = 10 * 60 * 1000, failedAt = {}, noUse = {}, asked = {}, timer = null, tries = 0;
+  var PATH = /\/api\/hotels\/([^\/?#]+)\/availability(?=\?|$)/, FR = /([?&]locale=)fr(?=&|#|$)/, ANY = /[?&]locale=/;
+  function lang() { return (document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase(); }
   function safe(f) { return function (a, b) { try { return f(a, b); } catch (e) {} }; }
-  function down() {
-    var t = failedAt;
-    try { t = +sessionStorage.getItem(KEY) || t; } catch (e) {}
+  // remembered for each hotel: the hotels that are not served by WebBeds answer in French
+  function down(h) {
+    var t = failedAt[h] || 0;
+    try { t = +sessionStorage.getItem(KEY + ':' + h) || t; } catch (e) {}
     var d = Date.now() - t;
     return d >= 0 && d < KEEP;
   }
-  function mark(on) {
-    failedAt = on ? Date.now() : 0;
-    try { if (on) sessionStorage.setItem(KEY, String(failedAt)); else sessionStorage.removeItem(KEY); } catch (e) {}
+  function mark(h, on) {
+    failedAt[h] = on ? Date.now() : 0;
+    try { if (on) sessionStorage.setItem(KEY + ':' + h, String(failedAt[h])); else sessionStorage.removeItem(KEY + ':' + h); } catch (e) {}
   }
-  // the same address in English, or '' when the request is not one of these
-  function english(input, init) {
-    if (init && init.method && !/^get$/i.test(init.method)) return '';
-    var u = typeof input === 'string' ? input : (window.URL && input instanceof URL ? input.href : '');
-    if (!u || !PATH.test(u)) return '';
-    if (FR.test(u)) return u.replace(FR, '$1en');
-    return french() && !ANY.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'locale=en' : '';
+  // the hotel, the same address in the other language, and whether it is French; null when the request is not one of these
+  function other(input, init) {
+    if (init && init.method && !/^get$/i.test(init.method)) return null;
+    var u = typeof input === 'string' ? input : (window.URL && input instanceof URL ? input.href : ''), m = PATH.exec(u), l = lang();
+    if (!m) return null;
+    if (FR.test(u)) return { h: m[1], url: u.replace(FR, '$1en'), fr: true };
+    if (ANY.test(u) || !/^(?:ar|en|fr|tr)$/.test(l) || u.indexOf('#') >= 0) return null;
+    return { h: m[1], url: u + (u.indexOf('?') < 0 ? '?' : '&') + 'locale=' + (l === 'fr' ? 'en' : l), fr: l === 'fr' };
   }
   // the theme repeats a failed request once by itself: when this same address has just failed before this file was there, do not wait for it twice
   function failedOnce(u) {
-    var l = performance.getEntriesByName(new URL(u, location.href).href, 'resource');
-    return !!l.length && l[l.length - 1].responseStatus >= 500;
+    var l = performance.getEntriesByName(new URL(u, location.href).href, 'resource'), e = l[l.length - 1];
+    return !!e && e.responseStatus >= 500 && performance.now() - e.responseEnd < 120000;
   }
   var of = window.fetch;
   if (!of) return;
   var wrapped = function (input, init) {
-    var self = this, args = arguments, en = '';
-    try { en = english(input, init); } catch (e) {}
-    if (!en) return of.apply(self, args);
-    try { if (!down() && failedOnce(String(input))) mark(true); } catch (e) {}
+    var self = this, args = arguments, o = null;
+    try { o = other(input, init); } catch (e) {}
+    if (!o) return of.apply(self, args);
+    try { if (o.fr && !down(o.h) && failedOnce(String(input))) mark(o.h, true); } catch (e) {}
     function retry(first) {
-      return of.call(self, en, init).then(function (r) {
-        if (r.ok) mark(true);
+      return of.call(self, o.url, init).then(function (r) {
+        if (o.fr) { if (r.ok) mark(o.h, true); else noUse[o.h] = 1; }
         return r.ok ? r : first;
       }, function (e) {
         if (init && init.signal && init.signal.aborted) throw e; // the theme cancelled it (new dates): not a failure
@@ -3279,10 +3291,10 @@
       });
     }
     function ask() { return of.apply(self, args).then(function (r) { return r.status < 500 ? r : retry(r); }); }
-    if (!down()) return ask();
-    return of.call(self, en, init).then(function (r) {
+    if (!o.fr || !down(o.h)) return ask();
+    return of.call(self, o.url, init).then(function (r) {
       if (r.ok) return r;
-      mark(false);
+      mark(o.h, false);
       return of.apply(self, args);
     });
   };
@@ -3292,17 +3304,19 @@
   /* the request that failed before this file was there */
   function app() { var el = document.querySelector('#__nuxt'); return el ? el.__vue_app__ : null; }
   function nuxt() { var a = app(); return a ? a.config.globalProperties.$nuxt : null; }
+  function val(x) { return x && typeof x === 'object' && x.__v_isRef ? x.value : x; }
   function heal() {
     timer = null;
-    if (!french() || !/\/hotels\/[^\/]+\/?$/.test(location.pathname)) return;
+    var h = /\/hotels\/([^\/]+)\/?$/.exec(location.pathname);
+    if (lang() !== 'fr' || !h) return;
     var n = nuxt(), d = n && !n.isHydrating && n._asyncData, wait = !d;
     if (d) Object.keys(d).forEach(function (k) {
       if (!/^hotel-detail-availability:/.test(k) || !d[k]) return;
-      var s = d[k].status;
-      s = s && typeof s === 'object' ? s.value : s;
+      var s = val(d[k].status), e = val(d[k].error), id = location.href + ' ' + k;
       if (s === 'pending' || s === 'idle') wait = true;
-      if (s !== 'error' || asked[location.href]) return;
-      asked[location.href] = 1; // once for each address: after that the theme's own "try again" is there
+      // once for each address, only after a server failure, and not when English has failed as well: then the theme's own "try again" is there
+      if (s !== 'error' || asked[id] || noUse[h[1]] || !(e && (e.statusCode || e.status) >= 500)) return;
+      asked[id] = 1;
       n.hooks.callHookParallel('app:data:refresh', [k]);
     });
     if (wait && ++tries < 40) timer = setTimeout(safe(heal), 700);
@@ -3361,7 +3375,7 @@
     a.setAttribute('href', href);
     a.setAttribute('target', '_blank');
     a.setAttribute('rel', 'noopener');
-    a.setAttribute('aria-label', (name ? t[0] + ' ' + name : t[0]) + ' (' + t[1] + ')');
+    a.setAttribute('aria-label', (name ? t[0] + (l === 'tr' ? ': ' : ' ') + name : t[0]) + ' (' + t[1] + ')');
     a.lang = l;
     if (icon) {
       var im = document.createElement('img');
@@ -3383,6 +3397,9 @@
     var r = app().config.globalProperties.$router;
     r.afterEach(function () { [60, 600, 1800].forEach(function (ms) { setTimeout(safe(sync), ms); }); });
     setTimeout(safe(sync), 1500);
+    // the old page stays on the screen until the new one has its data, however long that takes
+    var n = app().config.globalProperties.$nuxt;
+    if (n && n.hooks && n.hooks.hook) n.hooks.hook('page:finish', function () { [60, 600].forEach(function (ms) { setTimeout(safe(sync), ms); }); });
   }
   function cssOk() { try { return !!getComputedStyle(document.documentElement).getPropertyValue('--adv-btn'); } catch (e) { return false; } }
   function hydrated(nuxt, f) {
