@@ -3457,7 +3457,7 @@
     if (!err) { // back on a normal page: its own link comes within a moment, or the design is switched off in the CMS and ours goes too
       if (!mine) return;
       if (!over) over = Date.now();
-      if (Date.now() - over <= 3000) { later(700); return; }
+      if (Date.now() - over <= 20000) { later(700); return; }
       mine.remove(); mine = null; over = 0;
       var b = document.querySelector('[data-adv-assistant]');
       if (b) b.remove(); // part 14's button has no look without it
